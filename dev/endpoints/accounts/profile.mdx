@@ -27,6 +27,14 @@ At most 2048 characters.
 At most 280 characters.
 </ParamField>
 
+<ParamField body="banner" type="string or null">
+Profile banner URL, at most 2048 characters.
+</ParamField>
+
+<ParamField body="socials" type="object[] or null">
+Up to 16 social links. Each has `platform`, `handle` (at most 120 characters) and `url` (at most 512), plus optional `verified` and `providerId` (at most 160). Platforms: `x`, `instagram`, `tiktok`, `farcaster`, `spotify`, `soundcloud`, `youtube`, `discord`, `telegram`, `github`, `twitch`, `google` and `apple`.
+</ParamField>
+
 <ParamField body="evmAddress" type="string">
 Valid paired wallet addresses.
 </ParamField>
