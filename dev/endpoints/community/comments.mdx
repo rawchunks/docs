@@ -1,0 +1,18 @@
+---
+title: "Read song comments"
+description: "Load comments with their positions in the track and author profiles."
+api: "GET https://api.rawchunks.space/api/songs/{id}/comments"
+playground: "simple"
+---
+
+import Comment from '/snippets/dev/models/comment.mdx';
+
+<ParamField path="id" type="string" required>
+Catalog song ID.
+</ParamField>
+
+## Response
+
+Returns a comment array sorted by track position, then creation time. A song without comments returns an empty array.
+
+<Comment />

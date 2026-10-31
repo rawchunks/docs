@@ -1,0 +1,20 @@
+---
+title: "Delete a song comment"
+description: "Remove your comment or moderate comments on your release."
+api: "DELETE https://api.rawchunks.space/api/songs/{id}/comments/{commentId}"
+playground: "simple"
+---
+
+Send the comment author's or song creator's [account headers](/dev/guides/connect). Linked wallets can act for the same account.
+
+<ParamField path="id" type="string" required>
+Catalog song ID.
+</ParamField>
+
+<ParamField path="commentId" type="string" required>
+Comment ID.
+</ParamField>
+
+## Response
+
+Returns `{ success: true, id }`, where `id` is the removed comment ID. A missing comment returns 404; another account returns 403.
