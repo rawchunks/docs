@@ -1,0 +1,24 @@
+---
+title: "Follow or unfollow a creator"
+description: "Set a creator follow and read the updated follower count."
+api: "POST https://api.rawchunks.space/api/creators/{creatorAddress}/follow"
+playground: "simple"
+---
+
+import CreatorSocial from '/snippets/dev/models/creator-social.mdx';
+
+Send the follower's [account headers](/dev/guides/connect).
+
+<ParamField path="creatorAddress" type="string" required>
+Creator's EVM or Solana address.
+</ParamField>
+
+<ParamField body="following" type="boolean">
+`true` to follow or `false` to unfollow. Omit to toggle the current state. Use an explicit value when retrying a request.
+</ParamField>
+
+## Response
+
+<CreatorSocial />
+
+Following your own profile returns 400.

@@ -1,0 +1,20 @@
+---
+title: "Read creator followers"
+description: "Read a creator's follower count and the viewer's follow state."
+api: "GET https://api.rawchunks.space/api/creators/{creatorAddress}/social"
+playground: "simple"
+---
+
+import CreatorSocial from '/snippets/dev/models/creator-social.mdx';
+
+<ParamField path="creatorAddress" type="string" required>
+Creator's EVM or Solana address.
+</ParamField>
+
+<ParamField query="viewer" type="string">
+Viewer's address. Defaults to `x-session-user-address`; without a viewer, `following` is false.
+</ParamField>
+
+## Response
+
+<CreatorSocial />

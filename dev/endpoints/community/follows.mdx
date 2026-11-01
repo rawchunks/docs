@@ -1,0 +1,14 @@
+---
+title: "Read followed creators"
+description: "Load the creators an account follows."
+api: "GET https://api.rawchunks.space/api/follows"
+playground: "simple"
+---
+
+<ParamField query="user" type="string">
+Account address. Defaults to `x-session-user-address` when supplied.
+</ParamField>
+
+## Response
+
+Returns `{ creators: string[] }`, newest follow first, across linked wallets. Without an account, `creators` is empty.
