@@ -1,0 +1,14 @@
+---
+title: "Read liked songs"
+description: "Load an account's liked public releases."
+api: "GET https://api.rawchunks.space/api/likes"
+playground: "simple"
+---
+
+<ParamField query="user" type="string">
+Account address. Defaults to `x-session-user-address` when supplied.
+</ParamField>
+
+## Response
+
+Returns `{ songIds: string[] }`, newest like first, across linked wallets. The list includes public releases. Without an account, `songIds` is empty.

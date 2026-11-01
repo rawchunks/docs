@@ -1,0 +1,20 @@
+---
+title: "Like or unlike a song"
+description: "Set the listener's like state and read the updated count."
+api: "POST https://api.rawchunks.space/api/songs/{id}/like"
+playground: "simple"
+---
+
+Send the listener's [account headers](/dev/guides/connect).
+
+<ParamField path="id" type="string" required>
+Published catalog song ID.
+</ParamField>
+
+<ParamField body="liked" type="boolean">
+`true` to like or `false` to unlike. Omit to toggle the current state. Use an explicit value when retrying a request.
+</ParamField>
+
+## Response
+
+Returns `songId`, `liked` and `likesCount`. An unknown song returns 404; a song outside the public catalog returns 403.
