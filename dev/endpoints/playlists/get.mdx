@@ -1,0 +1,20 @@
+---
+title: "Read a playlist"
+description: "Load a playlist and its songs in playback order."
+api: "GET https://api.rawchunks.space/api/playlists/{id}"
+playground: "simple"
+---
+
+import Playlist from '/snippets/dev/models/playlist.mdx';
+
+<ParamField path="id" type="string" required>
+Playlist ID.
+</ParamField>
+
+## Response
+
+Returns the playlist record with a `songs` array in `song_ids` order. Removed songs don't appear in that array. An unknown playlist returns 404. Use [song fields](/dev/endpoints/library/songs#song-record) for each song.
+
+## Playlist record
+
+<Playlist />

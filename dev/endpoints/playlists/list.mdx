@@ -1,0 +1,22 @@
+---
+title: "List playlists"
+description: "Read public playlists or one creator's collections."
+api: "GET https://api.rawchunks.space/api/playlists"
+playground: "simple"
+---
+
+<ParamField query="creator" type="string">
+Creator address. Includes that account's playlists across linked wallets, newest update first.
+</ParamField>
+
+<ParamField query="limit" type="integer">
+Public page size, from 1 to 100. Defaults to 50.
+</ParamField>
+
+<ParamField query="offset" type="integer">
+Public record offset. Defaults to 0.
+</ParamField>
+
+## Response
+
+Returns an array of [playlist records](/dev/endpoints/playlists/get#playlist-record). Without `creator`, results include public playlists, sorted by plays and then latest update. `limit` and `offset` apply to that public list.
