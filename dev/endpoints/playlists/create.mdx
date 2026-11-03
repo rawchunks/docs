@@ -1,0 +1,38 @@
+---
+title: "Create a playlist"
+description: "Save an ordered collection of songs."
+api: "POST https://api.rawchunks.space/api/playlists"
+playground: "simple"
+---
+
+Send the creator's [account headers](/dev/guides/connect).
+
+## JSON body
+
+<ParamField body="title" type="string" required>
+Nonempty title.
+</ParamField>
+
+<ParamField body="creator" type="string" required>
+Creator account address.
+</ParamField>
+
+<ParamField body="description" type="string or null">
+Playlist description.
+</ParamField>
+
+<ParamField body="cover" type="string or null">
+Cover URL.
+</ParamField>
+
+<ParamField body="song_ids" type="string[]">
+Ordered song IDs. Defaults to an empty array; duplicates are removed.
+</ParamField>
+
+<ParamField body="public" type="boolean">
+List the playlist in the public catalog. Defaults to false.
+</ParamField>
+
+## Response
+
+HTTP 201 with the created [playlist record](/dev/endpoints/playlists/get#playlist-record). Save its `id` for membership and metadata updates.

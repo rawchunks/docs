@@ -1,0 +1,16 @@
+---
+title: "Delete a playlist"
+description: "Remove the collection while keeping its songs."
+api: "DELETE https://api.rawchunks.space/api/playlists/{id}"
+playground: "simple"
+---
+
+Send the playlist owner's [account headers](/dev/guides/connect).
+
+<ParamField path="id" type="string" required>
+Playlist ID.
+</ParamField>
+
+## Response
+
+Returns `{ success: true, id }`. An unknown playlist returns 404. Deleting the playlist leaves its songs in their creators' libraries.
