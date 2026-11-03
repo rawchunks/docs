@@ -1,0 +1,16 @@
+---
+title: "Record a playlist play"
+description: "Increment a playlist's play count."
+api: "POST https://api.rawchunks.space/api/playlists/{id}/play"
+playground: "simple"
+---
+
+<ParamField path="id" type="string" required>
+Playlist ID.
+</ParamField>
+
+## Response
+
+Returns the updated [playlist record](/dev/endpoints/playlists/get#playlist-record) with its new `plays` count. An unknown playlist returns 404.
+
+Authorize each track through [song playback](/dev/endpoints/library/stream) and report listening time through [checkpoints](/dev/endpoints/library/checkpoint).

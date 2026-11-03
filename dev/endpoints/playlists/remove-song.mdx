@@ -1,0 +1,20 @@
+---
+title: "Remove a song from a playlist"
+description: "Remove playlist membership while keeping the song."
+api: "DELETE https://api.rawchunks.space/api/playlists/{id}/songs/{songId}"
+playground: "simple"
+---
+
+Send the playlist owner's [account headers](/dev/guides/connect).
+
+<ParamField path="id" type="string" required>
+Playlist ID.
+</ParamField>
+
+<ParamField path="songId" type="string" required>
+Catalog song ID to remove.
+</ParamField>
+
+## Response
+
+Returns the updated [playlist record](/dev/endpoints/playlists/get#playlist-record). The song remains in its creator's library. An unknown playlist returns 404.

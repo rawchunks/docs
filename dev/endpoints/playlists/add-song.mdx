@@ -1,0 +1,20 @@
+---
+title: "Add a song to a playlist"
+description: "Append a song without duplicating existing membership."
+api: "POST https://api.rawchunks.space/api/playlists/{id}/songs"
+playground: "simple"
+---
+
+Send the playlist owner's [account headers](/dev/guides/connect).
+
+<ParamField path="id" type="string" required>
+Playlist ID.
+</ParamField>
+
+<ParamField body="songId" type="string" required>
+Nonempty catalog song ID.
+</ParamField>
+
+## Response
+
+Returns the updated [playlist record](/dev/endpoints/playlists/get#playlist-record). Adding the same song again keeps one entry. An unknown playlist returns 404.
