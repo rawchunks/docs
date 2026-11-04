@@ -1,0 +1,30 @@
+---
+title: "Complete social sign-in"
+description: "Receive the provider callback and return authentication to the client."
+api: "GET https://api.rawchunks.space/api/oauth/{provider}/callback"
+playground: "simple"
+---
+
+The provider redirects here after [social sign-in](/dev/endpoints/oauth/start). Let that flow supply the callback parameters.
+
+<ParamField path="provider" type="string" required>
+`google`, `github`, `discord`, `x` or `telegram`.
+</ParamField>
+
+<ParamField query="state" type="string" required>
+State issued by the start endpoint.
+</ParamField>
+
+<ParamField query="code" type="string">
+Authorization code for Google, GitHub, Discord or X. Telegram supplies its signed authorization data instead.
+</ParamField>
+
+<ParamField query="error" type="string">
+Provider error, with optional `error_description`.
+</ParamField>
+
+## Response
+
+Returns an HTML popup result, not JSON. Successful sign-in sends `authResult` and `socialProfile` to the opener and closes the popup. Invalid state or an unsuccessful exchange returns an error page. Telegram can continue through [authorization verification](/dev/endpoints/oauth/telegram).
+
+The profile fields match the [Google exchange response](/dev/endpoints/oauth/google#response).

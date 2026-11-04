@@ -1,0 +1,28 @@
+---
+title: "Verify Telegram sign-in"
+description: "Verify Telegram authorization and receive the wallet authentication result."
+api: "POST https://api.rawchunks.space/api/oauth/telegram/verify"
+playground: "simple"
+---
+
+import OAuthResult from '/snippets/dev/models/oauth-result.mdx';
+
+## JSON body
+
+<ParamField body="tgAuthResult" type="object or string" required>
+Telegram's signed authorization object, or its JSON encoded as base64url.
+</ParamField>
+
+<ParamField body="state" type="string">
+State from the Telegram start flow. When present, it supplies the client ID.
+</ParamField>
+
+<ParamField body="clientId" type="string">
+Your Thirdweb client ID. Required when `state` is absent.
+</ParamField>
+
+## Response
+
+<OAuthResult />
+
+Invalid state, malformed authorization data or failed verification return HTTP 400 with `{ error }`.

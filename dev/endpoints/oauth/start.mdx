@@ -1,0 +1,24 @@
+---
+title: "Start social sign-in"
+description: "Open a provider sign-in flow for an embedded-wallet client."
+api: "GET https://api.rawchunks.space/api/oauth/{provider}/start"
+playground: "simple"
+---
+
+Open this URL in the sign-in popup. Rawchunks redirects to the provider and returns through [the callback](/dev/endpoints/oauth/callback).
+
+<ParamField path="provider" type="string" required>
+`google`, `github`, `discord`, `x` or `telegram`.
+</ParamField>
+
+<ParamField query="clientId" type="string" required>
+Your Thirdweb client ID.
+</ParamField>
+
+<ParamField query="origin" type="string">
+Client application's origin.
+</ParamField>
+
+## Response
+
+Redirect to the provider's authorization page. Missing `clientId` or an unsupported provider returns HTTP 400 with a popup error page. No account headers are needed before sign-in.

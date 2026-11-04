@@ -1,0 +1,28 @@
+---
+title: "Exchange a Google code"
+description: "Complete a Google code flow and receive the wallet authentication result."
+api: "POST https://api.rawchunks.space/api/oauth/google/exchange"
+playground: "simple"
+---
+
+import OAuthResult from '/snippets/dev/models/oauth-result.mdx';
+
+## JSON body
+
+<ParamField body="code" type="string" required>
+Google authorization code.
+</ParamField>
+
+<ParamField body="redirectUri" type="string" required>
+Redirect URI used when requesting that code.
+</ParamField>
+
+<ParamField body="clientId" type="string" required>
+Your Thirdweb client ID.
+</ParamField>
+
+## Response
+
+<OAuthResult />
+
+Missing fields or an unsuccessful exchange return HTTP 400 with `{ error }`.

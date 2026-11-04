@@ -1,0 +1,9 @@
+Returns `authResult`, the Thirdweb embedded-wallet authentication result, and `socialProfile`:
+
+| Profile field | Type | Meaning |
+| --- | --- | --- |
+| `platform` | string | Social provider. |
+| `providerId`, `providerUserId` | string | Verified provider identifiers. |
+| `handle`, `url` | string | Display handle and profile URL. |
+| `email`, `name`, `avatar` | string or null | Available email, name and avatar; fields can be absent. |
+| `authIdentifier` | string or null | Authentication identity returned with the wallet result. |
