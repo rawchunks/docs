@@ -1,0 +1,8 @@
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `items` | object[] | Song records for this page. |
+| `total` | number | Number of matching public releases. |
+| `limit`, `offset` | number | Applied page size and offset. |
+| `hasMore` | boolean | Whether another page follows. |
+
+Advance `offset` by `items.length`. Use [song fields](/dev/endpoints/library/songs#song-record) for each record.

@@ -7,15 +7,16 @@ playground: "simple"
 
 import Errors from '/snippets/dev/errors.mdx';
 import SongFields from '/snippets/dev/models/song.mdx';
+import CatalogPage from '/snippets/dev/models/catalog-page.mdx';
 
-Without `creator`, only public songs are returned, newest first. A creator query includes that owner’s private songs and requires their account header. No default page cap is applied; send `limit` and `offset`. There is no total-count or cursor field.
+Read public releases or the selected creator's library. The default response is a song array. Use `paginated=true` for a public page with totals and `hasMore`.
 
 [Paginate and manage a library](/dev/guides/library).
 
 ## Headers and parameters
 
 <ParamField query="creator" type="string">
-Owner library. Requires x-session-user-address with the same address.
+Without catalog filters or `paginated`, reads the owner's library, including private songs. Send `x-session-user-address` for that account or its linked wallet. For public browsing, filters by creator address or nickname.
 </ParamField>
 
 <ParamField query="limit" type="integer">
@@ -26,15 +27,39 @@ Positive integer page size. Minimum: `1`.
 Nonnegative integer offset. Minimum: `0`.
 </ParamField>
 
+<ParamField query="paginated" type="string">
+Set to `true` for the public page response. That mode defaults to 24 items and caps `limit` at 100.
+</ParamField>
+
+<ParamField query="sort" type="string">
+`new` or `popular`. Selects public catalog browsing; defaults to newest first.
+</ParamField>
+
+<ParamField query="genre" type="string">
+Case-insensitive public genre filter. `all` selects every genre.
+</ParamField>
+
+<ParamField query="search" type="string">
+Search public titles, creator addresses and genre tags.
+</ParamField>
+
+<ParamField query="sinceMinutes" type="integer">
+Recent-release window in minutes, minimum 1. Use with public catalog browsing.
+</ParamField>
+
 ## Response (200)
 
-Success.
+Returns a song array unless `paginated=true`. Plain public and owner-library reads have no default page cap; send `limit` and `offset`.
 
-<ResponseField name="items" type="object[]">
-<Expandable title="Properties">
-<SongFields />
+For the paginated public response:
+
+<CatalogPage />
+
+## Song record
+
+<Expandable title="Song fields">
+  <SongFields />
 </Expandable>
-</ResponseField>
 
 ## Errors
 

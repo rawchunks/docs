@@ -1,0 +1,19 @@
+<ParamField query="creator" type="string">
+Filter public releases by creator address or nickname. `all` selects every creator.
+</ParamField>
+
+<ParamField query="limit" type="integer">
+Positive page size, capped at 100.
+</ParamField>
+
+<ParamField query="offset" type="integer">
+Nonnegative record offset. Defaults to 0.
+</ParamField>
+
+<ParamField query="genre" type="string">
+Case-insensitive genre match; accepts the label with or without `genre:`. `all` selects every genre.
+</ParamField>
+
+<ParamField query="search" type="string">
+Search titles, creator addresses and genre tags.
+</ParamField>
