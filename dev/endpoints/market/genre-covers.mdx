@@ -1,0 +1,18 @@
+---
+title: "Read genre artwork"
+description: "Resolve artwork for the genres in your catalog."
+api: "GET https://api.rawchunks.space/api/genres/covers"
+playground: "simple"
+---
+
+## Query
+
+<ParamField query="genres" type="string">
+Comma-separated genre labels, or repeated `genres` parameters. For example: `genres=rock,electronic`.
+</ParamField>
+
+## Response
+
+Returns `{ covers }`, a map keyed by normalized genre slug. Each value has `slug`, `label`, nullable `imageUrl` and `status`: `pending`, `ready` or `failed`.
+
+If a genre needs artwork, the request returns `pending` while Rawchunks prepares it. Read again to get its ready image. An `imageUrl` beginning with `/genres/` refers to the app's static assets.

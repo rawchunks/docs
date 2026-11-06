@@ -1,0 +1,19 @@
+---
+title: "List popular releases"
+description: "Browse published music by play count."
+api: "GET https://api.rawchunks.space/api/songs/popular"
+playground: "simple"
+---
+
+import CatalogFilters from '/snippets/dev/requests/catalog-filters.mdx';
+import CatalogPage from '/snippets/dev/models/catalog-page.mdx';
+
+Returns public releases by play count, highest first, then by release time. The default page size is 20.
+
+## Query
+
+<CatalogFilters />
+
+## Response
+
+<CatalogPage />

@@ -1,0 +1,31 @@
+---
+title: "Read Market groups"
+description: "Load new releases, popular songs, genres and creator groups together."
+api: "GET https://api.rawchunks.space/api/market/folds"
+playground: "simple"
+---
+
+Build a grouped catalog view with one request.
+
+## Query
+
+<ParamField query="limit" type="integer">
+Maximum song families per group, from 4 to 100. Defaults to 50. A family can contain several versions.
+</ParamField>
+
+<ParamField query="windowMinutes" type="integer">
+Recent-release window: 15, 30 or 60 minutes. Defaults to 60.
+</ParamField>
+
+## Response
+
+| Field | Meaning |
+| --- | --- |
+| `generatedAt` | ISO snapshot timestamp. |
+| `foldLimit` | Applied family limit. |
+| `newReleases` | `total` public releases, `lastHourCount` within the selected window, and `songs` sorted newest first. |
+| `popular` | `total` public releases and `songs` sorted by plays. |
+| `genres` | Up to 16 genre groups with `key`, `label`, family `total`, `songs`, optional `image` and `imageStatus`. |
+| `creators` | Up to 16 creator groups with `key`, `label`, family `total` and `songs`. |
+
+Genre and creator groups draw from recent releases. Use [catalog pagination](/dev/endpoints/library/songs) to browse beyond these groups. [Genre covers](/dev/endpoints/market/genre-covers) returns artwork status separately.
