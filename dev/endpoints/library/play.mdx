@@ -1,0 +1,22 @@
+---
+title: "Record a public play"
+description: "Update a release's play count for a listener."
+api: "POST https://api.rawchunks.space/api/songs/{id}/play"
+playground: "simple"
+---
+
+<ParamField path="id" type="string" required>
+Catalog song ID.
+</ParamField>
+
+Send the listener's [account headers](/dev/guides/connect). Creator playback and rapid repeat plays from the same viewer don't increase the public count.
+
+<ParamField header="x-playback-context" type="string">
+Use `profile` for private Workspace playback. This returns the current count with `skipped: true`.
+</ParamField>
+
+## Response
+
+Returns `id`, `plays` and nullable `last_played_at`, with `skipped` when applicable. An unknown song returns 404.
+
+Use [playback authorization](/dev/endpoints/library/stream) for audio and [listening checkpoints](/dev/endpoints/library/checkpoint) for metered payment.
