@@ -1,0 +1,102 @@
+---
+title: "Read creator earnings"
+description: "Fetch catalog totals, song metrics and stream and license activity."
+api: "GET https://api.rawchunks.space/api/earnings"
+playground: "simple"
+---
+
+Build creator reports with the data used by the [Dashboard](/app/dashboard). The response combines published releases, listening earnings and license activity across the creator's linked wallets.
+
+## Headers and query
+
+<ParamField header="x-session-user-address" type="string" required>
+Selected account address. It must match `creator` or its linked wallet. An unrelated account returns 403.
+</ParamField>
+
+<ParamField query="creator" type="string" required>
+Creator's EVM or Solana address.
+</ParamField>
+
+<ParamField query="network" type="string">
+`all`, `base`, `tempo`, `solana` or a full network ID. Defaults to all networks. Filters `summary`, `songs` and `events`; `networks` retains the catalog's network totals.
+</ParamField>
+
+<ParamField query="refresh" type="string">
+Set to `true` to request fresh data.
+</ParamField>
+
+## Response
+
+<ResponseField name="creator" type="string">
+Requested creator address. EVM addresses are normalized to lowercase.
+</ResponseField>
+
+<ResponseField name="updatedAt" type="number">
+Snapshot timestamp in Unix milliseconds.
+</ResponseField>
+
+<ResponseField name="summary" type="object">
+Totals for the selected catalog. Fields below.
+</ResponseField>
+
+<ResponseField name="networks" type="object[]">
+Network totals, sorted by creator profit descending.
+</ResponseField>
+
+<ResponseField name="songs" type="object">
+Song metrics keyed by catalog song ID.
+</ResponseField>
+
+<ResponseField name="events" type="object[]">
+Stream and license activity, newest first.
+</ResponseField>
+
+Amounts ending in `Usd` are numbers in USD. Durations ending in `Ms` and timestamps are milliseconds. Counts and percentages are numbers. The response returns the catalog snapshot together; it has no page or cursor parameter.
+
+### Summary
+
+| Fields | Meaning |
+| --- | --- |
+| `totalProfitUsd`, `licenseProfitUsd`, `streamProfitUsd` | Creator earnings, combined and split by source. |
+| `platformFeeUsd`, `grossUsd` | Platform share and revenue before that share. |
+| `licensesSold`, `licensesRemaining`, `licensesMinted` | License counts. |
+| `totalPlays`, `totalStreamedMs`, `avgStreamedMs` | Plays, total listening time and average listening time. |
+| `avgRatioPct`, `peakRatioPct` | Average listening ratio weighted by stream count, and highest song ratio. |
+| `publishedCount` | Number of published releases. |
+| `activeNetworkFilter` | Applied network filter as a string. |
+
+### Songs
+
+| Fields | Meaning |
+| --- | --- |
+| `songId`, `title`, `image` | Catalog ID, title and artwork URL; `image` can be null. |
+| `genres`, `primaryGenre` | Genre string array and primary genre. |
+| `durationSec`, `durationMs` | Song duration in seconds and milliseconds. |
+| `chainSongId` | Onchain ID, or null. |
+| `network`, `networkFamily`, `networkLabel` | Network ID or null, family and display label. Families are `base`, `tempo`, `solana` or `other`. |
+| `txHash`, `explorerUrl` | Available transaction hash and explorer URL, each nullable. |
+| `licensesMinted`, `licensesRemaining`, `licensesSold` | License counts. |
+| `licensePriceUsd`, `streamPriceUsd` | License price and listening price per minute. |
+| `licenseProfitUsd`, `streamProfitUsd`, `totalProfitUsd` | Creator earnings by source and combined. |
+| `platformFeeUsd`, `grossUsd` | Platform share and gross revenue. |
+| `plays`, `streamSettlements` | Play count and recorded stream payment count. |
+| `streamedMs`, `avgStreamedMs`, `ratioPct` | Total and average listening duration, and average percentage of the track listened to. |
+| `lastPlayedAt` | Latest activity timestamp. |
+
+### Networks
+
+Each item has `network`, `family` and `label`, plus `songCount`, `licensesSold`, `licensesRemaining`, `plays` and `streamedMs`. Its monetary fields are `licenseProfitUsd`, `streamProfitUsd`, `totalProfitUsd`, `platformFeeUsd` and `grossUsd`.
+
+### Events
+
+| Fields | Meaning |
+| --- | --- |
+| `id`, `songId`, `songTitle`, `genre` | Event and catalog identifiers, title and primary genre. |
+| `kind` | `stream` or `license`. |
+| `network`, `networkFamily`, `networkLabel` | Event network and display fields. |
+| `royaltiesUsd`, `platformFeeUsd`, `totalUsd` | Creator share, platform share and gross amount. |
+| `streamedMs`, `durationMs`, `ratioPct` | Listening duration, track duration and listening percentage. |
+| `txHash`, `explorerUrl`, `payer` | Available transaction, explorer URL and payer; each can be null. |
+| `timestamp` | Event time in Unix milliseconds. |
+
+Use stable event and song IDs when updating your tables. [Fetch and display analytics](/dev/guides/paypal-x402#fetch-creator-analytics).
