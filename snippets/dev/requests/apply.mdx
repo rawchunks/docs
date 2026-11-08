@@ -6,19 +6,19 @@ import EditSource from '/snippets/dev/requests/edit-source.mdx';
 
 <ParamField body="lyrics" type="string" />
 
-<ParamField body="repaintMode" type="string">
+<ParamField body="editMode" type="string">
 Values: `conservative`, `balanced`, `aggressive`.
 </ParamField>
 
-<ParamField body="repaintStrength" type="number">
+<ParamField body="editStrength" type="number">
 Range: `0` to `1`.
 </ParamField>
 
-<ParamField body="repaintLatentCrossfadeFrames" type="integer">
+<ParamField body="editLatentCrossfadeFrames" type="integer">
 Transition control in latent frames. Minimum: `0`.
 </ParamField>
 
-<ParamField body="repaintWavCrossfadeSec" type="number">
+<ParamField body="editWavCrossfadeSec" type="number">
 Requested transition length in seconds. Minimum: `0`.
 </ParamField>
 
@@ -39,14 +39,14 @@ Minimum: `5`.
 <ParamField body="legoContextTrackIds" type="string[]" />
 
 <ParamField body="task" type="string" required>
-Values: `repaint`, `lego`, `complete`, `extend`, `cover`, `extract`.
+Values: `edit`, `lego`, `complete`, `extend`, `cover`, `extract`.
 </ParamField>
 
-<ParamField body="repaintingStart" type="number">
+<ParamField body="editingStart" type="number">
 Minimum: `0`.
 </ParamField>
 
-<ParamField body="repaintingEnd" type="number">
+<ParamField body="editingEnd" type="number">
 Minimum: `0`.
 </ParamField>
 
