@@ -1,18 +1,18 @@
 ---
 title: "Rework a section"
 description: "Submit rework a section."
-api: "POST https://api.rawchunks.space/api/editing/repaint"
+api: "POST https://api.rawchunks.space/api/editing/edit"
 playground: "simple"
 ---
 
 import EditJobFields from '/snippets/dev/models/editjob.mdx';
 import Errors from '/snippets/dev/errors.mdx';
-import RepaintBody from '/snippets/dev/requests/repaint.mdx';
+import RepaintBody from '/snippets/dev/requests/edit.mdx';
 import SessionHeader from '/snippets/dev/session-header.mdx';
 
 Rework a selected interval with optional seed, tempo, key, meter and vocal language.
 
-Poll with the returned task kind `repaint`. Completed edits remain pending until [activation or merge](/dev/guides/edit/takes).
+Poll with the returned task kind `edit`. Completed edits remain pending until [activation or merge](/dev/guides/edit/takes).
 
 ## Headers and parameters
 
@@ -55,7 +55,7 @@ Budget headers use six-decimal USDC atomic units. See [session payments](/dev/gu
 <RequestExample>
 
 ```bash cURL
-curl --fail-with-body -X POST "$RAWCHUNKS_API/api/editing/repaint" \
+curl --fail-with-body -X POST "$RAWCHUNKS_API/api/editing/edit" \
   -H "Authorization: Bearer $SESSION_TOKEN" \
   -H "x-network-id: $NETWORK" \
   -H "x-session-user-address: $USER_ADDRESS" \
@@ -66,8 +66,8 @@ curl --fail-with-body -X POST "$RAWCHUNKS_API/api/editing/repaint" \
   "start": 15,
   "end": 30,
   "prompt": "Sparse drums and a warmer bass",
-  "repaintMode": "balanced",
-  "repaintStrength": 0.5
+  "editMode": "balanced",
+  "editStrength": 0.5
 }')"
 ```
 
@@ -80,7 +80,7 @@ curl --fail-with-body -X POST "$RAWCHUNKS_API/api/editing/repaint" \
   "songId": "sng-example",
   "taskId": "task-example",
   "status": "pending",
-  "task": "repaint"
+  "task": "edit"
 }
 ```
 

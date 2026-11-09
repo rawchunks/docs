@@ -10,9 +10,9 @@ import EditJobFields from '/snippets/dev/models/editjob.mdx';
 import Errors from '/snippets/dev/errors.mdx';
 import SessionHeader from '/snippets/dev/session-header.mdx';
 
-Task IDs: `repaint` = Rework, `lego` = Layer, `complete` = Accompany, `extend` = Extend, `cover` = Restyle, `extract` = Separate.
+Task IDs: `edit` = Rework, `lego` = Layer, `complete` = Accompany, `extend` = Extend, `cover` = Restyle, `extract` = Separate.
 
-Rework needs positive `repaintingStart`/`repaintingEnd`. Layer needs `trackName`. Layer and Accompany require `base`. Extend needs a longer `audioDuration`. Restyle needs `coverStrength`. See [editing operations](/dev/guides/edit/overview).
+Rework needs positive `editingStart`/`editingEnd`. Layer needs `trackName`. Layer and Accompany require `base`. Extend needs a longer `audioDuration`. Restyle needs `coverStrength`. See [editing operations](/dev/guides/edit/overview).
 
 ## Headers and parameters
 
@@ -82,7 +82,7 @@ curl --fail-with-body -X POST "$RAWCHUNKS_API/api/editing/apply" \
   "songId": "sng-example",
   "taskId": "task-example",
   "status": "pending",
-  "task": "repaint"
+  "task": "edit"
 }
 ```
 
