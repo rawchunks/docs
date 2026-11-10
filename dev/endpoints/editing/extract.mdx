@@ -24,7 +24,7 @@ Send `trackName` or `stemType` for Base-model instrument extraction. Omit both t
 | `lyrics` | string | Vocal text. |
 | `globalCaption` | string | Overall musical context. |
 | `start`, `end` | number | Nonnegative region bounds in seconds. Required for slicing; end must exceed start. |
-| `repaintingStart`, `repaintingEnd` | number | Extraction bounds; take precedence over start/end. |
+| `editingStart`, `editingEnd` | number | Extraction bounds; take precedence over start/end. |
 
 Instrument extraction selects Base. The slicing path uses `songId`, source fields and start/end bounds.
 
