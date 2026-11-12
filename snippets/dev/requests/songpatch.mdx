@@ -4,9 +4,15 @@
 Nonempty title. Minimum length: `1`.
 </ParamField>
 
-<ParamField body="version" type="integer" />
+<ParamField body="version" type="integer">
+Positive version number.
+</ParamField>
 
 <ParamField body="source" type="string | null" />
+
+<ParamField body="is_remix" type="boolean" />
+
+<ParamField body="parent_chain_song_id" type="string | null" />
 
 <ParamField body="url" type="string" />
 
@@ -26,6 +32,14 @@ Seconds.
 
 <ParamField body="tags" type="string[]" />
 
+<ParamField body="genres" type="string[]" />
+
+<ParamField body="production" type="string[]" />
+
+<ParamField body="mood" type="string[]" />
+
+<ParamField body="vocal" type="string[]" />
+
 <ParamField body="metadata_cid" type="string | null" />
 
 <ParamField body="image" type="string | null" />
@@ -36,8 +50,8 @@ Seconds.
 Catalog visibility. Media URLs are not private storage.
 </ParamField>
 
-<ParamField body="network" type="string | null" />
+<ParamField body="network" type="string" />
 
-<ParamField body="chain_song_id" type="string | null" />
+<ParamField body="chain_song_id" type="string" />
 
-<ParamField body="tx_hash" type="string | null" />
+<ParamField body="tx_hash" type="string" />
