@@ -15,4 +15,18 @@ Use [Credits authentication](/dev/guides/payments#pay-with-credits) for owner-sc
 
 ## Response
 
-Returns `userAddress`, `availableAtomics`, `reservedAtomics`, `spentAtomics`, `suspendedAtomics`, `promo`, `packs`, `paypalClientId` and `environment`. Balance amounts use six-decimal USD atomic units. [Balance fields](/dev/guides/payments#read-the-balance).
+Balance amounts are integer strings in six-decimal USD units: `1000000` is $1, or 100 Credits.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `userAddress` | string | Selected account address. |
+| `availableAtomics` | string | Purchased Credits available to spend. |
+| `reservedAtomics` | string | Purchased Credits held for unfinished operations. |
+| `spentAtomics` | string | Purchased Credits already charged. |
+| `suspendedAtomics` | string | Purchased Credits outside the spendable balance. |
+| `promo` | object | Campaign eligibility, allocation and balances; fields match [Credits offers](/dev/endpoints/credits/promo#response). |
+| `packs` | object[] | Pack `id`, `amountAtomics` and `usd`. |
+| `paypalClientId` | string | Public client ID for PayPal checkout. |
+| `environment` | string | Checkout environment returned by the API. |
+
+Purchased and Campaign Credits have separate balances. [Payment setup](/dev/guides/payments#read-the-balance).
