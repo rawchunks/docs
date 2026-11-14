@@ -15,15 +15,18 @@ Use [Credits authentication](/dev/guides/payments#pay-with-credits) for owner-sc
 
 ## JSON body
 
-<ParamField body="operationId" type="string" required>
-Saved operation ID, 1 to 128 characters.
+<ParamField body="operationId" type="string">
+Saved operation ID, 1 to 128 characters. If omitted, the API resolves the operation from `orderId` for the selected account.
 </ParamField>
 
 <ParamField body="orderId" type="string" required>
 Approved order ID, 1 to 128 characters.
 </ParamField>
 
+<ParamField body="card" type="object">
+Optional `number` (12 to 24 characters), `expiry` (4 to 10), `securityCode` (3 to 4) and `name` (at most 128). The app uses PayPal-hosted Card Fields and captures the approved order without this object.
+</ParamField>
 
 ## Response
 
-Returns `operationId` and `status`; provider IDs can accompany the result. `credited` means the purchase has reached the balance. Read the balance before enabling paid actions.
+Returns `operationId` and `status`, with `coinflowPaymentId` when available. `credited` means the purchase has reached the balance. Read [the balance](/dev/endpoints/credits/balance) to display the available amount. Repeating capture for an already credited order returns its existing status.

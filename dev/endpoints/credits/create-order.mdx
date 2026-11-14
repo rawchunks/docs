@@ -20,14 +20,21 @@ Use [Credits authentication](/dev/guides/payments#pay-with-credits) for owner-sc
 </ParamField>
 
 <ParamField body="checkout" type="object">
-Optional `{ kind: "balance" }`.
+Use `{ kind: "balance" }` for a Credits top-up. `kind` is optional; the object accepts additional fields.
 </ParamField>
 
+<ParamField body="network" type="string">
+Payment network, 1 to 128 characters. Defaults to `x-network-id` when supplied.
+</ParamField>
+
+<ParamField body="walletAddress" type="string">
+Settlement account, 1 to 128 characters. Defaults to the selected account address.
+</ParamField>
 
 ## Response
 
 <ResponseField name="operationId" type="string">
-Save for capture and recovery.
+Save for capture and [status recovery](/dev/endpoints/credits/operation).
 </ResponseField>
 
 <ResponseField name="orderId" type="string">
@@ -37,3 +44,5 @@ PayPal checkout order.
 <ResponseField name="status" type="string">
 Current order status.
 </ResponseField>
+
+Return `orderId` to PayPal Card Fields, then [capture the approved order](/dev/endpoints/credits/capture-order). Reusing a key for another pack returns 409.
