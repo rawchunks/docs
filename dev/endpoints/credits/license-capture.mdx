@@ -15,12 +15,12 @@ Use [Credits authentication](/dev/guides/payments#pay-with-credits) for owner-sc
 
 ## JSON body
 
-<ParamField body="operationId" type="string" required>
-Saved operation and order IDs, each 1 to 128 characters.
+<ParamField body="operationId" type="string">
+Saved operation ID, 1 to 128 characters. If omitted, the API resolves it from `orderId` for the selected account.
 </ParamField>
 
 <ParamField body="orderId" type="string" required>
-Saved operation and order IDs, each 1 to 128 characters.
+Approved order ID, 1 to 128 characters.
 </ParamField>
 
 <ParamField body="card" type="object">
@@ -30,4 +30,4 @@ Optional card payload: `number` (12 to 24 characters), `expiry` (4 to 10), `secu
 
 ## Response
 
-Returns `operationId`, `status` and checkout fields such as `coinflowPaymentId` or `orderId`. [License integration](/dev/guides/publish/licenses) covers the wallet and license workflow.
+Returns `operationId` and `status`, with checkout fields such as `orderId`, `captureId` and `coinflowPaymentId`. A finished license checkout returns `completed`. [License integration](/dev/guides/publish/licenses) covers the resulting rights and remix workflow.

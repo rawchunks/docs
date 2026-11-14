@@ -24,7 +24,7 @@ Onchain song ID, 1 to 128 characters.
 </ParamField>
 
 <ParamField body="network" type="string" required>
-Supported checkout network.
+The original track's payment network, 1 to 128 characters.
 </ParamField>
 
 <ParamField body="walletAddress" type="string" required>
@@ -38,4 +38,4 @@ Positive integer with at most 18 digits. Caller-supplied amount in six-decimal U
 
 ## Response
 
-Returns `operationId`, `orderId`, `status`. Supported checkout networks are Base Sepolia (`eip155:84532`), Tempo Moderato (`eip155:42431`) and Solana devnet (`solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1`).
+Returns `operationId`, `orderId` and `status`. Complete provider approval, then [capture the order](/dev/endpoints/credits/license-capture). [License integration](/dev/guides/publish/licenses#card-checkout) connects checkout to the resulting rights.
