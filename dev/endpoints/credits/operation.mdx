@@ -27,7 +27,7 @@ Operation ID.
 </ResponseField>
 
 <ResponseField name="status" type="string">
-Current payment state.
+`pending` while the operation is unfinished, `credited` for a Credits purchase added to the balance, or `completed` for a finished license checkout.
 </ResponseField>
 
 <ResponseField name="amountAtomics" type="string">
@@ -43,5 +43,7 @@ Purchase or license operation.
 </ResponseField>
 
 <ResponseField name="coinflowPaymentId" type="string or null">
-License checkout payment ID.
+Card settlement payment ID when available.
 </ResponseField>
+
+Reading a pending operation also requests checkout reconciliation. Keep this ID to recover an interrupted purchase. [PayPal to x402](/dev/guides/paypal-x402#create-and-confirm-checkout).

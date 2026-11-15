@@ -7,11 +7,9 @@ playground: "simple"
 
 Receive signed PayPal notifications for payment reconciliation.
 
-Use [request setup](/dev/guides/connect) for account headers.
-
 ## Request
 
-PayPal sends its event JSON and webhook signature headers. This route verifies the notification and reconciles the matching payment operation.
+PayPal sends its event JSON and signature headers: `paypal-auth-algo`, `paypal-cert-url`, `paypal-transmission-id`, `paypal-transmission-sig` and `paypal-transmission-time`. This route verifies and records the notification. No account headers are required on provider notifications.
 
 ## Response
 
