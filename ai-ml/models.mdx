@@ -33,7 +33,7 @@ Read [music options](/dev/endpoints/system/options) for the modes supported by e
 | Model | Use |
 | --- | --- |
 | Cartesia `ink-whisper` | Primary transcription for spoken or sung Vibe recordings. |
-| ElevenLabs `scribe_v2` | Fallback Vibe transcription and Editor vocal transcription. ElevenLabs forced alignment places supplied lyrics against the recording. |
+| ElevenLabs `scribe_v3` | Fallback Vibe transcription and Editor vocal transcription. ElevenLabs forced alignment places supplied lyrics against the recording. |
 | Google `gemini-nano-banana-2.1` | Generates separate song-cover artwork from the brief, title and style. The cover prompt uses Rawchunks' black, acid-green, magenta and cyan palette. |
 
 Vibe audio also goes through local signal analysis, so a hum can supply musical information without transcribed words. [Saved voices](/ai-ml/voices) use ACE-Step reference conditioning and LoRA preparation.
