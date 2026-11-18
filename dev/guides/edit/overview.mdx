@@ -11,7 +11,7 @@ For a minted song, first call `POST /api/songs/{id}/version` and use the returne
 
 | Operation | Endpoint | Task returned for polling | Result |
 | --- | --- | --- | --- |
-| Rework a section | `/api/editing/repaint` | `repaint` | Pending replacement take |
+| Rework a section | `/api/editing/edit` | `edit` | Pending replacement take |
 | Add an instrument | `/api/editing/layer` | `lego` | Pending layer take |
 | Generate accompaniment | `/api/editing/apply` with `complete` | `complete` | Pending take |
 | Continue past the ending | `/api/editing/extend` | `extend` | Pending longer take |
