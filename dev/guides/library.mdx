@@ -1,6 +1,6 @@
 ---
-title: "Manage projects and albums"
-description: "Paginate songs, open editable versions and organize albums."
+title: "Manage songs, albums and playlists"
+description: "Browse releases, open editable versions and organize collections."
 ---
 
 import ClientSetup from '/snippets/dev/client-setup.mdx';
@@ -11,22 +11,18 @@ import ClientSetup from '/snippets/dev/client-setup.mdx';
 
 ```javascript
 const pageSize = 20;
-let offset = 0;
-const seen = new Set();
-while (true) {
-  const songs = await api.get('/api/songs?' +
-    new URLSearchParams({ limit: String(pageSize), offset: String(offset) }));
-  for (const song of songs) {
-    if (!seen.has(song.id)) { seen.add(song.id); addSongToYourList(song); }
-  }
-  if (songs.length < pageSize) break;
-  offset += songs.length;
-}
+const page = await api.get('/api/songs?' + new URLSearchParams({
+  paginated: 'true', limit: String(pageSize), offset: '0', sort: 'new',
+}));
+const nextOffset = page.offset + page.items.length;
+if (page.hasMore) showNextPageButton(nextOffset);
 ```
 
-`addSongToYourList` is your UI callback. Results are newest first and use offset pagination, with no total count or cursor. New catalog entries can shift later pages; deduplicate IDs while browsing.
+Render `page.items` and use `page.total` for the matching count. `showNextPageButton` is your UI callback; pass its offset to the next request. New entries can shift later pages, so deduplicate song IDs while browsing.
 
-For the owner's library, add `creator: userAddress` to the query and send the account header. The public list excludes private songs. Request a single song to get `{ song, stems, takes }`.
+Add `genre`, `search` or a public `creator` filter as needed. [New releases](/dev/endpoints/market/new) and [popular releases](/dev/endpoints/market/popular) return the same page structure; [Market groups](/dev/endpoints/market/folds) loads the grouped catalog.
+
+For the owner's private library, send `creator: userAddress` without `paginated` or catalog filters, plus the account header. This returns a song array. Request a single song to get `{ song, stems, takes }`.
 
 ## Open a minted song for editing
 
@@ -49,3 +45,9 @@ console.log(loaded.songs);
 ```
 
 A song has one album association. Check that your user owns the album and song in your product before managing membership. Album visibility is a catalog setting; do not use it to protect confidential media.
+
+## Build a playlist
+
+[Create a playlist](/dev/endpoints/playlists/create) with its creator, title and ordered `song_ids`. A song can belong to several playlists. Use [membership calls](/dev/endpoints/playlists/add-song) to add or remove individual songs, or [update `song_ids`](/dev/endpoints/playlists/update) to replace the order.
+
+[Read the playlist](/dev/endpoints/playlists/get) to load its songs in that order. Each track keeps its own listening price and playback authorization.
