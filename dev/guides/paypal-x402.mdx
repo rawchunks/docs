@@ -1,0 +1,67 @@
+---
+title: "Connect PayPal checkout to x402"
+sidebarTitle: "PayPal ↔ x402"
+description: "Fund music and metered playback by card, then read creator earnings through the API."
+---
+
+Rawchunks takes card payments through PayPal and makes them available as Credits. Paid requests spend that balance; x402 handles settlement for the service or creator. Your integration can offer card checkout, music tools, metered listening and creator analytics through the same API.
+
+## Create and confirm checkout
+
+Read [Credits offers](/dev/endpoints/credits/promo) for the packs and public PayPal client ID. Send the account headers from [payment setup](/dev/guides/payments#pay-with-credits).
+
+1. [Create an order](/dev/endpoints/credits/create-order) with `packId`, `network` and `walletAddress`. Use `{ kind: "balance" }` for `checkout` and a stable `x-idempotency-key`.
+2. Return its `orderId` to PayPal Card Fields. PayPal hosts the cardholder name, number, expiry and security-code fields.
+3. After approval, [capture the order](/dev/endpoints/credits/capture-order). Send `orderId` and the saved `operationId`.
+4. Read [operation status](/dev/endpoints/credits/operation), then [the balance](/dev/endpoints/credits/balance) after `credited`.
+
+Keep both IDs so an interrupted checkout can resume. Reuse the same idempotency key for the same purchase. Rawchunks verifies the order, account, merchant, USD amount and completed capture before adding purchased Credits.
+
+## Spend Credits through x402
+
+Send `x-credit-source: card`, the selected `x-session-user-address` and `x-network-id` on paid requests. Use the wallet authentication token when your client has one. Rawchunks reserves the operation's price from the balance and charges the completed work. Failed jobs release their unused reservation.
+
+PayPal capture and Coinflow connect the card payment to the settlement account. Rawchunks supplies an x402 v2 `batch-settlement` payment signature to Compose and sends payment preparation and settlement requests. Your client keeps using the Credits balance without asking the user to sign every service payment.
+
+```mermaid
+flowchart LR
+  A["Card · PayPal"] --> B["Purchased Credits"]
+  B --> C["Music or listening request"]
+  C --> D["x402 settlement"]
+  D --> E["Music service payments"]
+  D --> F["Listening · 80% creator / 20% platform"]
+  F --> G["Creator Dashboard · earnings API"]
+  classDef payment fill:#121212,stroke:#00ff41,color:#ffffff;
+  classDef client fill:#121212,stroke:#00ccff,color:#ffffff;
+  class A,B,D payment;
+  class C,E,F,G client;
+```
+
+### Meter listening
+
+[Open playback](/dev/endpoints/library/stream) with `Accept: application/json` and save `paymentIntentId`. Send cumulative `listenedSeconds` to [checkpoints](/dev/endpoints/library/checkpoint). Count audio that played; pausing stops that counter. Send `terminal: true` when playback ends to release the unused hold.
+
+The charge uses the track's per-minute price and accepted listening time. Repeated checkpoints bill only the increase. Creator payments split **80% to the creator and 20% to the platform**. Checkpoints return the accepted time, cumulative charge, new charge and settlement status; transaction hashes accompany receipts when available.
+
+[License checkout](/dev/endpoints/credits/license-create) uses a separate order with the song, onchain song ID, recipient and price. Follow the [license workflow](/dev/guides/publish/licenses#card-checkout) for the purchase and resulting rights.
+
+## Fetch creator analytics
+
+Use [GET /api/earnings](/dev/endpoints/analytics/earnings) with `creator` and `x-session-user-address` for that account or its linked wallet. The response includes catalog totals, network totals, a song-ID map and chronological stream and license events.
+
+```javascript
+const response = await fetch(
+  `https://api.rawchunks.space/api/earnings?creator=${encodeURIComponent(creator)}`,
+  { headers: { 'x-session-user-address': creator } },
+);
+if (!response.ok) throw new Error(`Earnings request failed: ${response.status}`);
+const { summary, songs, events } = await response.json();
+```
+
+Pass `network=base`, `tempo`, `solana` or a full network ID to filter songs, events and summary. Use `refresh=true` to request fresh data. Amounts ending in `Usd` are decimal numbers; listening durations ending in `Ms` and timestamps are milliseconds. Checkout and balance amounts remain integer strings in six-decimal USD units.
+
+### AG Grid and AG Charts
+
+Rawchunks uses AG Grid's React tables for songs, genre detail and activity, and AG Charts for profit, plays, listening time and ratio. Virtualized rows keep long activity feeds scrollable. Stable song and event IDs preserve rows during updates; search and sort menus select the records to display. Expanded blocks add columns and royalty detail, while custom cells, tooltips and chart colors follow the app's theme.
+
+You can build your own creator Dashboard from `songs`, `events` and `summary`. The app polls earnings every 15 seconds and refreshes on focus. Date windows and revenue-source filters are applied in the client; they are not query parameters on the earnings endpoint.
