@@ -1,23 +1,20 @@
 ---
-title: "Service prices and session spending"
-sidebarTitle: "Prices and payments"
-description: "Pay with USDC or prepaid Credits, and choose a spending cap."
+title: "Payments and prices"
+sidebarTitle: "Payments and prices"
+description: "Check service prices, choose Credits or USDC, and set a wallet spending cap."
 ---
 
-Open **SESSION** to fund Songwriter, generation, online edits, voice preparation, and listening. Choose **USDC**, **CREDIT CARD**, or an available **CAMPAIGN** offer. **1 Credit = $0.01**.
+import ServicePrices from "/snippets/service-prices.mdx";
+
+Open **CREDITS & SESSION** from the Credits button in the header. Choose purchased **CREDIT CARD** Credits, available **CAMPAIGN** Credits or **ON-CHAIN USDC**. **1 Credit = $0.01**.
+
+<Frame caption="Choose the source that pays for your work and listening.">
+  <img src="/images/app/session-credits.jpg" alt="Credits and Session panel with Campaign, Credit Card and On-Chain USDC payment sources." />
+</Frame>
 
 ## Service prices
 
-| Action | USD | Credits |
-| --- | ---: | ---: |
-| Run **VIBE** / Songwriter | $0.03 | 3 |
-| Generate with **FAST** | $0.05 | 5 |
-| Generate with **MASTER** (Studio Master) | $0.10 | 10 |
-| **Rework**, **Layer**, **Accompany**, **Extend**, or **Restyle** | $0.02 | 2 |
-| Isolate stems or instruments with **EXTRACT** | $0.02 | 2 |
-| Extract a selected source section | $0.02 | 2 |
-| **SAVE VOICE** from a song | $0.05 | 5 |
-| Upload a vocal reference | $0.05 | 5 |
+<ServicePrices />
 
 Vibe prepares the song form, lyrics, and cover; generating audio is a separate charge. One Vibe run followed by Fast costs **$0.08 / 8 Credits**; with Master, **$0.13 / 13 Credits**.
 
@@ -25,40 +22,28 @@ A new vocal upload is charged separately from generation. Voice preparation is i
 
 ## Start a session
 
-<Frame caption="Example project in the current Rawchunks app.">
-  <img src="/images/app/session-funding.png" alt="Session Controls with USDC, Credit Card, and Campaign funding choices." />
-</Frame>
-
-### USDC
-
-Connect your account and choose a payment network. Select **USDC** in Session, then set the cap: **100 ($1)**, **500 ($5)**, **1K ($10)**, **2.5K ($25)**, or **5K ($50)**. The custom field takes **Credits**, so enter **1000** for a $10 cap.
+Connect your account and open **ON-CHAIN USDC**. Choose the payment network, then set the cap: **100 ($1)**, **500 ($5)**, **1K ($10)**, **2.5K ($25)**, or **5K ($50)**. The custom field takes **Credits**, so enter **1000** for a $10 cap.
 
 Choose **1 HOUR**, **6 HOURS**, **24 HOURS**, or **7 DAYS**. The default is **1K ($10) for 24 hours**. Select **START SESSION** and review the approval or account-activation prompts.
 
-<Frame caption="Example project in the current Rawchunks app.">
-  <img src="/images/app/session-setup.png" alt="USDC session setup with Credit-denominated cap presets, custom cap, duration, and Start Session." />
+<Frame caption="Set the USDC spending cap and session duration.">
+  <img src="/images/app/session-usdc.jpg" alt="On-Chain USDC setup with network selection, budget presets, custom Credits amount, duration and Start Session." />
 </Frame>
 
 The cap authorizes spending; your funds stay in your wallet until used. Service payments use x402. A session belongs to one account and network.
 
-### Credit card and prepaid Credits
+## Pay with Credits
 
-Select **CREDIT CARD**, choose **1K ($10)**, **2.5K ($25)**, or **10K ($100)**, then complete the offered checkout. If you already have an available balance, **USE CREDITS** starts a session from it.
-
-Unspent prepaid Credits return to your available balance when that session ends. Card checkout availability depends on the options offered in your account.
-
-### Campaign
-
-The welcome campaign offers **100 free Credits ($1)** to the first **1,000 eligible users**, once per account. It requires a verified social, email, or passkey login. Select **CAMPAIGN** and claim the offer when available.
-
-Campaign Credits cover AI song generation and stem editing. They cannot pay another creator for streaming. The campaign starts a six-hour session.
+Buy a pack by card through PayPal or claim the available welcome offer. Credits pay directly from your balance. Follow the [Credits walkthrough](/app/credits) for checkout and switching payment sources.
 
 ## Listening and selling
 
-Listening to another creator's track uses its listed **$/MIN** rate and your active session. Your own tracks are exempt. Check the rate before playing; pausing stops listening time from increasing.
+Listening to another creator's track uses its listed **$/MIN** rate and purchased Credits or an active USDC session. Your own tracks are exempt. Check the rate before playing; pausing stops listening time from increasing.
+
+Creators receive **80%** of listening and license revenue; the platform share is **20%**. Track your releases and royalties in the [Dashboard](/app/dashboard).
 
 Song selling terms and commercial license purchases are separate from these service fees. See [publishing](/app/publish) and [licenses](/app/licenses).
 
 ## Check or end a session
 
-Reopen **SESSION** to check remaining, used, reserved, and total budget plus expiration. Refresh for current status. **END SESSION** closes the session. It does not remove a token approval from your wallet.
+Reopen **CREDITS & SESSION → ON-CHAIN USDC** to check available, used, reserved and total budget plus expiration. Select the refresh button for current status. **END SESSION** closes the session. It does not remove a token approval from your wallet.
