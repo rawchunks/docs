@@ -72,6 +72,7 @@
               "app/overview",
               "app/account",
               "app/payments",
+              "app/credits",
               "app/generate"
             ]
           },
@@ -108,6 +109,7 @@
             "group": "Library and Market",
             "pages": [
               "app/library",
+              "app/dashboard",
               "app/publish",
               "app/licenses",
               "app/market"
@@ -130,6 +132,7 @@
             "pages": [
               "dev/guides/connect",
               "dev/guides/payments",
+              "dev/guides/paypal-x402",
               "dev/guides/jobs"
             ]
           },
@@ -234,7 +237,7 @@
             "pages": [
               "dev/endpoints/editing/source",
               "dev/endpoints/editing/extract",
-              "dev/endpoints/editing/repaint",
+              "dev/endpoints/editing/edit",
               "dev/endpoints/editing/layer",
               "dev/endpoints/editing/extend",
               "dev/endpoints/editing/remix",
@@ -284,7 +287,18 @@
               "dev/endpoints/library/delete-song-take",
               "dev/endpoints/library/delete-take",
               "dev/endpoints/library/stream",
-              "dev/endpoints/library/checkpoint"
+              "dev/endpoints/library/checkpoint",
+              "dev/endpoints/library/play"
+            ]
+          },
+          {
+            "group": "Public catalog",
+            "expanded": false,
+            "pages": [
+              "dev/endpoints/market/new",
+              "dev/endpoints/market/popular",
+              "dev/endpoints/market/folds",
+              "dev/endpoints/market/genre-covers"
             ]
           },
           {
@@ -298,6 +312,20 @@
               "dev/endpoints/albums/delete",
               "dev/endpoints/albums/add-song",
               "dev/endpoints/albums/remove-song"
+            ]
+          },
+          {
+            "group": "Playlists",
+            "expanded": false,
+            "pages": [
+              "dev/endpoints/playlists/list",
+              "dev/endpoints/playlists/create",
+              "dev/endpoints/playlists/get",
+              "dev/endpoints/playlists/update",
+              "dev/endpoints/playlists/add-song",
+              "dev/endpoints/playlists/remove-song",
+              "dev/endpoints/playlists/play",
+              "dev/endpoints/playlists/delete"
             ]
           },
           {
@@ -342,6 +370,37 @@
               "dev/endpoints/accounts/consent",
               "dev/endpoints/accounts/guides-get",
               "dev/endpoints/accounts/guides"
+            ]
+          },
+          {
+            "group": "Creator analytics",
+            "expanded": false,
+            "pages": [
+              "dev/endpoints/analytics/earnings"
+            ]
+          },
+          {
+            "group": "Social sign-in",
+            "expanded": false,
+            "pages": [
+              "dev/endpoints/oauth/start",
+              "dev/endpoints/oauth/callback",
+              "dev/endpoints/oauth/google",
+              "dev/endpoints/oauth/telegram"
+            ]
+          },
+          {
+            "group": "Comments, likes and follows",
+            "expanded": false,
+            "pages": [
+              "dev/endpoints/community/comments",
+              "dev/endpoints/community/comment-create",
+              "dev/endpoints/community/comment-delete",
+              "dev/endpoints/community/likes",
+              "dev/endpoints/community/like",
+              "dev/endpoints/community/follows",
+              "dev/endpoints/community/creator-social",
+              "dev/endpoints/community/follow"
             ]
           },
           {

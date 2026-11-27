@@ -30,7 +30,7 @@ Call the canonical paths under `https://api.rawchunks.space`. Use [request setup
 | --- | --- | --- |
 | `POST` | `/api/editing/source` | [Upload source audio](/dev/endpoints/editing/source) |
 | `POST` | `/api/editing/extract` | [Extract an instrument](/dev/endpoints/editing/extract) |
-| `POST` | `/api/editing/repaint` | [Rework a section](/dev/endpoints/editing/repaint) |
+| `POST` | `/api/editing/edit` | [Rework a section](/dev/endpoints/editing/edit) |
 | `POST` | `/api/editing/layer` | [Layer an instrument](/dev/endpoints/editing/layer) |
 | `POST` | `/api/editing/extend` | [Extend music](/dev/endpoints/editing/extend) |
 | `POST` | `/api/editing/remix` | [Restyle audio](/dev/endpoints/editing/remix) |
@@ -79,6 +79,16 @@ Call the canonical paths under `https://api.rawchunks.space`. Use [request setup
 | `DELETE` | `/api/takes/{id}` | [Delete a take by ID](/dev/endpoints/library/delete-take) |
 | `GET` | `/api/songs/{id}/stream` | [Open paid playback](/dev/endpoints/library/stream) |
 | `POST` | `/api/songs/{id}/stream/checkpoint` | [Settle a listening checkpoint](/dev/endpoints/library/checkpoint) |
+| `POST` | `/api/songs/{id}/play` | [Record a public play](/dev/endpoints/library/play) |
+
+## Public catalog
+
+| Method | Path | Reference |
+| --- | --- | --- |
+| `GET` | `/api/songs/new` | [List new releases](/dev/endpoints/market/new) |
+| `GET` | `/api/songs/popular` | [List popular releases](/dev/endpoints/market/popular) |
+| `GET` | `/api/market/folds` | [Read Market groups](/dev/endpoints/market/folds) |
+| `GET` | `/api/genres/covers` | [Read genre artwork](/dev/endpoints/market/genre-covers) |
 
 ## Albums
 
@@ -91,6 +101,19 @@ Call the canonical paths under `https://api.rawchunks.space`. Use [request setup
 | `DELETE` | `/api/albums/{id}` | [Delete an album](/dev/endpoints/albums/delete) |
 | `POST` | `/api/albums/{id}/songs` | [Add a song to an album](/dev/endpoints/albums/add-song) |
 | `DELETE` | `/api/albums/{id}/songs/{songId}` | [Remove a song from its album](/dev/endpoints/albums/remove-song) |
+
+## Playlists
+
+| Method | Path | Reference |
+| --- | --- | --- |
+| `GET` | `/api/playlists` | [List playlists](/dev/endpoints/playlists/list) |
+| `POST` | `/api/playlists` | [Create a playlist](/dev/endpoints/playlists/create) |
+| `GET` | `/api/playlists/{id}` | [Read a playlist](/dev/endpoints/playlists/get) |
+| `PATCH` | `/api/playlists/{id}` | [Update a playlist](/dev/endpoints/playlists/update) |
+| `POST` | `/api/playlists/{id}/songs` | [Add a song](/dev/endpoints/playlists/add-song) |
+| `DELETE` | `/api/playlists/{id}/songs/{songId}` | [Remove a song](/dev/endpoints/playlists/remove-song) |
+| `POST` | `/api/playlists/{id}/play` | [Record a playlist play](/dev/endpoints/playlists/play) |
+| `DELETE` | `/api/playlists/{id}` | [Delete a playlist](/dev/endpoints/playlists/delete) |
 
 ## Songwriter
 
@@ -133,6 +156,34 @@ Call the canonical paths under `https://api.rawchunks.space`. Use [request setup
 | `GET` | `/api/user/guides/{address}` | [Read completed guides](/dev/endpoints/accounts/guides-get) |
 | `POST` | `/api/user/guides` | [Save completed guides](/dev/endpoints/accounts/guides) |
 
+## Comments, likes and follows
+
+| Method | Path | Reference |
+| --- | --- | --- |
+| `GET` | `/api/songs/{id}/comments` | [Read song comments](/dev/endpoints/community/comments) |
+| `POST` | `/api/songs/{id}/comments` | [Post a song comment](/dev/endpoints/community/comment-create) |
+| `DELETE` | `/api/songs/{id}/comments/{commentId}` | [Delete a song comment](/dev/endpoints/community/comment-delete) |
+| `GET` | `/api/likes` | [Read liked songs](/dev/endpoints/community/likes) |
+| `POST` | `/api/songs/{id}/like` | [Like or unlike a song](/dev/endpoints/community/like) |
+| `GET` | `/api/follows` | [Read followed creators](/dev/endpoints/community/follows) |
+| `GET` | `/api/creators/{creatorAddress}/social` | [Read creator followers](/dev/endpoints/community/creator-social) |
+| `POST` | `/api/creators/{creatorAddress}/follow` | [Follow or unfollow a creator](/dev/endpoints/community/follow) |
+
+## Social sign-in
+
+| Method | Path | Reference |
+| --- | --- | --- |
+| `GET` | `/api/oauth/{provider}/start` | [Start social sign-in](/dev/endpoints/oauth/start) |
+| `GET` | `/api/oauth/{provider}/callback` | [Complete social sign-in](/dev/endpoints/oauth/callback) |
+| `POST` | `/api/oauth/google/exchange` | [Exchange a Google code](/dev/endpoints/oauth/google) |
+| `POST` | `/api/oauth/telegram/verify` | [Verify Telegram sign-in](/dev/endpoints/oauth/telegram) |
+
+## Creator analytics
+
+| Method | Path | Reference |
+| --- | --- | --- |
+| `GET` | `/api/earnings` | [Creator earnings, song metrics and activity](/dev/endpoints/analytics/earnings) |
+
 ## Credits and checkout
 
 | Method | Path | Reference |
@@ -149,10 +200,10 @@ Call the canonical paths under `https://api.rawchunks.space`. Use [request setup
 
 ## Route aliases
 
-`/vibe/*`, `/strudel/*` and `/voices/*` expose the same service contracts as their `/api` forms. Profile updates also accept `PUT` and `POST`; consent and guide writes also accept `PUT`.
+`/vibe/*`, `/strudel/*`, `/voices/*` and `/oauth/*` expose the same service contracts as their `/api` forms. Profile updates also accept `PUT` and `POST`; consent, guide and playlist writes also accept `PUT`.
 
 Editing supports `/api/editing/commit` for commits, `/api/editing/takes/activate` for activation, and `/api/editing/reset` with a body `songId`. Listening supports `/api/stream/{id}` and `/api/stream/{id}/checkpoint`. PayPal notifications also use `/api/payments/paypal/webhook`.
 
-The top-level `/generate`, `/status/{taskId}`, `/songs`, `/songs/{id}`, `/songs/{id}/stream`, `/stream/{id}`, `/sample`, `/format`, `/repaint`, `/layer`, `/extend`, `/remix`, `/isolate`, `/reset`, `/voice` and account paths forward to the corresponding service contracts.
+The top-level `/generate`, `/status/{taskId}`, `/songs`, `/songs/{id}`, `/songs/{id}/stream`, `/stream/{id}`, `/earnings`, `/sample`, `/format`, `/edit`, `/layer`, `/extend`, `/remix`, `/isolate`, `/reset`, `/voice` and account paths forward to the corresponding service contracts.
 
 [Onchain calls](/dev/guides/publish/contract-reference) use wallet contracts and programs separately from REST.
