@@ -1,29 +1,35 @@
 ---
-title: "Sculpt the waveform"
-sidebarTitle: "Wave sculpting"
-description: "Shape an audio clip directly or use the Wave Sculpt controls."
+title: "Edit a clip on the timeline"
+sidebarTitle: "Clip tools and vocal pitch"
+description: "Split, stretch or sculpt a clip and tune individual vocal notes."
 ---
 
-Focus an audio lane or Master, then open **FX → WAV**. The waveform mode buttons choose **Granular wave mode** or **Smooth curve timer mode**.
+Select the clip you want to change. The tool row below the arrangement changes what a drag does.
 
-<Frame caption="Example project in the current Rawchunks app.">
-  <img src="/images/app/editor-wave-sculpt.jpg" alt="Audio waveform and Wave Sculpt panel with Crest, Texture, Drive, Fade In, Fade Out, and Reset." />
+| Tool | Use it to |
+| --- | --- |
+| **Select** | Mark the passage you want to audition or edit. |
+| **Sculpt** | Reshape a local part of the waveform. |
+| **Split** | Divide a clip at the point you click. |
+| **Warp** | Move timing anchors to stretch a phrase into place. |
+| **Slip** | Shift the source audio inside the clip boundaries. |
+
+Drag the corner fade handles to soften an edit. Use the clip's gain handle to adjust its level independently of the channel fader. **Auto** opens track automation. **Spectral** opens the time-frequency view for a more selective edit.
+
+## Shape part of the waveform
+
+Choose **Sculpt**. In granular mode, drag a peak to reshape it. Use **Alt** with the wheel to change the radius. In curve mode, drag the four control points for a smoother change. The reset control clears the selected track’s sculpt.
+
+## Remove a sound by frequency
+
+1. Open **Spectral**. Choose **Spec** for the spectrogram or **Blend** to see the waveform over it.
+2. Draw around the sound with **Box** or **Lasso**. Use **Brush** for a softer edge or **Comb** to select a tone and its harmonics. Set **Gain** to cut or boost that region. **Heal** repairs a small interruption using the surrounding audio.
+3. Turn on **Δ Residual** to hear what the edit changes. Choose **Apply** when the selection sounds right.
+
+<Frame caption="The spectral toolbar above the arrangement.">
+  <img src="/images/app/spectrum.jpg" alt="A vocal recording open in the spectrogram with Box, Brush, Lasso, Comb, Heal, gain, residual audition and Apply." />
 </Frame>
 
-## Shape the audio
+## Tune a vocal
 
-In **Granular** mode, drag vertically on a wave peak to change its shape. A horizontal mouse drag selects a time range; a held or vertical drag sculpts the wave. On a phone, dragging the wave sculpts it; use **SECTION** for range selection.
-
-In **Smooth curve** mode, drag the curve nodes to adjust a broader part of the clip. Fade handles at the upper corners change its entrance and ending. Clear a range selection if its handles get in the way.
-
-## Use the controls
-
-| Control | What you adjust |
-| --- | --- |
-| **CREST** | The strength of peaks |
-| **TEXTURE** | The waveform's texture |
-| **DRIVE** | Drive applied to the audio |
-| **FADE IN / FADE OUT** | The entrance and ending |
-| **RESET** | Clear sculpt changes for the current target |
-
-Listen while making small changes. **Undo** can return to a recent state; [commit a snapshot](/app/history) before a larger experiment.
+Select the vocal lane, then **Tune**, or choose **Instr → Vocal Pitch**. Choose the vocal track, root and scale. Drag a voiced note with **Pitch**, or use **Drift**, **Vibrato**, **Formant** and **Gain** to change one part of its sound. Use **Split Sibilant** to separate an unpitched consonant. For doubled vocals, choose the target double in **Vocal Stack Alignment** and set how tightly it follows the lead.
