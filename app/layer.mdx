@@ -1,31 +1,20 @@
 ---
 title: "Add an instrument with Layer"
 sidebarTitle: "Layer"
-description: "Generate a new part alongside the song or selected reference lanes."
+description: "Write a new part against the song or selected tracks."
 ---
 
 import EditResult from "/snippets/app/edit-result.mdx";
 
-Use **LAYER** for one new part: a bass line, percussion, or a guitar answer between vocal lines.
+Open **AI Edits → Layer**. Choose the instrument under **Instrument**. The parameter button opens the full list.
 
-<Steps>
-  <Step title="Choose the reference">
-    Start with Master, or use **L** on source lanes to choose what should guide the part. Choosing an ordinary lane removes Master from the reference set; you can combine several reference lanes. Select a range if you only need part of the song.
-  </Step>
-  <Step title="Choose the instrument">
-    Open **LAYER → STEM**. Choose an instrument preset or enter a **CUSTOM INSTRUMENT TARGET**, such as cello or sax. Describe what it should play in the prompt.
+1. Select a passage for a short part or leave the whole song in view.
+2. Describe the performance, such as “Answer the last line of each verse with two muted guitar notes.”
+3. Use the track buttons under **Takes / CTX** to include the parts the new instrument should follow. Open the parameters to choose a MIDI guide when the project has a suitable note track.
+4. Run **Layer**. Play the new part alongside Master and mute its lane to compare.
 
-    **Vocals** and **Backing Vocals** open the lyrics editor. Write the words for the new vocal part there.
-  </Step>
-  <Step title="Generate and listen">
-    Select **LAYER**. It uses **Flexible** mode. The result appears in its instrument lane with a numbered take selector.
-  </Step>
-</Steps>
-
-<Frame caption="Example project in the current Rawchunks app.">
-  <img src="/images/app/editor-layer.jpg" alt="Layer dialog showing instrument presets and a custom instrument target." />
+<Frame caption="Guitar selected as the new part.">
+  <img src="/images/app/layering.jpg" alt="Layer tab with instrument choices, quality, take count and reference stems." />
 </Frame>
-
-Choose **ORG** to hear an existing source stem, or a numbered take to hear the generated part. The lane's **Merge Layer** checkmark keeps that take in the lane. To combine a layer with Master, use the [take controls](/app/takes-merge#layer-on-master).
 
 <EditResult />
