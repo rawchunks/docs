@@ -1,29 +1,19 @@
 ---
-title: "Rework a section"
-sidebarTitle: "Rework"
-description: "Generate a different take for a selected part of your song."
+title: "Edit a section"
+sidebarTitle: "Edit a section"
+description: "Replace a passage and control how closely it follows the source."
 ---
 
 import EditResult from "/snippets/app/edit-result.mdx";
 
-Select a range, then **REWORK** beside it. You can also choose **REWORK** in AI Studio.
+Select the lane and drag across the passage. Open **AI Edits → Edit**. The target badge and duration show what will change.
 
-<Steps>
-  <Step title="Describe the change">
-    Enter the new part in the prompt: “A dry snare and sparse bass under the vocal,” for example. The prompt's expand icon gives you more writing space. Open **LYRICS** if the section needs different words.
-  </Step>
-  <Step title="Set the intensity">
-    Open **INTENSITY**. Choose **Subtle (0%)**, **Light (25%)**, **Balanced (50%)**, **Strong (75%)**, or **Bold (100%)**, or adjust the slider between them. Lower values keep more of the source; higher values request a larger change.
+1. Describe what you want to hear. For example, “Keep the piano rhythm and thin out the left hand.”
+2. Set **Intensity**. Start low for a small change. Open the parameters beside it to adjust the crossfade at the edges.
+3. Under **Takes / CTX**, select any reference tracks the edit should follow. For different words, use the [lyrics dock](/app/editor/lyrics).
 
-    **BOUNDARY SEAM CROSSFADE** covers **0–2 seconds**. Use it to adjust the join around the section, then listen to that boundary in the result.
-  </Step>
-  <Step title="Generate the take">
-    Choose an available **Flexible**, **Detailed**, or **Fast** mode. Select **REWORK** and wait for the take.
-  </Step>
-</Steps>
-
-<Frame caption="Example project in the current Rawchunks app.">
-  <img src="/images/app/editor-rework.jpg" alt="Rework settings dialog with five intensity presets, intensity slider, boundary crossfade, and quality choices." />
+<Frame caption="Intensity and reference tracks for a section edit.">
+  <img src="/images/app/editing.jpg" alt="AI Edits with Edit selected, intensity slider, quality and take count." />
 </Frame>
 
 <EditResult />
