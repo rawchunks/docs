@@ -1,56 +1,35 @@
 ---
-title: "Use the editor"
+title: "Use the audio editor"
 sidebarTitle: "Editor overview"
-description: "Find the focused waveform, stem matrix, manual tools, and AI Studio."
+description: "Find your way around the arrangement, mixer, instruments and AI edits."
 ---
 
-Open a completed track with **EDIT** in Studio, or **PROFILE → MY SONGS → ••• → AUDIO EDITOR**. Editing a minted version creates a new editable version.
+In **Workspace → Songs**, select your track and choose **Audio Editor**. The top half shows the arrangement. Each row is a track. The workbench below follows the track you select.
 
-<Frame caption="Example project in the current Rawchunks app.">
-  <img src="/images/app/editor-overview.jpg" alt="Editor with transport, focused Master waveform, miniature Master horizon, stem matrix, Mixer, and AI Studio." />
+<Frame caption="Master and four stems in the Audio Editor.">
+  <img src="/images/app/timeline.jpg" alt="Arrangement with Master, Vocals, Bass, Drums and Other above the mixer and AI Edits dock." />
 </Frame>
 
-## Find your way around
+## Select a passage
 
-The top transport plays the arrangement. Below it, the large waveform shows the selected lane. The small **MST** waveform returns focus to Master.
+1. Choose **Select** below the timeline. Drag across the waveform from the start of the phrase to its end.
+2. Use **Audition** to hear that range. Turn on the loop in the transport to repeat it while you work.
+3. Choose **Extract Section** to keep a slice, or **Edit Section** to generate a different performance. Clear the selection to work on the whole track.
 
-The stem matrix holds your other lanes and takes. Select a square to focus it; use its play icon to hear it alone. **+N** opens the remaining tracks and takes. **Master** holds the song's main audio.
-
-The manual toolbox sits beside the matrix. Its bottom dock shows recent tools and shortcuts. Open **+N** for the others: **FX**, **MIXER**, **KEYS**, **DRUMS**, **CODE**, **SAMPLE**, and **HISTORY**.
-
-**AI Studio** runs along the bottom. Select an operation, enter your prompt, and open its summary button for settings. The target badge shows the lane and selected range.
-
-## Select and listen
-
-Drag horizontally over an audio waveform to select a range. Adjust the start and end handles, or drag the move handle to reposition it. The selection's controls offer **AUDITION**, **EXTRACT**, **REWORK**, and **×** to clear it. On a phone, use **SECTION** to open a range selector.
-
-<Frame caption="Example project in the current Rawchunks app.">
-  <img src="/images/app/editor-timeline.jpg" alt="Selected waveform range with Audition, Extract, Rework, and clear controls." />
-</Frame>
-
-| Control | What it does |
-| --- | --- |
-| **PLAY / PAUSE** | Play or pause the arrangement |
-| Stop square | Stop and return to the beginning |
-| Return-to-zero icon | Seek to the beginning |
-| Loop icon | Repeat the selection, or the whole song when no range is selected |
-| **AUDITION** | Play the selected section |
-| Lane play icon | Hear that lane alone |
-| **M / S** | Mute or solo a lane |
-
-Outside text fields, **Space** plays or pauses, **Shift+Space** auditions a selection, **L** toggles looping, and **Home** or **0** returns to the start. Select the header's **BPM** badge to set the project tempo for your patterns.
+Use **M** to mute a lane, **S** to solo it and **R** to arm it for recording. The comparison button in the header switches between your mix and the original. Open the timing control beside the transport to change BPM, meter or snap. **60s** recovers up to a minute of recent live audio to the armed or selected track. For a phrase played on a MIDI controller, use [Capture MIDI in Keys](/app/keys).
 
 ## Choose a tool
 
-| Work | Guide |
+| What you want to do | Where to go |
 | --- | --- |
-| Change a section | [Rework](/app/rework) |
-| Pull out audio or stems | [Extract and separate](/app/extract-separate) |
-| Add a part or backing arrangement | [Layer](/app/layer), [Accompany](/app/accompany) |
-| Continue or change the style | [Extend and Restyle](/app/extend-restyle) |
-| Keep an edit | [Takes and merging](/app/takes-merge) |
-| Write your own parts | [Keys](/app/keys), [Drums](/app/drums), [Code](/app/live-code), [Sampler](/app/samples) |
-| Shape and balance audio | [Wave sculpting](/app/wave-sculpting), [Mixer and effects](/app/mixer-effects) |
-| Return to saved work | [History](/app/history) |
+| Cut, slip, warp or change one clip | [Timeline tools](/app/wave-sculpting) |
+| Replace a phrase or change its voice | [Edit](/app/rework), [Remix](/app/extend-restyle#remix) |
+| Separate vocals, instruments or a drum kit | [Extract and isolate](/app/extract-separate) |
+| Add one part, write backing or continue the song | [Layer](/app/layer), [Accompany](/app/accompany), [Extend](/app/extend-restyle) |
+| Program notes, drums or loops | [Keys](/app/keys), [Drums](/app/drums), [Pattern](/app/live-code), [Sampler](/app/samples) |
+| Time the words or tune a vocal | [Lyrics](/app/editor/lyrics), [Vocal pitch](/app/wave-sculpting#tune-a-vocal) |
+| Mix, master or compare a reference | [Mixer and effects](/app/mixer-effects), [Master and monitor](/app/mastering) |
+| Keep a take or compare versions | [Takes and merging](/app/takes-merge), [History and branches](/app/history) |
+| Deliver a mix, stems or a score | [Export](/app/export) |
 
-The document icon on the waveform opens the [song's lyrics](/app/lyrics#lyrics-in-the-editor). **Undo**, **Redo**, and **COMMIT** sit beside it.
+Use the magnifying glass in the header to find an action by name. On a smaller screen, open the workbench menu to switch tools.
