@@ -1,35 +1,25 @@
 ---
-title: "Extract a section or separate stems"
-sidebarTitle: "Extract and separate"
-description: "Save a source slice, or isolate the instruments in a recording."
+title: "Extract a section or isolate stems"
+sidebarTitle: "Extract and isolate"
+description: "Cut a phrase, separate a mix or clean an existing stem."
 ---
-
-**EXTRACT** appears in two places. Beside a selected waveform range, it cuts an audio slice. In AI Studio, it isolates instruments.
 
 ## Extract a section
 
-1. Focus Master or a source stem and select the range.
-2. Select **EXTRACT** beside **AUDITION** and **REWORK**.
-3. Wait for the take and WAV download. Find the take in the matrix or **+N** vault.
-
-<Frame caption="Example project in the current Rawchunks app.">
-  <img src="/images/app/editor-timeline.jpg" alt="Selected range with the Extract action beside Audition and Rework." />
-</Frame>
-
-The slice uses the source audio. It does not export the complete arrangement with every added lane and effect.
+Select a time range on the waveform and choose **Extract Section** beside **Audition**. The take contains that interval of the source. For a slice with your arrangement and effects, choose **Selection** in [Export](/app/export).
 
 ## Isolate instruments
 
-1. Choose **EXTRACT** in AI Studio.
-2. Open **TARGET**, or select a visible quick target.
-3. Choose **All**, **Vocals**, **Drums**, **Bass**, **Other**, or **Instrumental**. Additional targets include backing vocals, guitar, keyboard, percussion, strings, synth, FX, brass, and woodwinds.
-4. Select **EXTRACT** and wait for the result.
-5. Choose a resulting lane in the matrix or vault. Use its play icon to check it, then **M**, **S**, and [Mixer](/app/mixer-effects) to balance it.
+Open **AI Edits → Extract**. Choose a target such as **Vocals**, **Bass** or **Instrumental**. Choose a separator and a pass count. The **Extract** button shows the cost for those settings.
 
-<Frame caption="Example project in the current Rawchunks app.">
-  <img src="/images/app/editor-separate.jpg" alt="Extract settings dialog with standard stem targets and specific instrument targets." />
+<Frame caption="Choose what to keep and how to separate it.">
+  <img src="/images/app/extraction.jpg" alt="Extract panel with target instruments, separators and one-, two- and three-pass options." />
 </Frame>
 
-New stems can start muted. Check **M** before arrangement playback. The matrix's **SPLIT STEMS** shortcut requests all stems when no extracted stems exist.
+**Isolate 6-Stem** puts the split and cleanup controls together. Choose **6-Stem Split** for vocals, drums, bass, guitar, piano and other. Choose **5-Piece Drum Kit** to split a drum part into kick, snare, toms, hi-hat and cymbals. **De-Bleed** reduces spill from other instruments. **De-Reverb** separates room sound from the dry part.
 
-Both actions use your [session budget](/app/payments#service-prices).
+<Frame caption="Split a kit or clean up a stem.">
+  <img src="/images/app/isolation.jpg" alt="Isolate panel showing six-stem split, five-piece kit, De-Bleed, De-Reverb and cleanliness choices." />
+</Frame>
+
+Select **Isolate**, then listen to each result with its lane play control. Unmute the stems you want in the mix. Mute Master when listening to a reconstruction from stems.
