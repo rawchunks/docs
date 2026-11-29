@@ -1,29 +1,17 @@
 ---
-title: "Import or record a sample"
+title: "Import, record or slice a sample"
 sidebarTitle: "Sampler"
-description: "Preview audio, choose a slice, and add it as a lane."
+description: "Play a sliced recording across the keyboard or import it into the arrangement."
 ---
 
-Open **SAMPLE** in the manual dock or **+N** menu.
+Open **+ Sampler** under the timeline, or **Instr → Open Sampler**. Drop in an audio file, browse for one, record a microphone, or choose an available stem to chop.
 
-<Steps>
-  <Step title="Choose audio">
-    Drop one file into the importer or select its browse area. It accepts **WAV**, **MP3**, **FLAC**, and **OGG**; playback depends on your browser's audio support.
-
-    To record a microphone, select **RECORD**, allow microphone access, then stop when finished.
-  </Step>
-  <Step title="Choose a slice">
-    **PREVIEW** plays the full recording. Choose **2**, **4**, **8**, or **16 SLICES**, then select a slice to hear and choose it. Full-file Preview clears the slice selection.
-  </Step>
-  <Step title="Import the part">
-    Select **IMPORT**. The app saves the audio and adds the chosen slice, or the whole recording, as a sample lane at the start of the timeline.
-  </Step>
-</Steps>
-
-<Frame caption="Example project in the current Rawchunks app.">
-  <img src="/images/app/editor-sampler.jpg" alt="Sample tool with a local four-second example file, slice dropdown, waveform slices, Preview, Replace, Record, and Import." />
+<Frame caption="The expanded sampler accepts a recording or audio file.">
+  <img src="/images/app/sampler.jpg" alt="Multi-zone Sampler with a drop area and controls for recording and playing audio." />
 </Frame>
 
-**REPLACE** chooses another file. Slices divide the recording equally; they do not detect drum hits automatically.
+1. Choose equal slices or **Auto-Slice Transients** to put boundaries at attacks. Drag a slice marker on the waveform to correct it.
+2. Play the zones and adjust their envelopes, key ranges or loops. Import an **SFZ** map if you already have key and velocity layers.
+3. Choose **Import** to add the audio to the timeline. If a recording match requires license proof, select its source, attach the receipt and use **Sign & Import Sample**.
 
-For a vocal reference used in generation, use [Voice](/app/voices). The waveform add menu's **AUDIO** choice adds a source-song clip; **SAMPLER** opens this importer for your own audio.
+To keep a vocal as a reusable voice, choose **Save Voice**. [Using a saved voice](/app/voices)
