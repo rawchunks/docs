@@ -1,28 +1,22 @@
 ---
-title: "Save and restore project snapshots"
-sidebarTitle: "History and snapshots"
-description: "Use Undo and Redo, save milestones, and return to an earlier arrangement."
+title: "Save snapshots and compare branches"
+sidebarTitle: "History and branches"
+description: "Keep an alternate mix, hear what changed and bring selected edits back."
 ---
 
-Rawchunks saves unfinished editing work as you go. **Undo** and **Redo** on the waveform control bar handle recent arrangement changes.
+Use **Undo** and **Redo** in the header for recent edits. **History → Takes** holds audio candidates. **Snapshots** holds saved arrangement states.
 
-## Save a milestone
+## Save an alternate mix
 
-1. Select **COMMIT** on the waveform bar or in **HISTORY**.
-2. Enter a short description, such as “Before the chorus rework.”
-3. Select **SAVE SNAPSHOT** with your account connected.
-4. Open **HISTORY → COMMITS** to see the saved milestone.
+1. Open the branch button in the header. It shows the current branch name, usually **main**.
+2. Enter a name and choose **Branch** to work on a separate version. Enter a snapshot note and choose **Save** at a point you want to keep.
+3. Under **Branches & Diff**, choose the version to compare against and select **Audio Diff**. Play **A** for the current version, **B** for the comparison, or **Δ** to hear the difference.
+4. Tick the changes to keep, then use the merge button. To return to a saved arrangement, choose **Restore** beside its snapshot.
 
-<Frame caption="Example project in the current Rawchunks app.">
-  <img src="/images/app/editor-history.jpg" alt="History with Takes and Commits tabs, an example saved milestone, and Restore button." />
+<Frame caption="Compare a snapshot and choose individual changes to merge.">
+  <img src="/images/app/diff.jpg" alt="Branches and Audio Diff dialog with A, B and difference audition, change checkboxes and snapshot history." />
 </Frame>
 
-## Restore a snapshot
+## Work with someone else
 
-Choose a commit under **COMMITS**, then **RESTORE**. The editor applies saved track settings and tempo. Commit your current work first if you want a milestone to return to.
-
-## Inspect takes
-
-**TAKES** lists the available candidates. Select one to reveal **PLAY**, **MOUNT**, and its delete control. **MOUNT** becomes **BASE** when active. Rework and extracted takes mount for comparison; a Layer switches the active version of its instrument lane. Neither action merges audio into Master.
-
-A snapshot saves an arrangement state. [Merging](/app/takes-merge) keeps chosen audio in Master; [downloading](/app/library#download-a-song) retrieves the song file.
+Open **Live Room** in the same window. The owner can invite a wallet address as an editor or viewer and manage room access. Use timecode notes to leave feedback at the playhead.
