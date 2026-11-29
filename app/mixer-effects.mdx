@@ -1,45 +1,23 @@
 ---
 title: "Balance lanes and add effects"
 sidebarTitle: "Mixer and effects"
-description: "Adjust level and tone, then add effects or spatial placement."
+description: "Set track levels, route a signal and build an insert chain."
 ---
 
-Focus a lane and open **MIXER**. Its channel badge cycles the target. The fader adjusts level; **PAN** sets left/right position. **BASS**, **MID**, and **HIGH** cover **−12 to +12 dB**. Double-click controls to reset them.
+Open **Mix** below the timeline. Play the busiest passage. Set each fader against the other tracks, then use the pan control to place it. **S** solos a channel. **Dim Solo** lets you hear the other channels quietly. Open **Routing** for buses and sends.
 
-A selected Master range adds **TRIM** for its level. Check the whole song after tone changes; the section's EQ controls affect Master tone beyond that range.
-
-<Frame caption="Example project in the current Rawchunks app.">
-  <img src="/images/app/editor-mixer.jpg" alt="Current Mixer with target badge, level fader, tone controls, filter, and pan." />
+<Frame caption="Each stem has a channel strip. Master sits beside the meters.">
+  <img src="/images/app/console.jpg" alt="Mixer with four stem faders, pan and high-pass controls, Master, EQ and loudness meters." />
 </Frame>
 
-## Add effects
+## Add effects to one track
 
-Open **FX**. Check the target badge, choose a module, enable **ON**, then adjust it while listening. EQ starts enabled; other effect modules start bypassed.
+1. Select **+ FX** on its strip, or open **FX** and choose the track badge at the top. Check that badge before adding a device.
+2. Choose **Devices** for the built-in effects, **Plugins** for the plugin shelf, or **Presets** for a chain. Select the device you want to insert.
+3. Open the device in the chain to adjust it. Bypass it to compare. Order matters. A delay before distortion feeds its repeats back through the distortion.
 
-| Tab | Controls |
-| --- | --- |
-| **WAV** | [Wave sculpting](/app/wave-sculpting) |
-| **EQ** | Low, Mid, High gain |
-| **FLT** | Filter type, cutoff, resonance |
-| **DRV** | Drive and dry/wet blend |
-| **CHR** | Chorus rate, depth, blend |
-| **DLY** | Delay time, feedback, blend |
-| **REV** | Reverb decay and blend |
-| **CMP** | Compressor threshold, ratio, attack, release |
-| **3D** | Spatial azimuth, elevation, distance |
-
-<Frame caption="Example project in the current Rawchunks app.">
-  <img src="/images/app/editor-effects.jpg" alt="FX panel with target badge and tabs for wave sculpting, EQ, filter, drive, chorus, delay, reverb, compressor, and 3D." />
+<Frame caption="Choose the target channel before adding an insert.">
+  <img src="/images/app/devices.jpg" alt="FX rack with track badges and the Devices, Plugins, Presets and Samples tabs." />
 </Frame>
 
-Enable **FLT** before using Mixer's filter cutoff. Delay presets use fixed times, so check them against the project tempo.
-
-## Place a sound in 3D
-
-Choose **3D**, turn it **ON**, then set **AZIMUTH** for direction around you, **ELEVATION** for height, and **DISTANCE** for how far away the sound sits. Listen on headphones while positioning it.
-
-<Frame caption="Example project in the current Rawchunks app.">
-  <img src="/images/app/editor-spatial.jpg" alt="3D binaural effect enabled with azimuth, elevation, and distance sliders." />
-</Frame>
-
-Master effects also affect takes mounted on it. Ordinary lanes have their own settings. [Source extraction](/app/extract-separate#extract-a-section) does not bake these effects into its slice.
+Use **EQ** to inspect competing frequencies across tracks. Use [Master and monitor](/app/mastering) for the final bus, spatial placement and reference listening.
