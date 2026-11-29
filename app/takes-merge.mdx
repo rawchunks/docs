@@ -1,48 +1,33 @@
 ---
 title: "Compare, mount and merge takes"
 sidebarTitle: "Takes and merging"
-description: "Listen to candidates and keep the parts you choose."
+description: "Audition alternatives and keep the parts that belong in the mix."
 ---
-
-A **take** is a candidate from an edit or extraction. Mounting puts it in the arrangement for comparison. Merging keeps the chosen audio.
-
-Full-song Restyle results use **#TK1**, **#TK2**, and the other numbered buttons beside **MASTER**. Choose **MASTER** to return to the base mix.
 
 ## Mount a section on Master
 
-For a Rework or extracted section:
+Open **History → Takes**. Select a take and choose **Play** to hear it alone. Choose **Mount** to put it in the arrangement. **Base** marks a mounted take. Play across both ends of the edit to hear it in context.
 
-1. Select a take in the matrix, **+N** vault, or **HISTORY → TAKES**.
-2. Use its play icon to hear it alone. Numbered pills choose between candidates.
-3. Select **BASE** on the focused take. It becomes a checkmark when mounted. In History, the same action is **MOUNT**, then **BASE**.
-4. Select the small **MST** horizon to return to Master. The mounted section appears on its waveform; the **TK#** button enables or silences that take.
-
-<Frame caption="Example project in the current Rawchunks app.">
-  <img src="/images/app/editor-take-base.jpg" alt="Focused Rework take with numbered selector and its mounted Base checkmark." />
+<Frame caption="The selected take exposes its playback and mount controls.">
+  <img src="/images/app/takes.jpg" alt="History panel listing Master and four extracted takes, with Play and Base on the selected row." />
 </Frame>
+
+## Comp a performance from several takes
+
+Open **Take Comping** on a track with take lanes. Drag across a take’s waveform to use that passage, then drag across another take for the next phrase. Choose **Use** beside a take to promote its full length. Play across the joins to check the comp.
 
 ## Layer on Master
 
-A generated Layer plays in its own instrument lane alongside Master. Select its numbered take, keep Master unmuted, and use the top transport to hear them together. Use **M** to compare the mix with and without the layer.
-
-The lane's **Merge Layer** checkmark keeps that take in the instrument lane. It does not fold the layer into Master; **Merge all** does not include these lanes.
-
-## Merge all
-
-On Master's control bar, select the stacked-layer icon, **Merge all mounted sections**. Enable the takes you want to include and listen before merging.
-
-<Frame caption="Example project in the current Rawchunks app.">
-  <img src="/images/app/editor-merge.jpg" alt="Master waveform with a mounted take, TK2 playback toggle, and Merge all icon in the control bar." />
-</Frame>
-
-This keeps Master and the enabled mounted takes. Ordinary Keys, Drums, Code, and sample lanes are not included automatically.
+Choose a numbered take in the instrument lane and leave Master on. Use the lane's **M** button to compare. In the lane actions, **Merge Layer** keeps the candidate in that lane. Use **Merge into Master** when you want to combine an eligible lane with the main audio.
 
 ## Merge a section
 
-The current layout does not expose the individual **Merge**, **ORG**, position reset, and discard controls after you select a mounted section. Use **Merge all** for the enabled mounted takes. A smaller waveform selection alone does not make **Merge all** merge only that selection.
+Select the take region on Master to open its comparison controls. Enable the takes you want at that position. **ORG** includes the original underneath. Select the checkmark **Merge into Master** to keep the audible layers over their interval.
+
+## Merge all
+
+Choose **Merge** on the Master lane to bake the mounted edits together. This can include unmuted Keys and Drums patterns, Pattern and sample lanes, and edited or versioned stems. Check mute and solo before merging. To keep the lanes separate for delivery, use [Stems ZIP](/app/export).
 
 ## Unmount or remove a take
 
-Select the take's mounted checkmark again to unmount it and keep the candidate. **HISTORY → TAKES** offers a delete control for candidates you no longer want.
-
-**Reset Master** returns to the available original mix and resets its wave sculpting. Use [History](/app/history) for saved arrangement milestones.
+In **History → Takes**, select the mounted take and click its active mount control to take it out of the arrangement. It stays in the list. To remove a candidate, choose **Delete take** and confirm with the second click.
