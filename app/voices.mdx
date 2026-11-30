@@ -1,42 +1,27 @@
 ---
-title: "Use a custom voice"
+title: "Save and use a voice"
 sidebarTitle: "Voices and training"
-description: "Upload a vocal reference or reuse a prepared voice in generation."
+description: "Capture a phrase in the Audio Editor, verify a recording or sing with a saved voice in Studio."
 ---
 
-Open **STUDIO → CONTROL → MORE OPTIONS → VOICE**. Choose **UPLOAD** for a reference file or **SAVED** for a prepared voice.
+## Capture a voice from the timeline
 
-## Use a vocal reference
+Select a vocal passage in the **Audio Editor** and choose **Voice** beside **Extract**. Play the capture preview, name the voice and choose **Save Voice**. Eligible audio from your own generated song verifies automatically. If the source needs a rights check, follow the steps in the dialog.
 
-1. In **UPLOAD**, select or drop an audio file. Supported formats are WAV, MP3, FLAC, OGG, and WebM.
-2. Review the selected file. Replace or clear it if needed.
-3. Set **RESEMBLANCE**, then **DONE**.
-4. Select **GENERATE AUDIO**. The app saves the sample at that point and uses it as a vocal reference.
-
-<Frame caption="Example project in the current Rawchunks app.">
-  <img src="/images/app/voice-upload.jpg" alt="Current Voice dialog with Saved and Upload tabs and the reference audio drop area." />
+<Frame caption="Preview and name the selected passage before saving it as a voice.">
+  <img src="/images/app/capture.jpg" alt="Save Voice dialog over Static in the Wire with its selected duration, playback button and voice name." />
 </Frame>
 
-For trained reuse, choose an isolated mono or stereo vocal recording of no more than **four minutes**. Uploads can be up to **250 MiB**. A longer recording can save and still fail preparation.
+## Add a recording
 
-Selecting a local file does not upload it. A new upload has its own [service charge](/app/payments#service-prices), separate from generation.
+In **Workspace → Library**, choose **New voice**. Choose **Record**, **Upload** or **From Songs**. For an upload, start with 10–30 seconds of clear vocals. Name the sample and select **Next: Rights**. Choose whose voice it is, then follow the check. For your own recording, the app can ask you to read a phrase aloud. Review the attestation before signing.
 
-## Save a song's voice
-
-On a **READY** Studio variation, select **SAVE VOICE**. Rawchunks saves its vocals as a voice profile and prepares them for reuse. Find it in **PROFILE → MY VOICES** or the **SAVED** selector.
-
-## Reuse a prepared voice
-
-Choose **FAST** or **MASTER** in Studio first. Open **VOICE → SAVED**, select an enabled voice, then **DONE**. A voice that is not ready for the selected mode stays disabled.
-
-<Frame caption="Example project in the current Rawchunks app.">
-  <img src="/images/app/voice-saved.jpg" alt="Saved voice selected in the current Voice dialog with resemblance slider and Clear, Cancel, and Done." />
+<Frame caption="Record, upload a vocal sample or choose an existing song.">
+  <img src="/images/app/intake.jpg" alt="New Voice with the Sample, Rights and Check steps and the three source tabs." />
 </Frame>
 
-Preparation creates a small trained voice adaptation, called **LoRA**, for each generation mode. Saving the voice starts this preparation.
+## Sing with a saved voice
 
-## Set resemblance
+In **Studio → Control → Details**, leave **Instrumental** off and open the voice picker. Play a sample to hear it, then select the voice. A ready trained voice carries the **HD** badge. The picker offers pitch and harmony controls, with resemblance for HD voices.
 
-**RESEMBLANCE** covers **10–100%**, starting at **65%**. Higher values request a closer match to the voice. Listen to the result before using it as a finished vocal.
-
-**CLEAR** removes the voice from your generation settings. **RETRY** after a loading error refreshes the list; it does not restart training.
+To refine a verified voice, open its actions in **Workspace → Library**. Follow training progress there. You can select the voice again in Studio when it’s ready.
