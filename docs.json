@@ -90,6 +90,7 @@
             "group": "Edit and arrange",
             "pages": [
               "app/editor",
+              "app/editor/lyrics",
               "app/rework",
               "app/extract-separate",
               "app/layer",
@@ -102,7 +103,16 @@
               "app/samples",
               "app/wave-sculpting",
               "app/mixer-effects",
-              "app/history"
+              "app/mastering",
+              "app/history",
+              "app/export"
+            ]
+          },
+          {
+            "group": "Video",
+            "pages": [
+              "app/video",
+              "app/shots"
             ]
           },
           {
@@ -472,7 +482,7 @@
     }
   },
   "search": {
-    "prompt": "Search Rawchunks\u2026"
+    "prompt": "Search Rawchunks…"
   },
   "contextual": {
     "options": [
