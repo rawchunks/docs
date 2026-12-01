@@ -18,7 +18,7 @@ Range: `0` to `1`.
 Transition control in latent frames. Minimum: `0`.
 </ParamField>
 
-<ParamField body="editWavCrossfadeSec" type="number">
+<ParamField body="editCrossfadeSec" type="number">
 Requested transition length in seconds. Minimum: `0`.
 </ParamField>
 
@@ -39,23 +39,27 @@ Minimum: `5`.
 <ParamField body="legoContextTrackIds" type="string[]" />
 
 <ParamField body="task" type="string" required>
-Values: `edit`, `lego`, `complete`, `extend`, `cover`, `extract`.
+Values: `edit`, `lego`, `complete`, `extend`, `remix`, `extract`.
 </ParamField>
 
-<ParamField body="editingStart" type="number">
+<ParamField body="editStart" type="number">
 Minimum: `0`.
 </ParamField>
 
-<ParamField body="editingEnd" type="number">
+<ParamField body="editEnd" type="number">
 Minimum: `0`.
 </ParamField>
 
-<ParamField body="coverStrength" type="number">
-Range: `0` to `1`.
+<ParamField body="remixMode" type="string">
+`style`, `preserve` or `voice`.
 </ParamField>
 
-<ParamField body="coverNoiseStrength" type="number">
-Range: `0` to `1`.
+<ParamField body="remixStrength" type="number">
+Remix strength, from 0 to 1.
+</ParamField>
+
+<ParamField body="voiceId" type="string">
+Required for a voice swap. Use a voice available to the account.
 </ParamField>
 
 <ParamField body="stemType" type="string" default={"all"} />
