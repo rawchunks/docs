@@ -15,7 +15,7 @@ Source take from this project.
 </ParamField>
 
 <ParamField body="srcAudioUrl" type="string">
-Explicit HTTP(S) or relative source, such as an uploaded render.
+Audio asset you can access, such as the URL returned by [Upload source audio](/dev/endpoints/editing/source).
 </ParamField>
 
 <ParamField body="modelQuality" type="string">
@@ -44,4 +44,25 @@ Meter, such as 4/4.
 
 <ParamField body="vocalLanguage" type="string">
 Vocal language code from `/api/options`.
+</ParamField>
+
+
+<ParamField body="qualityTier" type="string">
+`fast`, `balanced` or `master`. See the available tiers for the selected operation.
+</ParamField>
+
+<ParamField body="variations" type="integer">
+Request one or two candidates.
+</ParamField>
+
+<ParamField body="audioFormat" type="string">
+`wav`, `wav32`, `flac` or `mp3`.
+</ParamField>
+
+<ParamField body="retakeSeed" type="integer">
+Seed for a new take.
+</ParamField>
+
+<ParamField body="retakeVariance" type="number">
+Variation between takes, from 0 to 1.
 </ParamField>
