@@ -2,34 +2,30 @@ import EditSource from '/snippets/dev/requests/edit-source.mdx';
 
 <EditSource />
 
-<ParamField body="prompt" type="string" required>
-Minimum length: `1`.
+<ParamField body="prompt" type="string">
+Required for style and preserve modes.
 </ParamField>
 
-<ParamField body="coverStrength" type="number" required>
-Source resemblance, required by the service. Range: `0` to `1`.
+<ParamField body="remixMode" type="string">
+`style`, `preserve` or `voice`.
 </ParamField>
 
-<ParamField body="coverNoiseStrength" type="number">
-Source detail control. Range: `0` to `1`.
+<ParamField body="remixStrength" type="number">
+Remix strength, from 0 to 1.
+</ParamField>
+
+<ParamField body="voiceId" type="string">
+Required for a voice swap. Use a voice available to the account.
 </ParamField>
 
 <ParamField body="lyrics" type="string">
-Vocal lyrics for this edit.
+Words for the remix.
 </ParamField>
 
 <ParamField body="start" type="number">
-Nonnegative seconds. `editingStart` and `editingEnd` take precedence over `start` and `end`.
+Start of the passage, in seconds.
 </ParamField>
 
 <ParamField body="end" type="number">
-Nonnegative seconds. `editingStart` and `editingEnd` take precedence over `start` and `end`.
-</ParamField>
-
-<ParamField body="editingStart" type="number">
-Nonnegative seconds. `editingStart` and `editingEnd` take precedence over `start` and `end`.
-</ParamField>
-
-<ParamField body="editingEnd" type="number">
-Nonnegative seconds. `editingStart` and `editingEnd` take precedence over `start` and `end`.
+End of the passage, in seconds.
 </ParamField>
