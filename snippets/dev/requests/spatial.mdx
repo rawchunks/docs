@@ -1,0 +1,11 @@
+<ParamField body="bed" type="object">
+Choose `kind`: `stereo`, `5.1`, `7.1.4` or `hoa`. For HOA, supply `order` 1–3. Set the source with `audioUrl` or `audioBase64`. Optional `label` and `gainDb` name the bed and set its level.
+</ParamField>
+
+<ParamField body="objects" type="object[]">
+Up to 26 objects. Each needs a unique `id` and a `name`. Set the audio with `audioUrl` or `audioBase64`. Position it with `azimuthDeg` (−180 to 180), `elevationDeg` (−90 to 90), `distance` (0.2–10) and `spread` (0–1). Use `gainDb` for level. For motion, send up to 512 `keyframes` per object with `timeSec`, `azimuthDeg` and `elevationDeg`.
+</ParamField>
+
+<ParamField body="loudness" type="object">
+Set `integratedLufs`, `digitalPeakDbfs` and `truePeakDbtp`. Their defaults are −14, −1 and −1.
+</ParamField>
