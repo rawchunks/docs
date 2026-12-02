@@ -1,5 +1,3 @@
-
-
 <ParamField body="creatorAddress" type="string">
 Wallet address for the selected account. Use the same address as the session owner. Minimum length: `10`.
 </ParamField>
@@ -57,15 +55,19 @@ Opaque ID returned by the API. Minimum length: `1`.
 </ParamField>
 
 <ParamField body="voiceMode" type="string">
-Required with voiceId. Trained mode needs a ready saved voice for the selected model. Values: `reference`, `trained`.
-</ParamField>
-
-<ParamField body="voiceReferenceUrl" type="string">
-Direct reference audio URL. Mutually exclusive with voiceId.
+Required with `voiceId`. Choose `instant` or `trained` according to the saved voice’s [readiness](/dev/endpoints/voices/get).
 </ParamField>
 
 <ParamField body="voiceCoverStrength" type="number">
-Voice conditioning strength. Default 0.7 for saved voices, 0.65 for direct references. Range: `0` to `1`.
+Voice resemblance, from 0 to 1.
+</ParamField>
+
+<ParamField body="voicePitch" type="string | integer">
+`auto` or an offset from −12 to +12 semitones.
+</ParamField>
+
+<ParamField body="voiceHarmony" type="boolean">
+Enable vocal harmony.
 </ParamField>
 
 <ParamField body="tags" type="string[]" />
