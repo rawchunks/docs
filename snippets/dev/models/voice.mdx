@@ -1,5 +1,3 @@
-
-
 <ResponseField name="id" type="string" required />
 
 <ResponseField name="name" type="string" required />
@@ -16,26 +14,18 @@ Values: `saved`, `extracting`, `queued`, `training`, `ready`, `error`.
 
 <ResponseField name="error" type="string | null" />
 
+<ResponseField name="clean_sample_url" type="string | null">
+Prepared vocal recording.
+</ResponseField>
+
+<ResponseField name="instant_ready" type="boolean">
+The voice is available for instant delivery with its sample.
+</ResponseField>
+
+<ResponseField name="trained_ready" type="boolean">
+The trained voice is available.
+</ResponseField>
+
 <ResponseField name="availability" type="object">
-<Expandable title="Properties">
-<ResponseField name="turbo" type="object">
-<Expandable title="Properties">
-<ResponseField name="model" type="string" />
-
-<ResponseField name="status" type="string">
-Check ready for the generation mode you will use.
-</ResponseField>
-</Expandable>
-</ResponseField>
-
-<ResponseField name="sft" type="object">
-<Expandable title="Properties">
-<ResponseField name="model" type="string" />
-
-<ResponseField name="status" type="string">
-Check ready for the generation mode you will use.
-</ResponseField>
-</Expandable>
-</ResponseField>
-</Expandable>
+`hsvc` holds training status and the adapter. Check that both `hsvc.status` and `hsvc.adapter.status` are `ready` for trained delivery.
 </ResponseField>
