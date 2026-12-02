@@ -1,0 +1,16 @@
+---
+title: "Request a wallet challenge"
+description: "Get the sign-in message for a wallet address."
+api: "POST https://api.rawchunks.space/api/auth/challenge"
+playground: "simple"
+---
+
+## Request
+
+<ParamField body="address" type="string" required>
+Wallet address to authenticate.
+</ParamField>
+
+## Response (200)
+
+`message`, `challengeToken` and `expiresAt`. Sign the exact message and submit it to [Open a session](/dev/endpoints/auth/open).

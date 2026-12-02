@@ -1,0 +1,22 @@
+---
+title: "Open an account session"
+description: "Verify a signed challenge or an embedded wallet token."
+api: "POST https://api.rawchunks.space/api/auth/session"
+playground: "simple"
+---
+
+## Request
+
+For a signed challenge send `address`, `message`, `signature` and `challengeToken`. For an embedded wallet use the `x-wallet-auth-token` header and the selected account address.
+
+<ParamField body="address" type="string" />
+
+<ParamField body="message" type="string" />
+
+<ParamField body="signature" type="string" />
+
+<ParamField body="challengeToken" type="string" />
+
+## Response (200)
+
+Sets the session cookies and returns `authenticated`, `authorized`, `user` and `token`. `authorized` reports editorial access.
