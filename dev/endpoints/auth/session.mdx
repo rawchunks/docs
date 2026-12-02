@@ -1,0 +1,10 @@
+---
+title: "Read the account session"
+description: "Refresh an authenticated account session."
+api: "GET https://api.rawchunks.space/api/auth/session"
+playground: "simple"
+---
+
+## Response (200)
+
+`authenticated`, `authorized`, `user` and `token`. An unauthenticated request returns 401 with `authenticated: false`.

@@ -427,6 +427,15 @@
               "dev/endpoints/credits/operation",
               "dev/endpoints/credits/webhook"
             ]
+          },
+          {
+            "group": "Account sessions",
+            "pages": [
+              "dev/endpoints/auth/challenge",
+              "dev/endpoints/auth/open",
+              "dev/endpoints/auth/session",
+              "dev/endpoints/auth/logout"
+            ]
           }
         ]
       },
