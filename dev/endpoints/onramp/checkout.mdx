@@ -1,0 +1,22 @@
+---
+title: "Open card checkout"
+description: "Start checkout for an authorized funding session."
+api: "POST https://api.rawchunks.space/api/onramp/sessions/{id}/checkout"
+playground: "simple"
+---
+
+Use the signed-in account that owns the resource.
+
+## Request
+
+If the checkout requires a mandate, send `mandate.acceptedAt` as a positive integer after acceptance.
+
+<ParamField path="id" type="string" required>
+Resource ID.
+</ParamField>
+
+<ParamField body="mandate" type="object" />
+
+## Response (200)
+
+`sessionId`, `stripeSessionId`, `clientSecret` and `status` for the checkout UI. Follow the [session](/dev/endpoints/onramp/session) for delivery.

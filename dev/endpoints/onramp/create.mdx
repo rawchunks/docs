@@ -1,0 +1,38 @@
+---
+title: "Create a funding session"
+description: "Prepare the quoted card purchase and its destination."
+api: "POST https://api.rawchunks.space/api/onramp/sessions"
+playground: "simple"
+---
+
+Use the signed-in account that owns the resource.
+
+## Request
+
+Send `purpose` (`topup` or `license`), `network`, `destinationAmount` and the saved `paymentToken`. Optional `sourceCurrency` and `walletAddress` select the currency and an address belonging to the account.
+
+<ParamField body="purpose" type="string" required>
+`topup`, `license`.
+</ParamField>
+
+<ParamField body="network" type="string" required>
+Up to 128 characters.
+</ParamField>
+
+<ParamField body="walletAddress" type="string">
+Up to 128 characters.
+</ParamField>
+
+<ParamField body="destinationAmount" type="string" required />
+
+<ParamField body="paymentToken" type="string" required>
+Up to 256 characters.
+</ParamField>
+
+<ParamField body="sourceCurrency" type="string">
+3 to 8 characters.
+</ParamField>
+
+## Response (200)
+
+`session` and, when authorization is required, `channel` with the deposit mode and signing data. Keep the returned session ID.

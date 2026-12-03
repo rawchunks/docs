@@ -1,0 +1,20 @@
+---
+title: "Authorize the funding deposit"
+description: "Submit the wallet authorization for a prepared session."
+api: "POST https://api.rawchunks.space/api/onramp/sessions/{id}/authorize"
+playground: "simple"
+---
+
+Use the signed-in account that owns the resource.
+
+## Request
+
+Use the deposit mode and values returned by [Create a funding session](/dev/endpoints/onramp/create). Send the signed EVM deposit authorization or the Solana delegation proof for that session.
+
+<ParamField path="id" type="string" required>
+Resource ID.
+</ParamField>
+
+## Response (200)
+
+`session` with its updated status.
