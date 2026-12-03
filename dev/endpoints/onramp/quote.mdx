@@ -1,0 +1,24 @@
+---
+title: "Quote a card purchase"
+description: "Get the source amount and fees for a destination amount."
+api: "GET https://api.rawchunks.space/api/onramp/quote"
+playground: "simple"
+---
+
+## Parameters
+
+<ParamField query="network" type="string" required>
+Destination network from the configuration.
+</ParamField>
+
+<ParamField query="destinationAmount" type="string" required>
+Decimal amount, with up to two fractional digits.
+</ParamField>
+
+<ParamField query="sourceCurrency" type="string">
+Fiat currency for the quote.
+</ParamField>
+
+## Response (200)
+
+`available`, `network`, `asset`, `destinationAmount` and `sourceCurrency`. Available quotes can include `sourceTotalAmount`, fee amounts and expiry.
