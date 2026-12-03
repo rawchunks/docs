@@ -1,0 +1,22 @@
+---
+title: "Download generated audio"
+description: "Read the audio file named in the generation result."
+api: "GET https://api.rawchunks.space/api/generation/audio/{identity}/{file}"
+playground: "simple"
+---
+
+## Parameters
+
+Use the provided media URL, including its identity and filename.
+
+<ParamField path="identity" type="string" required>
+identity from the resource URL.
+</ParamField>
+
+<ParamField path="file" type="string" required>
+file from the resource URL.
+</ParamField>
+
+## Response (200)
+
+Audio content for the requested file.

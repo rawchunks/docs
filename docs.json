@@ -238,7 +238,8 @@
               "dev/endpoints/generation/events",
               "dev/endpoints/generation/format",
               "dev/endpoints/generation/sample",
-              "dev/endpoints/generation/cover"
+              "dev/endpoints/generation/cover",
+              "dev/endpoints/generation/audio"
             ]
           },
           {

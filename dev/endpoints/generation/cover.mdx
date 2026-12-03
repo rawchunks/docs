@@ -7,17 +7,25 @@ playground: "simple"
 
 import Errors from '/snippets/dev/errors.mdx';
 
-For an upload, send one `image/*` file as `multipart/form-data` instead of JSON. Maximum 250 MiB. Returned `imageUrl` can be used as generation `image` or song PATCH `image`. Audio Restyle uses a different endpoint.
+Use a signed [account session](/dev/endpoints/auth/open). Upload one `image/*` file as `multipart/form-data` (up to 250 MiB) or send JSON to generate artwork. Set the song’s `image` to the returned `imageUrl`.
 
 ## JSON body
 
-<ParamField body="prompt" type="string" required>
-Minimum length: `1`.
-</ParamField>
+Supply a song ID, prompt, title, lyrics, style or at least one tag as context.
+
+<ParamField body="songId" type="string">Use an accessible song as context.</ParamField>
+
+<ParamField body="kind" type="string">`song` (default), `album` or `genre`.</ParamField>
+
+<ParamField body="prompt" type="string" />
+
+<ParamField body="lyrics" type="string" />
 
 <ParamField body="title" type="string" />
 
 <ParamField body="style" type="string" />
+
+`genres`, `production`, `mood`, `vocal` and `tags` each accept an array of up to 32 nonempty strings.
 
 ## Multipart body
 
@@ -35,13 +43,17 @@ Success.
 
 | Status | Meaning |
 | --- | --- |
-| `400` | Invalid request. |
+| `400` | Missing context or invalid upload. |
+| `401` | Authentication required. |
+| `413` | Image exceeds the upload limit. |
+| `429` | Request or song cover limit reached. |
 | `500` | Request failed. |
 
 <RequestExample>
 
 ```bash cURL
 curl --fail-with-body -X POST "$RAWCHUNKS_API/api/generation/cover" \
+  -H "x-session-token: $ACCOUNT_TOKEN" \
   -H "Content-Type: application/json" \
   --data "$(jq -nc '{
   "prompt": "Green waveform on black",
