@@ -226,7 +226,8 @@
             "pages": [
               "dev/endpoints/system/identity",
               "dev/endpoints/system/health",
-              "dev/endpoints/system/options"
+              "dev/endpoints/system/options",
+              "dev/endpoints/system/certificate"
             ]
           },
           {
