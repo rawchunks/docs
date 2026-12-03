@@ -29,4 +29,4 @@ Optional `number` (12 to 24 characters), `expiry` (4 to 10), `securityCode` (3 t
 
 ## Response
 
-Returns `operationId` and `status`, with `coinflowPaymentId` when available. `credited` means the purchase has reached the balance. Read [the balance](/dev/endpoints/credits/balance) to display the available amount. Repeating capture for an already credited order returns its existing status.
+Returns `operationId`, `status`, `deliveredAtomics`, `network`, `walletAddress` and `txHash` when available. `completed` means USDC has been delivered directly to the user's wallet on the selected chain. Repeating capture for an already completed order returns its existing status.
