@@ -1,0 +1,18 @@
+---
+title: "Start Link authentication"
+description: "Start cardholder authentication for the signed-in account."
+api: "POST https://api.rawchunks.space/api/onramp/link/intent"
+playground: "simple"
+---
+
+Use the signed-in account that owns the resource.
+
+## Request
+
+Send the cardholder’s `email`.
+
+<ParamField body="email" type="string" required />
+
+## Response (200)
+
+`exists`, and when supplied, `authIntentId` and `expiresAt`. Continue the corresponding Link authentication in your checkout.

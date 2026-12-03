@@ -1,0 +1,28 @@
+---
+title: "Read the funding customer"
+description: "Load saved payment choices and verification status for checkout."
+api: "GET https://api.rawchunks.space/api/onramp/customer"
+playground: "simple"
+---
+
+Use the signed-in account that owns the resource.
+
+## Parameters
+
+Optional query parameters are `network`, `walletAddress` and `fresh` (true or 1 to refresh).
+
+<ParamField query="fresh" type="string">
+`1`, `true`, `0`, `false`.
+</ParamField>
+
+<ParamField query="network" type="string">
+Up to 128 characters.
+</ParamField>
+
+<ParamField query="walletAddress" type="string">
+Up to 128 characters.
+</ParamField>
+
+## Response (200)
+
+Returns the customer state. An unlinked account has `authenticated: false` and `customer: null`.

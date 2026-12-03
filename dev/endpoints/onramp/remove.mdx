@@ -1,0 +1,18 @@
+---
+title: "Remove a saved payment method"
+description: "Remove a token from the account’s saved funding methods."
+api: "DELETE https://api.rawchunks.space/api/onramp/payment-tokens/{tokenId}"
+playground: "simple"
+---
+
+Use the signed-in account that owns the resource.
+
+## Request
+
+<ParamField path="tokenId" type="string" required>
+Saved payment token ID.
+</ParamField>
+
+## Response (200)
+
+`{ "deleted": true }`.

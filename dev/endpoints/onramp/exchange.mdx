@@ -1,0 +1,26 @@
+---
+title: "Connect a Link customer"
+description: "Associate a completed Link authentication with the current account."
+api: "POST https://api.rawchunks.space/api/onramp/link/exchange"
+playground: "simple"
+---
+
+Use the signed-in account that owns the resource.
+
+## Request
+
+Send `authIntentId` and `customerId` from the Link result. `email` is optional.
+
+<ParamField body="authIntentId" type="string" required>
+Up to 256 characters.
+</ParamField>
+
+<ParamField body="customerId" type="string" required>
+Up to 256 characters.
+</ParamField>
+
+<ParamField body="email" type="string" />
+
+## Response (200)
+
+`authenticated` and `customerId`.
