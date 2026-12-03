@@ -436,6 +436,22 @@
               "dev/endpoints/auth/session",
               "dev/endpoints/auth/logout"
             ]
+          },
+          {
+            "group": "Card funding",
+            "pages": [
+              "dev/endpoints/onramp/config",
+              "dev/endpoints/onramp/quote",
+              "dev/endpoints/onramp/intent",
+              "dev/endpoints/onramp/exchange",
+              "dev/endpoints/onramp/customer",
+              "dev/endpoints/onramp/remove",
+              "dev/endpoints/onramp/create",
+              "dev/endpoints/onramp/session",
+              "dev/endpoints/onramp/authorize",
+              "dev/endpoints/onramp/checkout",
+              "dev/endpoints/onramp/webhook"
+            ]
           }
         ]
       },

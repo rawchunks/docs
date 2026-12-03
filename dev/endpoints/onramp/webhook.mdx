@@ -1,0 +1,14 @@
+---
+title: "Receive Stripe funding events"
+description: "Reconcile a funding session when Stripe reports a change."
+api: "POST https://api.rawchunks.space/api/webhooks/stripe"
+playground: "simple"
+---
+
+## Request
+
+Stripe sends the event and its signature. Interactive clients use the [funding session](/dev/endpoints/onramp/session) to read status.
+
+## Response (200)
+
+`received: true` acknowledges the event. A duplicate or ignored event can include the corresponding flag.

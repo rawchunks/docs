@@ -1,0 +1,18 @@
+---
+title: "Read a funding session"
+description: "Check whether the purchase has funded the destination."
+api: "GET https://api.rawchunks.space/api/onramp/sessions/{id}"
+playground: "simple"
+---
+
+Use the signed-in account that owns the resource.
+
+## Parameters
+
+<ParamField path="id" type="string" required>
+Resource ID.
+</ParamField>
+
+## Response (200)
+
+`session` includes amounts, fees, network, `status`, `stripeStatus`, `depositTxHash` and `credit` when available.
