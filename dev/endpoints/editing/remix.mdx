@@ -1,6 +1,6 @@
 ---
 title: "Restyle audio"
-description: "Submit restyle audio."
+description: "Restyle a recording, preserve its arrangement or swap its voice."
 api: "POST https://api.rawchunks.space/api/editing/remix"
 playground: "simple"
 ---
@@ -12,7 +12,7 @@ import SessionHeader from '/snippets/dev/session-header.mdx';
 
 Restyle source audio with optional seed, tempo, key, meter and vocal language. Use [license integration](/dev/guides/publish/licenses) to create a licensed remix.
 
-Poll with the returned task kind `cover`. Completed edits remain pending until [activation or merge](/dev/guides/edit/takes).
+Poll with the returned task kind `remix`. Completed edits remain pending until [activation or merge](/dev/guides/edit/takes).
 
 ## Headers and parameters
 
@@ -64,7 +64,8 @@ curl --fail-with-body -X POST "$RAWCHUNKS_API/api/editing/remix" \
   "songId": $song,
   "userAddress": $user,
   "prompt": "Dusty hip-hop drums and muted piano",
-  "coverStrength": 0.65
+  "remixMode": "style",
+  "remixStrength": 0.65
 }')"
 ```
 
@@ -77,7 +78,7 @@ curl --fail-with-body -X POST "$RAWCHUNKS_API/api/editing/remix" \
   "songId": "sng-example",
   "taskId": "task-example",
   "status": "pending",
-  "task": "cover"
+  "task": "remix"
 }
 ```
 
