@@ -1,27 +1,30 @@
 ---
-title: "Read lyric alignment"
-description: "Read lyric state and start missing transcription or alignment for the song."
-api: "GET https://api.rawchunks.space/api/editing/lyrics/{songId}"
+title: "Read lyrics and word timing"
+description: "Read the timed words for playback or load the tagged sheet for the editor."
+api: "GET https://api.rawchunks.space/api/lyrics/{id}"
 playground: "simple"
 ---
 
-Read lyric state and start missing transcription or alignment for the song.
+## Parameters
 
-Use [request setup](/dev/guides/connect) for account headers.
+Use a song ID or slug. A public release can be read without signing in. Private songs and editor scope require read access.
 
-## Path and query
+<ParamField path="id" type="string" required>
+Song ID or slug.
+</ParamField>
 
-<ParamField path="songId" type="string" required>
-Owned song ID.
+<ParamField query="scope" type="string">
+Pass `editor` for the editable sheet. Omit for playback.
+</ParamField>
+
+<ParamField query="creator" type="string">
+Creator slug to resolve a song slug.
 </ParamField>
 
 <ParamField query="language" type="string">
-Requested vocal language.
+Vocal language hint.
 </ParamField>
 
+## Response (200)
 
-## Response
-
-Returns the cached lyric state: `lyrics`, `vocalLanguage`, `alignment` and `status` (`cached`, `transcribing`, `aligning`, `none`). [Process lyrics](/dev/endpoints/editing/lyrics) to extract or align them.
-
-The [alignment structure](/dev/endpoints/editing/lyrics#alignment-structure) supplies word and line timing in seconds. A read can start missing transcription or alignment in the background; follow `status` until cached.
+Both views return `songId`, `alignment` and `status`. The public view contains the sung words. Editor scope adds tagged `lyrics` and `vocalLanguage`. Read again while the status is `transcribing` or `aligning`.

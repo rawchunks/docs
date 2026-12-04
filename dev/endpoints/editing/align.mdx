@@ -1,0 +1,20 @@
+---
+title: "Align a corrected lyric sheet"
+description: "Time edited lyrics against the song’s vocal."
+api: "POST https://api.rawchunks.space/api/lyrics/{id}/align"
+playground: "simple"
+---
+
+Use an editable song with owner or editor access.
+
+## Request
+
+Send `lyrics` and optional `vocalLanguage`. This route defaults to `align` and accepts the same [request fields](/dev/endpoints/editing/lyrics).
+
+<ParamField path="id" type="string" required>
+Song ID.
+</ParamField>
+
+## Response (200)
+
+The updated sheet and timing. Use `alignment.lines` to select a passage and `alignment.words` to move playback to a word.
