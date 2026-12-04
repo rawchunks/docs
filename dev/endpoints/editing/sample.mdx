@@ -1,0 +1,20 @@
+---
+title: "Check an imported sample"
+description: "Check source audio before adding it to a project."
+api: "POST https://api.rawchunks.space/api/editing/sample"
+playground: "simple"
+---
+
+Use an editable song with owner or editor access.
+
+## Request
+
+Send one audio file as `multipart/form-data`.
+
+<ParamField query="songId" type="string" required>
+Editable song receiving the sample.
+</ParamField>
+
+## Response
+
+A cleared upload returns 201 with the audio URL, `scan` and `aiAllowed`. A match or caution returns 200 and requires clearance. A pending check returns 202 with `scanId`. Follow [sample events](/dev/endpoints/editing/sample-events).

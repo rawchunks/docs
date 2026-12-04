@@ -1,0 +1,20 @@
+---
+title: "Attach sample clearance"
+description: "Register proof of the right to use a matched recording."
+api: "POST https://api.rawchunks.space/api/editing/sample/{scanId}/license"
+playground: "simple"
+---
+
+Use the signed-in account that owns the resource.
+
+## Request
+
+Send multipart `proof` or `file`, `source` (tracklib, splice, loopcloud, original or other), `address`, `signature` and the signed `message`. JSON accepts `proofBase64` instead of a file. The scan must be ready.
+
+<ParamField path="scanId" type="string" required>
+Sample scan ID.
+</ParamField>
+
+## Response (201)
+
+`url`, updated `scan` and `aiAllowed: false`. The attachment clears the sample for the licensed use.

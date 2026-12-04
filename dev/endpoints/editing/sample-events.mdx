@@ -1,0 +1,18 @@
+---
+title: "Follow a sample check"
+description: "Read updates for the sample scan started by your upload."
+api: "GET https://api.rawchunks.space/api/editing/sample/events/{scanId}"
+playground: "simple"
+---
+
+Use the signed-in account that owns the resource.
+
+## Parameters
+
+<ParamField path="scanId" type="string" required>
+Sample scan ID.
+</ParamField>
+
+## Response (200)
+
+A stream reports scan progress and the result. Use the clearance endpoint if the recording requires a license.
