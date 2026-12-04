@@ -1,0 +1,38 @@
+---
+title: "Align markers to a beat grid"
+description: "Map time markers onto the measured beat and bar positions."
+api: "POST https://api.rawchunks.space/api/editing/align/grid"
+playground: "simple"
+---
+
+Use an editable song with owner or editor access.
+
+## Request
+
+Send `songId`. Optional `targetAudioUrl` or `targetWavBase64` overrides the song source. Supply `tracker` (`onset` or `librosa`), `hintBpm` (30–300) and `meter` (2–7, default 4).
+
+<ParamField body="markersSec" type="number[]">
+Up to 256 nonnegative positions in seconds.
+</ParamField>
+
+<ParamField body="songId" type="string" required />
+
+<ParamField body="tracker" type="string">
+`librosa`, `onset`. Defaults to `onset`.
+</ParamField>
+
+<ParamField body="targetAudioUrl" type="string" />
+
+<ParamField body="targetWavBase64" type="string" />
+
+<ParamField body="hintBpm" type="number">
+30 to 300.
+</ParamField>
+
+<ParamField body="meter" type="integer">
+2 to 7. Defaults to `4`.
+</ParamField>
+
+## Response (200)
+
+Tempo and confidence, beats, bars, downbeats and snapped marker times.

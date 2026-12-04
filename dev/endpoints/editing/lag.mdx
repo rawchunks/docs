@@ -1,0 +1,34 @@
+---
+title: "Measure timing between layers"
+description: "Find the offset between a reference and target performance."
+api: "POST https://api.rawchunks.space/api/editing/align/lag"
+playground: "simple"
+---
+
+Use an editable song with owner or editor access.
+
+## Request
+
+Send `songId`. Specify the reference and target with `referenceAudioUrl` / `targetAudioUrl` or `referenceWavBase64` / `targetWavBase64`. With a target URL the song can serve as the reference.
+
+<ParamField body="maxLagMs" type="number">
+Search window in milliseconds, 20–2000. Defaults to 500.
+</ParamField>
+
+<ParamField body="renderAligned" type="boolean">
+Return a shifted WAV in addition to the measurement. Defaults to false.
+</ParamField>
+
+<ParamField body="songId" type="string" required />
+
+<ParamField body="referenceAudioUrl" type="string" />
+
+<ParamField body="targetAudioUrl" type="string" />
+
+<ParamField body="referenceWavBase64" type="string" />
+
+<ParamField body="targetWavBase64" type="string" />
+
+## Response (200)
+
+`lagMs`, `lagSamples`, `sampleRate`, `correlation`, `confidence` and `appliedShiftSec`. Request a render for `alignedAudioUrl`.
