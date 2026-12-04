@@ -1,0 +1,20 @@
+---
+title: "Read a song score"
+description: "Get the beat grid, sections and harmonic timing for an arrangement."
+api: "GET https://api.rawchunks.space/api/editing/analysis/{songId}"
+playground: "simple"
+---
+
+Requires access to read this song.
+
+## Parameters
+
+Optional query parameters `bpm` and `meter` guide analysis.
+
+<ParamField path="songId" type="string" required>
+Song ID.
+</ParamField>
+
+## Response (200)
+
+The score includes tempo, key, bars, beats, sections and chord timing. A song without audio returns 404.

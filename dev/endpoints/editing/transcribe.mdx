@@ -1,0 +1,52 @@
+---
+title: "Transcribe audio to notes"
+description: "Return note timing, chord changes, a MIDI file or MusicXML for editable audio."
+api: "POST https://api.rawchunks.space/api/editing/transcribe"
+playground: "simple"
+---
+
+Use an editable song with owner or editor access.
+
+## Request
+
+Use the song audio, pass an authorized `audioUrl`, or provide `wavBase64`. Optional `stemRole` takes precedence over the first `instruments` entry as the instrument hint. Use `bpm` (30–300), `keyScale`, `meter` (2–7) and `minNoteMs` (25–1000) when known.
+
+<ParamField body="songId" type="string" required>
+Editable song ID.
+</ParamField>
+
+<ParamField body="formats" type="string[]">
+Choose from `notes`, `chords`, `midi` and `musicxml`. Defaults to all four.
+</ParamField>
+
+<ParamField body="audioUrl" type="string" />
+
+<ParamField body="wavBase64" type="string" />
+
+<ParamField body="stemRole" type="string">
+Up to 32 characters.
+</ParamField>
+
+<ParamField body="instruments" type="string[]">
+Up to 8 entries.
+</ParamField>
+
+<ParamField body="bpm" type="number">
+30 to 300.
+</ParamField>
+
+<ParamField body="keyScale" type="string">
+Up to 32 characters.
+</ParamField>
+
+<ParamField body="meter" type="integer">
+2 to 7. Defaults to `4`.
+</ParamField>
+
+<ParamField body="minNoteMs" type="number">
+25 to 1000. Defaults to `70`.
+</ParamField>
+
+## Response (200)
+
+`tracks` groups notes by instrument and MIDI channel. Notes include `midi`, `startSec`, `endSec`, `velocity` and `confidence`. Requested files arrive as `midiBase64` and `musicXml`.
