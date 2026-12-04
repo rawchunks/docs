@@ -1,0 +1,18 @@
+---
+title: "Cancel an edit job"
+description: "Stop a running edit by its job ID."
+api: "POST https://api.rawchunks.space/api/editing/cancel/{jobId}"
+playground: "simple"
+---
+
+Use an editable song with owner or editor access.
+
+## Request
+
+<ParamField path="jobId" type="string" required>
+Job ID returned on submission.
+</ParamField>
+
+## Response (200)
+
+Returns the cancellation result. An unknown job returns 404.

@@ -1,0 +1,16 @@
+---
+title: "Generate accompaniment"
+description: "Generate backing for the source audio."
+api: "POST https://api.rawchunks.space/api/editing/accompany"
+playground: "simple"
+---
+
+Use an editable song with owner or editor access.
+
+## Request
+
+Send `songId`, `userAddress` and a nonempty `prompt`. Add `trackClasses` for the instruments to include. Use `stemId` or `srcAudioUrl` for a specific source. Optional `lyrics`, `audioDuration` and `composition` describe the arrangement.
+
+## Response (202)
+
+Follow the returned `taskId` with the [edit status endpoint](/dev/endpoints/editing/status) using `task=complete`.
