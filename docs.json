@@ -295,7 +295,14 @@
               "dev/endpoints/voices/upload",
               "dev/endpoints/voices/list",
               "dev/endpoints/voices/get",
-              "dev/endpoints/voices/events"
+              "dev/endpoints/voices/events",
+              "dev/endpoints/voices/train",
+              "dev/endpoints/voices/delete",
+              "dev/endpoints/voices/verify",
+              "dev/endpoints/voices/verification",
+              "dev/endpoints/voices/live",
+              "dev/endpoints/voices/attest",
+              "dev/endpoints/voices/takedown"
             ]
           },
           {

@@ -6,22 +6,13 @@ playground: "simple"
 ---
 
 import Errors from '/snippets/dev/errors.mdx';
-import SessionHeader from '/snippets/dev/session-header.mdx';
 import VoiceFields from '/snippets/dev/models/voice.mdx';
 
-The song must have audio and belong to your account. Poll or follow events for preparation status. [Saved voices](/dev/guides/generate/voices).
+Save the singer from a vocal track you own for **0 Credits**. Follow the [voice status](/dev/endpoints/voices/get) until it is ready to use.
 
-## Headers and parameters
+## Authentication
 
-<SessionHeader />
-
-<ParamField header="x-session-user-address" type="string" required>
-Selected account address. Required for owner-scoped reads and writes. It identifies the account; your product must authenticate its own users.
-</ParamField>
-
-<ParamField header="x-network-id" type="string">
-Session network in CAIP-2 form, for example eip155:8453.
-</ParamField>
+Use your [account session](/dev/guides/connect#sign-in-to-a-project). The `creator` must be the song owner's address or its paired wallet.
 
 ## JSON body
 
@@ -30,24 +21,26 @@ Opaque ID returned by the API. Minimum length: `1`.
 </ParamField>
 
 <ParamField body="creator" type="string" required>
-Wallet address for the selected account. Use the same address as the session owner. Minimum length: `10`.
+Address of the account saving the voice.
 </ParamField>
 
 <ParamField body="name" type="string" />
 
 ## Response (202)
 
-Accepted; follow the returned task.
+Poll the returned voice ID. Use the voice when `instant_ready` is true.
 
 <ResponseField name="success" type="boolean" required />
+
+<ResponseField name="existing" type="boolean" required>
+True if this recording already had a saved voice for the creator.
+</ResponseField>
 
 <ResponseField name="voice" type="object" required>
 <Expandable title="Properties">
 <VoiceFields />
 </Expandable>
 </ResponseField>
-
-Budget headers use six-decimal USDC atomic units. See [session payments](/dev/guides/payments#track-or-end-a-session).
 
 ## Errors
 
@@ -57,7 +50,6 @@ Budget headers use six-decimal USDC atomic units. See [session payments](/dev/gu
 | --- | --- |
 | `400` | Invalid request. |
 | `401` | Invalid or expired session token. |
-| `402` | Payment required or insufficient session budget. |
 | `403` | Account does not match resource. |
 | `404` | Resource not found. |
 | `409` | Resource conflict; reload state or open an editable version. |
@@ -67,8 +59,7 @@ Budget headers use six-decimal USDC atomic units. See [session payments](/dev/gu
 
 ```bash cURL
 curl --fail-with-body -X POST "$RAWCHUNKS_API/api/voices" \
-  -H "Authorization: Bearer $SESSION_TOKEN" \
-  -H "x-network-id: $NETWORK" \
+  -H "x-session-token: $ACCOUNT_TOKEN" \
   -H "x-session-user-address: $USER_ADDRESS" \
   -H "Content-Type: application/json" \
   --data "$(jq -nc --arg user "$USER_ADDRESS" --arg song "$SONG_ID" '{
@@ -85,11 +76,12 @@ curl --fail-with-body -X POST "$RAWCHUNKS_API/api/voices" \
 ```json 202
 {
   "success": true,
+  "existing": false,
   "voice": {
     "id": "voice-example",
     "name": "Lead voice",
     "creator": "0x1111111111111111111111111111111111111111",
-    "status": "saved"
+    "status": "extracting"
   }
 }
 ```
