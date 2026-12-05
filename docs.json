@@ -374,8 +374,7 @@
               "dev/endpoints/vibe/styles",
               "dev/endpoints/vibe/parameters-library",
               "dev/endpoints/vibe/parameters",
-              "dev/endpoints/vibe/details",
-              "dev/endpoints/vibe/cover"
+              "dev/endpoints/vibe/details"
             ]
           },
           {

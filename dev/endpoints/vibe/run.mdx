@@ -1,13 +1,13 @@
 ---
 title: "Prepare a song from a vibe"
-description: "Prepare Studio fields, tagged lyrics and artwork from text, an image or a recording."
+description: "Prepare Studio fields and tagged lyrics from text, an image or a recording."
 api: "POST https://api.rawchunks.space/api/vibe/"
 playground: "simple"
 ---
 
 import SessionHeader from '/snippets/dev/session-header.mdx';
 
-Prepare Studio fields, tagged lyrics and artwork from text, an image or a recording.
+Prepare Studio fields and tagged lyrics from text, an image or a recording.
 
 <SessionHeader />
 
@@ -38,13 +38,11 @@ Accepted `turbo` or `sft`; audio mode is chosen on the generation request.
 | `field` | event | `field` and `value` update a Studio control. |
 | `lyrics_start` | event | Clear the previous lyric buffer. |
 | `lyrics_delta` | event | Append `delta` to the lyrics. |
-| `cover_start` | event | Artwork preparation started. |
-| `songwriter_ready` | event | Musical fields and lyrics are ready; artwork may still be running. |
-| `cover` | event | `imageUrl` supplies completed artwork. |
+| `songwriter_ready` | event | Musical fields and lyrics are ready for review. |
 | `done` | event | The full run finished. |
 | `error` | event | `message` describes a failed run. |
 
 
 ## Draft fields
 
-`field` events can set `title`, `prompt`, `instrumental`, `vocalLanguage`, `tags`, `bpm`, `keyScale` and `audioDuration`. Instrumental drafts skip vocal lyrics. [Integrate Songwriter](/dev/guides/generate/vibe).
+`field` events can set `title`, `prompt`, `instrumental`, `vocalLanguage`, `genres`, `production`, `mood`, `vocal`, `tags`, `bpm`, `timeSignature`, `keyScale` and `audioDuration`. Instrumental drafts skip vocal lyrics. Request [artwork](/dev/endpoints/generation/cover) separately. [Integrate Songwriter](/dev/guides/generate/vibe).
