@@ -1,0 +1,20 @@
+---
+title: "Train a verified voice"
+description: "Refine an existing verified voice using additional clips."
+api: "POST https://api.rawchunks.space/api/voices/{id}/train"
+playground: "simple"
+---
+
+Requires the voice owner and a funded session.
+
+## Request
+
+Optional fields are `songIds`, `clipUrls`, `denoise` and `targetEpochs` (20–120).
+
+<ParamField path="id" type="string" required>
+Resource ID.
+</ParamField>
+
+## Response (202)
+
+A training job with `jobId`. Follow [voice preparation events](/dev/endpoints/voices/events) using the voice ID.

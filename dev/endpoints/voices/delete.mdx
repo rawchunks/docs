@@ -1,0 +1,18 @@
+---
+title: "Revoke a voice"
+description: "Revoke a saved voice owned by the account."
+api: "DELETE https://api.rawchunks.space/api/voices/{id}"
+playground: "simple"
+---
+
+Use the signed-in account that owns the resource.
+
+## Request
+
+<ParamField path="id" type="string" required>
+Resource ID.
+</ParamField>
+
+## Response (200)
+
+`ok`, voice `id` and `revocationId`.
