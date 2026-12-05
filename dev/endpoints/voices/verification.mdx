@@ -1,0 +1,20 @@
+---
+title: "Follow voice verification"
+description: "Watch the scan and the next required verification step."
+api: "GET https://api.rawchunks.space/api/voices/verify/{id}/events"
+playground: "simple"
+---
+
+Use the signed-in account that owns the resource.
+
+## Parameters
+
+Use the verification ID returned at intake.
+
+<ParamField path="id" type="string" required>
+Resource ID.
+</ParamField>
+
+## Response (200)
+
+Streams verification state, including the current stage.

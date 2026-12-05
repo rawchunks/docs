@@ -1,0 +1,16 @@
+---
+title: "Start voice verification"
+description: "Request verification for a voice recording."
+api: "POST https://api.rawchunks.space/api/voices/verify"
+playground: "simple"
+---
+
+Use the signed-in account that owns the resource.
+
+## Request
+
+Send multipart audio and `mode` (`self` or `other`). Optional `name` labels the voice. Personal verification requires explicit `biometricConsent`.
+
+## Response
+
+Read `verification` and its stage. A pending scan returns 202. Follow [verification events](/dev/endpoints/voices/verification) with the verification ID.

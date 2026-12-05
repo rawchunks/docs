@@ -1,0 +1,20 @@
+---
+title: "Submit a live voice challenge"
+description: "Submit the personal voice recording requested at the challenge stage."
+api: "POST https://api.rawchunks.space/api/voices/verify/{id}/live"
+playground: "simple"
+---
+
+Use the signed-in account that owns the resource.
+
+## Request
+
+Upload one multipart audio file for the current challenge. Use the verification ID.
+
+<ParamField path="id" type="string" required>
+Resource ID.
+</ParamField>
+
+## Response
+
+Read the verification stage and result. An expired challenge returns 409.
