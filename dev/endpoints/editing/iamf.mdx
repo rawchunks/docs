@@ -1,0 +1,56 @@
+---
+title: "Export an IAMF mix"
+description: "Render a spatial bed and positioned audio objects to a downloadable file."
+api: "POST https://api.rawchunks.space/api/editing/export/iamf"
+playground: "simple"
+---
+
+import Spatial from '/snippets/dev/requests/spatial.mdx';
+
+Use an account with read access to the song.
+
+## Request
+
+<ParamField body="songId" type="string" required />
+
+<ParamField body="title" type="string">
+Up to 128 characters.
+</ParamField>
+
+<ParamField body="format" type="string">
+`iamf`, `adm-bwf`. Defaults to `iamf`.
+</ParamField>
+
+<ParamField body="profile" type="string">
+`Base-Advanced`, `Advanced-2`.
+</ParamField>
+
+<ParamField body="codec" type="string">
+`lpcm`, `flac`, `opus`. Defaults to `lpcm`.
+</ParamField>
+
+<ParamField body="container" type="string">
+`rf64`, `bw64`, `riff`. Defaults to `riff`.
+</ParamField>
+
+<ParamField body="filterProfile" type="string">
+`direct`, `ambient`, `reverberant`. Defaults to `direct`.
+</ParamField>
+
+<ParamField body="sampleRate" type="number">
+`44100`, `48000`, `96000`. Defaults to `48000`.
+</ParamField>
+
+<ParamField body="bitDepth" type="number">
+IAMF accepts `16` or `24`. ADM-BWF also accepts `32`. Defaults to `24`.
+</ParamField>
+
+<ParamField body="durationSec" type="number">
+Up to 600.
+</ParamField>
+
+<Spatial />
+
+## Response (200)
+
+JSON with `url`, `format`, `channels`, `objectCount`, `durationSec`, `bytes`, `sha256` and `c2paSigned`. IAMF returns `profile` and `codec`. Follow `url` to download the MP4.

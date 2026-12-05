@@ -270,7 +270,21 @@
               "dev/endpoints/editing/reset",
               "dev/endpoints/editing/lyrics-get",
               "dev/endpoints/editing/lyrics",
-              "dev/endpoints/editing/strudel"
+              "dev/endpoints/editing/accompany",
+              "dev/endpoints/editing/cancel",
+              "dev/endpoints/editing/analysis",
+              "dev/endpoints/editing/provenance",
+              "dev/endpoints/editing/transcribe",
+              "dev/endpoints/editing/lag",
+              "dev/endpoints/editing/grid",
+              "dev/endpoints/editing/voice",
+              "dev/endpoints/editing/sample",
+              "dev/endpoints/editing/sample-events",
+              "dev/endpoints/editing/license",
+              "dev/endpoints/editing/audio",
+              "dev/endpoints/editing/adm",
+              "dev/endpoints/editing/iamf",
+              "dev/endpoints/editing/align"
             ]
           },
           {
