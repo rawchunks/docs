@@ -331,7 +331,9 @@
               "dev/endpoints/market/new",
               "dev/endpoints/market/popular",
               "dev/endpoints/market/folds",
-              "dev/endpoints/market/genre-covers"
+              "dev/endpoints/market/genre-covers",
+              "dev/endpoints/market/showcase",
+              "dev/endpoints/market/audio"
             ]
           },
           {

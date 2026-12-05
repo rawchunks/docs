@@ -1,0 +1,18 @@
+---
+title: "Play a showcase excerpt"
+description: "Retrieve the master or an available stem for a published track."
+api: "GET https://api.rawchunks.space/api/showcase/{id}/audio"
+playground: "simple"
+---
+
+## Parameters
+
+Use `stem=master` (default) or an available stem from the showcase entry.
+
+<ParamField path="id" type="string" required>
+Resource ID.
+</ParamField>
+
+## Response (200)
+
+A redirect to the clip or WAV audio. Byte-range requests can return 206 or 416.
