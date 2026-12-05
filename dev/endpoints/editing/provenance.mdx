@@ -1,0 +1,20 @@
+---
+title: "Read song provenance"
+description: "Read the contribution and provenance record for a branch."
+api: "GET https://api.rawchunks.space/api/editing/provenance/{songId}"
+playground: "simple"
+---
+
+Requires access to read this song.
+
+## Parameters
+
+Optional `branchId` selects a branch. Omit it to read the active branch.
+
+<ParamField path="songId" type="string" required>
+Song ID.
+</ParamField>
+
+## Response (200)
+
+`verified`, `classification`, `aiDisclosure`, `softBinding`, `c2paActions`, `regionsOfInterest` and the full `disclosure` object.

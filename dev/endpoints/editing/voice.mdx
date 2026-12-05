@@ -1,0 +1,16 @@
+---
+title: "Sample a voice from the timeline"
+description: "Start a voice from a selected passage of project audio."
+api: "POST https://api.rawchunks.space/api/editing/voice"
+playground: "simple"
+---
+
+Use the signed-in account that owns the resource.
+
+## Request
+
+Send `songId`, `name`, `startSec` and `endSec`. The end must follow the start. Optional `trackId`, `stemId`, `sourceTakeId` or `srcAudioUrl` select the audio. `mode` accepts `instant` or `trained`. For verification supply `originMode` and the applicable `biometricConsent`.
+
+## Response
+
+An instant voice returns 201 with `voice`. Training returns 202 with the voice and training job. If the source requires verification, inspect `requiresVerification` before continuing.
