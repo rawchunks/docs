@@ -1,0 +1,14 @@
+---
+title: "Submit a voice takedown"
+description: "Request revocation for a voice or trace a recording to its source."
+api: "POST https://api.rawchunks.space/api/takedown"
+playground: "simple"
+---
+
+## Request
+
+Send a `voiceId` in JSON or multipart audio for tracing. Optional `reason`, `reporter`, `statement`, `enrollOptOut` and `artistName` describe the claim. The action is subject to account and reporting permissions.
+
+## Response (200)
+
+The result identifies the revocation and `tracedFrom`, with `songId` and opt-out identifiers where available.

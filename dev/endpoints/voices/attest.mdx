@@ -1,0 +1,20 @@
+---
+title: "Sign the voice attestation"
+description: "Complete the signature step for a verified recording."
+api: "POST https://api.rawchunks.space/api/voices/verify/{id}/attest"
+playground: "simple"
+---
+
+Use the signed-in account that owns the resource.
+
+## Request
+
+Send `address`, `signature` and the attestation `message` provided by the verification flow.
+
+<ParamField path="id" type="string" required>
+Resource ID.
+</ParamField>
+
+## Response (201)
+
+Returns the saved `voice` and `attestationId`. Keep `voice.id` to use the voice in generation.
