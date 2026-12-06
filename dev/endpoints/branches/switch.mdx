@@ -1,0 +1,24 @@
+---
+title: "Switch branches"
+description: "Restore the selected branch and its unfinished edits."
+api: "POST https://api.rawchunks.space/api/editing/dag/{songId}/branches/switch"
+playground: "simple"
+---
+
+Use an editable song with owner or editor access.
+
+## Request
+
+Supply `branchId` or `branchName`.
+
+<ParamField path="songId" type="string" required>
+Song ID.
+</ParamField>
+
+<ParamField body="branchId" type="string" />
+
+<ParamField body="branchName" type="string" />
+
+## Response (200)
+
+`branch`, `headSnapshot`, `lanes` and `wip`.

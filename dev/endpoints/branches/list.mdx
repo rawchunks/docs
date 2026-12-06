@@ -1,0 +1,18 @@
+---
+title: "Read project branches"
+description: "Load the active branch and its saved arrangement."
+api: "GET https://api.rawchunks.space/api/editing/dag/{songId}/branches"
+playground: "simple"
+---
+
+Requires access to read this song.
+
+## Parameters
+
+<ParamField path="songId" type="string" required>
+Song ID.
+</ParamField>
+
+## Response (200)
+
+`songId`, `branches`, `activeBranch`, `snapshots` and `lanes`.

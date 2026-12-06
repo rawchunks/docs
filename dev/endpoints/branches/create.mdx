@@ -1,0 +1,30 @@
+---
+title: "Create a branch"
+description: "Fork an arrangement for a separate edit."
+api: "POST https://api.rawchunks.space/api/editing/dag/{songId}/branches"
+playground: "simple"
+---
+
+Use an editable song with owner or editor access.
+
+## Request
+
+Send `name` (1–64 characters). Optional `fromSnapshotId` chooses the starting point. Use `isPreview` to mark a preview or `activate` to switch immediately.
+
+<ParamField path="songId" type="string" required>
+Song ID.
+</ParamField>
+
+<ParamField body="name" type="string" required>
+Up to 64 characters.
+</ParamField>
+
+<ParamField body="fromSnapshotId" type="string" />
+
+<ParamField body="isPreview" type="boolean" />
+
+<ParamField body="activate" type="boolean" />
+
+## Response (201)
+
+`branch` and its copied `lanes`.
