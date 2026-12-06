@@ -1,0 +1,20 @@
+---
+title: "List branch snapshots"
+description: "Read saved arrangement states for a branch."
+api: "GET https://api.rawchunks.space/api/editing/dag/{songId}/snapshots"
+playground: "simple"
+---
+
+Requires access to read this song.
+
+## Parameters
+
+Optional query parameters `branchId` and `limit`.
+
+<ParamField path="songId" type="string" required>
+Song ID.
+</ParamField>
+
+## Response (200)
+
+`songId` and `snapshots`.
