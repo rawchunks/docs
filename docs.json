@@ -346,7 +346,8 @@
               "dev/endpoints/albums/update",
               "dev/endpoints/albums/delete",
               "dev/endpoints/albums/add-song",
-              "dev/endpoints/albums/remove-song"
+              "dev/endpoints/albums/remove-song",
+              "dev/endpoints/albums/order"
             ]
           },
           {

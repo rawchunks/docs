@@ -1,0 +1,20 @@
+---
+title: "Reorder album tracks"
+description: "Save the playback order of songs in an album."
+api: "PUT https://api.rawchunks.space/api/albums/{id}/songs/order"
+playground: "simple"
+---
+
+Use the signed-in account that owns the resource.
+
+## Request
+
+Send `songIds` as the complete ordered array of IDs.
+
+<ParamField path="id" type="string" required>
+Resource ID.
+</ParamField>
+
+## Response (200)
+
+`success`, `albumId` and `song_ids`. The returned array is the saved order.
