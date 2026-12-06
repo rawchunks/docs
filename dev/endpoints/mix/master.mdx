@@ -1,0 +1,40 @@
+---
+title: "Calculate a mastering chain"
+description: "Get master-bus settings for a delivery target."
+api: "POST https://api.rawchunks.space/api/mix/master"
+playground: "simple"
+---
+
+## Request
+
+Send `source` telemetry with `lufsI`. Optional `target` is `STR`, `CLB` or `BRC` (default `STR`). Override `targetLufs` (−26 to −6), `ceilingDbtp` (−3 to −0.1), `genre` or `linearPhase`.
+
+<ParamField body="songId" type="string" />
+
+<ParamField body="target" type="string">
+`STR`, `CLB`, `BRC`. Defaults to `STR`.
+</ParamField>
+
+<ParamField body="targetLufs" type="number">
+-26 to -6.
+</ParamField>
+
+<ParamField body="ceilingDbtp" type="number">
+-3 to -0.1.
+</ParamField>
+
+<ParamField body="genre" type="string">
+`balanced`, `club`, `electronic`, `hiphop`, `pop`, `rock`, `acoustic`, `cinematic`. Defaults to `balanced`.
+</ParamField>
+
+<ParamField body="linearPhase" type="boolean">
+Defaults to `true`.
+</ParamField>
+
+<ParamField body="source" type="object" required>
+Include `lufsI` in LUFS. See [mix measurements](/dev/guides/edit/dsp#measure-and-audition-a-change).
+</ParamField>
+
+## Response (200)
+
+The result contains chain settings, `predicted` output measurements, `loudnessMatch`, `warnings` and `stagedOps`. Apply the selected settings to your render.

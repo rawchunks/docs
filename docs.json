@@ -454,6 +454,15 @@
             ]
           },
           {
+            "group": "Mix analysis",
+            "pages": [
+              "dev/endpoints/mix/targets",
+              "dev/endpoints/mix/analyze",
+              "dev/endpoints/mix/match",
+              "dev/endpoints/mix/master"
+            ]
+          },
+          {
             "group": "Account sessions",
             "pages": [
               "dev/endpoints/auth/challenge",

@@ -1,0 +1,36 @@
+---
+title: "Match a reference mix"
+description: "Calculate EQ, dynamics and stereo changes from two sets of measurements."
+api: "POST https://api.rawchunks.space/api/mix/match"
+playground: "simple"
+---
+
+## Request
+
+Send `source` and `reference`, each with `lufsI`. Include spectral bands for tonal matching. Optional `reference.name`, `songId`, `strength` (0–1, default 0.75), `maxBandDeltaDb` (1–12) and `preserveLoudnessMatch` control the comparison.
+
+<ParamField body="songId" type="string" />
+
+<ParamField body="source" type="object" required>
+Include `lufsI` in LUFS. See [mix measurements](/dev/guides/edit/dsp#measure-and-audition-a-change).
+</ParamField>
+
+<ParamField body="reference" type="object" required>
+Include `lufsI` in LUFS. See [mix measurements](/dev/guides/edit/dsp#measure-and-audition-a-change).
+</ParamField>
+
+<ParamField body="strength" type="number">
+0 to 1. Defaults to `0.75`.
+</ParamField>
+
+<ParamField body="maxBandDeltaDb" type="number">
+1 to 12. Defaults to `6`.
+</ParamField>
+
+<ParamField body="preserveLoudnessMatch" type="boolean">
+Defaults to `true`.
+</ParamField>
+
+## Response (200)
+
+`eqBands`, `compressor`, `limiter`, `stereo`, `loudnessMatch`, `metrics`, `stagedOps` and `summary`. Check `spectralAvailable` before displaying the tonal comparison.
