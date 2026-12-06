@@ -23,21 +23,21 @@ Intent returned by playback authorization.
 </ParamField>
 
 <ParamField body="listenedSeconds" type="number">
-Cumulative nonnegative listened time in seconds. Required for both USDC and Credits checkpoints.
+Cumulative nonnegative listened time in seconds.
 </ParamField>
 
 <ParamField body="terminal" type="boolean">
-Mark playback finished and release the unused hold. Supported for USDC and purchased Credits.
+Mark playback finished and release the unused hold.
 </ParamField>
 
 
 ## Response
 
-Returns `{ success: true, result }`. Send the same funding and account headers as playback. `/api/stream/{id}/checkpoint` is an alias.
+Returns `{ success: true, result }`. Send the same session and account headers as playback. `/api/stream/{id}/checkpoint` is an alias.
 
 | Result field | Type | Meaning |
 | --- | --- | --- |
-| `status` | string | `queued`, `submitted` or `confirmed` for x402 settlement; `skipped` when no charge was needed. Credits billing can also return `credited`. |
+| `status` | string | `queued`, `submitted` or `confirmed` for x402 settlement; `skipped` when no charge was needed. |
 | `acceptedListenedSeconds` | number | Cumulative listening time accepted by the payment meter. |
 | `billedWei` | string | Cumulative charge in six-decimal USD units. |
 | `deltaWei` | string | Additional charge accepted by this checkpoint. |
