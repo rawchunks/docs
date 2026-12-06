@@ -1,0 +1,20 @@
+---
+title: "Revert to the branch baseline"
+description: "Restore a branch to its baseline state."
+api: "POST https://api.rawchunks.space/api/editing/dag/{songId}/revert/all"
+playground: "simple"
+---
+
+Use an editable song with owner or editor access.
+
+## Request
+
+Optional `branchId` or `branchName` selects the branch.
+
+<ParamField path="songId" type="string" required>
+Song ID.
+</ParamField>
+
+## Response (200)
+
+`reverted`, the branch and the restored arrangement.

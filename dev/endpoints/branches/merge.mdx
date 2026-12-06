@@ -1,0 +1,36 @@
+---
+title: "Merge branches"
+description: "Combine a source branch with a target branch."
+api: "POST https://api.rawchunks.space/api/editing/dag/{songId}/branches/merge"
+playground: "simple"
+---
+
+Use an editable song with owner or editor access.
+
+## Request
+
+Identify the source with `sourceBranchId` or `sourceBranchName`. Set `targetBranchId` or `targetBranchName` to choose a destination. `strategy` accepts `merge` (default), `ours` or `theirs`. Optional `message` describes the merge.
+
+<ParamField path="songId" type="string" required>
+Song ID.
+</ParamField>
+
+<ParamField body="sourceBranchId" type="string" />
+
+<ParamField body="sourceBranchName" type="string" />
+
+<ParamField body="targetBranchId" type="string" />
+
+<ParamField body="targetBranchName" type="string" />
+
+<ParamField body="strategy" type="string">
+`theirs`, `ours`, `merge`.
+</ParamField>
+
+<ParamField body="message" type="string">
+Up to 256 characters.
+</ParamField>
+
+## Response (201)
+
+The new `snapshot`, `targetBranch`, `sourceBranch` and merged `lanes`.
