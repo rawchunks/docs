@@ -1,0 +1,26 @@
+---
+title: "Analyze a mix"
+description: "Find headroom and frequency conflicts from client measurements."
+api: "POST https://api.rawchunks.space/api/mix/analyze"
+playground: "simple"
+---
+
+## Request
+
+Send **master** telemetry with `lufsI` (−70 to 0 LUFS). Optional `tracks` entries add `id`, `name` and the same measurements per channel. Send eight `bands` values in dB or a `spectrum` to compare tonal balance. Optional `songId` scopes private measurements to the project.
+
+<ParamField body="targetLufs" type="number">
+Desired integrated loudness, −26 to −6. Defaults to −14.
+</ParamField>
+
+<ParamField body="songId" type="string" />
+
+<ParamField body="master" type="object" required>
+Include `lufsI` in LUFS. See [mix measurements](/dev/guides/edit/dsp#measure-and-audition-a-change).
+</ParamField>
+
+<ParamField body="tracks" type="object[]" />
+
+## Response (200)
+
+`scores`, `master`, `masking`, `headroom`, `stagedOps`, `loudnessMatch` and a readable `summary`. Preview the suggested operations in your client.
