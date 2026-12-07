@@ -1,0 +1,34 @@
+---
+title: "Send a room update"
+description: "Publish an incremental Loro document update."
+api: "POST https://api.rawchunks.space/api/rooms/{songId}/updates"
+playground: "simple"
+---
+
+Requires editor or owner access.
+
+## Request
+
+Send `updateB64` and optional `clientId`, `version` and `origin`.
+
+<ParamField path="songId" type="string" required>
+Song ID.
+</ParamField>
+
+<ParamField body="updateB64" type="string" required />
+
+<ParamField body="version" type="string">
+Up to 256 characters.
+</ParamField>
+
+<ParamField body="clientId" type="string">
+Up to 128 characters.
+</ParamField>
+
+<ParamField body="origin" type="string">
+Up to 128 characters.
+</ParamField>
+
+## Response (200)
+
+The acknowledgement includes the sequence number for the accepted update.

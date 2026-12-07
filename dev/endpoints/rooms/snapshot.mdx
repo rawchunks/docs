@@ -1,0 +1,16 @@
+---
+title: "Read the shared document"
+description: "Load a compacted document before applying incremental updates."
+api: "GET https://api.rawchunks.space/api/rooms/{songId}/snapshot"
+playground: "simple"
+---
+
+## Parameters
+
+<ParamField path="songId" type="string" required>
+Song ID.
+</ParamField>
+
+## Response (200)
+
+`snapshotB64`, `frontier`, `seq` and `songId`. An empty room can return null for the snapshot.
