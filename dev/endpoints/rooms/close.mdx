@@ -1,0 +1,18 @@
+---
+title: "Close a studio room"
+description: "End the active collaboration session."
+api: "POST https://api.rawchunks.space/api/rooms/{songId}/close"
+playground: "simple"
+---
+
+Requires room ownership.
+
+## Request
+
+<ParamField path="songId" type="string" required>
+Song ID.
+</ParamField>
+
+## Response (200)
+
+Returns `closed`, `songId`, `closedPeers`, `revokedUsers` and `moqNotified`.

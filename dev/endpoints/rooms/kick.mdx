@@ -1,0 +1,24 @@
+---
+title: "Disconnect a room member"
+description: "Disconnect an active collaborator from the room."
+api: "POST https://api.rawchunks.space/api/rooms/{songId}/kick"
+playground: "simple"
+---
+
+Requires room ownership.
+
+## Request
+
+Send `userAddress` for the participant to disconnect.
+
+<ParamField path="songId" type="string" required>
+Song ID.
+</ParamField>
+
+<ParamField body="userAddress" type="string" required>
+Up to 128 characters.
+</ParamField>
+
+## Response (200)
+
+`kicked`, `songId`, `userAddress`, `moqRevoked` and `kickedPeers`.

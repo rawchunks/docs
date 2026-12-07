@@ -1,0 +1,22 @@
+---
+title: "Remove a room member"
+description: "Revoke a collaborator’s membership."
+api: "DELETE https://api.rawchunks.space/api/rooms/{songId}/members/{address}"
+playground: "simple"
+---
+
+Requires room ownership.
+
+## Request
+
+<ParamField path="songId" type="string" required>
+Song ID.
+</ParamField>
+
+<ParamField path="address" type="string" required>
+Collaborator address.
+</ParamField>
+
+## Response (200)
+
+`removed`, `userAddress`, `moqRevoked` and `kickedPeers`.
