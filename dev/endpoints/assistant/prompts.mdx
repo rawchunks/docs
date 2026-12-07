@@ -1,0 +1,14 @@
+---
+title: "Read suggested mix prompts"
+description: "Get prompts suited to the available tracks and loudness."
+api: "GET https://api.rawchunks.space/api/editor/prompts"
+playground: "simple"
+---
+
+## Parameters
+
+Optional `roles` is a comma-separated list of track roles. `lufs` is measured integrated loudness.
+
+## Response (200)
+
+`prompts` contains the suggested mix requests.

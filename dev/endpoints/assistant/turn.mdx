@@ -1,0 +1,62 @@
+---
+title: "Stage mix edits"
+description: "Turn a mix request into changes your client can audition."
+api: "POST https://api.rawchunks.space/api/editor/assistant"
+playground: "simple"
+---
+
+Requires a funded session.
+
+## Request
+
+Send a nonempty `prompt`. Supply `songId`, `branchId`, `tracks`, `activeDevices`, `meterSnapshot`, `playhead` and a `selection` with `start` and `end` for project context. Up to eight `priorTurns` can carry prompts and applied operations.
+
+<ParamField body="songId" type="string" />
+
+<ParamField body="branchId" type="string">
+Up to 128 characters.
+</ParamField>
+
+<ParamField body="prompt" type="string" required />
+
+<ParamField body="bpm" type="number">
+30 to 300.
+</ParamField>
+
+<ParamField body="key" type="string">
+Up to 40 characters.
+</ParamField>
+
+<ParamField body="keyScale" type="string">
+Up to 40 characters.
+</ParamField>
+
+<ParamField body="timeSignature" type="string">
+Up to 16 characters.
+</ParamField>
+
+<ParamField body="playhead" type="number" />
+
+<ParamField body="selection" type="object" />
+
+<ParamField body="tracks" type="object[]" />
+
+<ParamField body="activeDevices" type="object[]" />
+
+<ParamField body="meterSnapshot" type="object" />
+
+<ParamField body="priorTurns" type="object[]">
+Up to 8 entries.
+</ParamField>
+
+<ParamField body="previewAudioB64" type="string" />
+
+<ParamField body="targetLufs" type="number">
+-26 to -6. Defaults to `-14`.
+</ParamField>
+
+<ParamField body="stream" type="boolean" />
+
+## Response (200)
+
+JSON returns `plan`, `analysis` and, when issued, a `turnId` for the [preview audit](/dev/endpoints/assistant/audit). Use `plan.operations` and `plan.loudnessMatch` for a level-matched audition. With `stream: true`, the NDJSON `done` event carries the final plan.
