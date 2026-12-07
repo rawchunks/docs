@@ -511,6 +511,23 @@
               "dev/endpoints/onramp/checkout",
               "dev/endpoints/onramp/webhook"
             ]
+          },
+          {
+            "group": "Studio rooms",
+            "pages": [
+              "dev/endpoints/rooms/ticket",
+              "dev/endpoints/rooms/members",
+              "dev/endpoints/rooms/invite",
+              "dev/endpoints/rooms/remove",
+              "dev/endpoints/rooms/kick",
+              "dev/endpoints/rooms/close",
+              "dev/endpoints/rooms/write",
+              "dev/endpoints/rooms/updates",
+              "dev/endpoints/rooms/snapshot",
+              "dev/endpoints/rooms/announce",
+              "dev/endpoints/rooms/presence",
+              "dev/endpoints/rooms/events"
+            ]
           }
         ]
       },

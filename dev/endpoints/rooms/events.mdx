@@ -1,0 +1,18 @@
+---
+title: "Follow room events"
+description: "Subscribe to live collaboration updates and presence."
+api: "GET https://api.rawchunks.space/api/rooms/{songId}/events"
+playground: "simple"
+---
+
+## Parameters
+
+Open the SSE URL in `endpoints.sse` from the [room ticket](/dev/endpoints/rooms/ticket).
+
+<ParamField path="songId" type="string" required>
+Song ID.
+</ParamField>
+
+## Response (200)
+
+A server-sent event stream for the room.

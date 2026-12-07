@@ -1,0 +1,16 @@
+---
+title: "Read room presence"
+description: "Find who is active and where each participant is editing."
+api: "GET https://api.rawchunks.space/api/rooms/{songId}/presence"
+playground: "simple"
+---
+
+## Parameters
+
+<ParamField path="songId" type="string" required>
+Song ID.
+</ParamField>
+
+## Response (200)
+
+`songId`, `presence` and `connectedPeers`.

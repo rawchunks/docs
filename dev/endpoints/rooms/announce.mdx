@@ -1,0 +1,44 @@
+---
+title: "Update room presence"
+description: "Share a cursor, selection and playback state."
+api: "POST https://api.rawchunks.space/api/rooms/{songId}/presence"
+playground: "simple"
+---
+
+## Request
+
+Send any applicable `clientId`, `displayName`, `color`, `cursorSec`, `trackId`, `selection` (start/end seconds), `playing` and `bpm`.
+
+<ParamField path="songId" type="string" required>
+Song ID.
+</ParamField>
+
+<ParamField body="clientId" type="string">
+Up to 128 characters.
+</ParamField>
+
+<ParamField body="displayName" type="string">
+Up to 64 characters.
+</ParamField>
+
+<ParamField body="color" type="string">
+Up to 32 characters.
+</ParamField>
+
+<ParamField body="cursorSec" type="number" />
+
+<ParamField body="trackId" type="string | null">
+Up to 128.
+</ParamField>
+
+<ParamField body="selection" type="object | null" />
+
+<ParamField body="playing" type="boolean" />
+
+<ParamField body="bpm" type="number">
+30 to 300.
+</ParamField>
+
+## Response (200)
+
+`presence` and `peers`.
