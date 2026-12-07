@@ -1,0 +1,16 @@
+---
+title: "Read room members"
+description: "List collaborators and active participants."
+api: "GET https://api.rawchunks.space/api/rooms/{songId}/members"
+playground: "simple"
+---
+
+## Parameters
+
+<ParamField path="songId" type="string" required>
+Song ID.
+</ParamField>
+
+## Response (200)
+
+`songId`, caller `role`, `members`, `activePresence` and `connectedPeers`.

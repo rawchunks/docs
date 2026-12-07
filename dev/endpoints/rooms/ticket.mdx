@@ -1,0 +1,16 @@
+---
+title: "Join a studio room"
+description: "Issue a room ticket for an existing collaborator."
+api: "POST https://api.rawchunks.space/api/rooms/{songId}/ticket"
+playground: "simple"
+---
+
+## Request
+
+<ParamField path="songId" type="string" required>
+Song ID.
+</ParamField>
+
+## Response (201)
+
+Returns `ticket`, `role`, `expiresAt`, transport URLs and `endpoints` for events, updates, presence and snapshot. Use the ticket with the returned room endpoints.

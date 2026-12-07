@@ -1,0 +1,28 @@
+---
+title: "Add a room member"
+description: "Invite a collaborator as an editor or viewer."
+api: "POST https://api.rawchunks.space/api/rooms/{songId}/members"
+playground: "simple"
+---
+
+Only the room owner can change membership.
+
+## Request
+
+Send `userAddress` (wallet address or username) and `role` (`editor` or `viewer`).
+
+<ParamField path="songId" type="string" required>
+Song ID.
+</ParamField>
+
+<ParamField body="userAddress" type="string" required>
+Up to 128 characters.
+</ParamField>
+
+<ParamField body="role" type="string" required>
+`editor`, `viewer`.
+</ParamField>
+
+## Response (201)
+
+`member` contains the saved membership, nickname and avatar. `moqUnrevoked` reports whether the transport restored access.
