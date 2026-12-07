@@ -479,6 +479,15 @@
             ]
           },
           {
+            "group": "Editor assistant",
+            "pages": [
+              "dev/endpoints/assistant/prompts",
+              "dev/endpoints/assistant/turn",
+              "dev/endpoints/assistant/audit",
+              "dev/endpoints/assistant/companion"
+            ]
+          },
+          {
             "group": "Account sessions",
             "pages": [
               "dev/endpoints/auth/challenge",

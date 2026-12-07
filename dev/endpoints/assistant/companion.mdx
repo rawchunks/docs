@@ -1,0 +1,54 @@
+---
+title: "Send a voice companion turn"
+description: "Get a spoken or text response to a studio command."
+api: "POST https://api.rawchunks.space/api/editor/companion"
+playground: "simple"
+---
+
+Requires a funded session.
+
+## Request
+
+Send `songId` and either `prompt` or `audioBase64`. For audio include `mimeType` and `sessionDurationSec` (up to 180). Optional track, playhead, selection, measurements and snapshot give the command a target.
+
+<ParamField body="songId" type="string" required>
+Up to 128 characters.
+</ParamField>
+
+<ParamField body="branchId" type="string">
+Up to 128 characters.
+</ParamField>
+
+<ParamField body="prompt" type="string">
+Up to 2000 characters.
+</ParamField>
+
+<ParamField body="audioBase64" type="string" />
+
+<ParamField body="mimeType" type="string">
+Up to 64 characters.
+</ParamField>
+
+<ParamField body="sessionDurationSec" type="number">
+0 to 180. Defaults to `0`.
+</ParamField>
+
+<ParamField body="selectedTrackId" type="string">
+Up to 128 characters.
+</ParamField>
+
+<ParamField body="playheadSec" type="number" />
+
+<ParamField body="selection" type="object | null" />
+
+<ParamField body="tracks" type="object[]">
+Up to 64 entries.
+</ParamField>
+
+<ParamField body="meterSnapshot" type="object" />
+
+<ParamField body="snapshot" type="object" />
+
+## Response (200)
+
+Read `reply`, `actions`, `stage`, `sessionId`, `branchId` and `remainingSec`. Staged operations add a `proposedDiff`. If the reply contains audio, play `audioBase64` using its `mimeType`.

@@ -1,0 +1,26 @@
+---
+title: "Audit a preview mix"
+description: "Evaluate a rendered preview of a staged edit."
+api: "POST https://api.rawchunks.space/api/editor/assistant/audit"
+playground: "simple"
+---
+
+## Request
+
+Send `turnId`, `previewAudioB64` (RIFF WAV, up to 4 MB) and `plan` with a title and 1–16 operations. Optional `songId` identifies the project.
+
+<ParamField body="turnId" type="string" required>
+Up to 128 characters.
+</ParamField>
+
+<ParamField body="songId" type="string">
+Up to 128 characters.
+</ParamField>
+
+<ParamField body="previewAudioB64" type="string" required />
+
+<ParamField body="plan" type="object" required />
+
+## Response (200)
+
+Returns the audit for the preview, including translation and audible defect checks.
