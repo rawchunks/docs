@@ -1,0 +1,20 @@
+---
+title: "Read arrangement lanes"
+description: "Load the saved lane positions, sources and mixer state."
+api: "GET https://api.rawchunks.space/api/editing/dag/{songId}/lanes"
+playground: "simple"
+---
+
+Requires access to read this song.
+
+## Parameters
+
+Supply the optional `branchId` query parameter.
+
+<ParamField path="songId" type="string" required>
+Song ID.
+</ParamField>
+
+## Response (200)
+
+`songId`, `branchId` and `lanes`.

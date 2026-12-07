@@ -1,0 +1,24 @@
+---
+title: "Download release disclosure"
+description: "Read the contribution record as JSON or DDEX ERN XML."
+api: "GET https://api.rawchunks.space/api/editing/dag/{songId}/disclosure"
+playground: "simple"
+---
+
+Requires access to read this song.
+
+## Parameters
+
+Optional `branchId` selects the branch.
+
+<ParamField path="songId" type="string" required>
+Song ID.
+</ParamField>
+
+<ParamField query="format" type="string">
+Choose `json` or `xml`.
+</ParamField>
+
+## Response (200)
+
+JSON disclosure by default. With `format=xml`, the response is an XML attachment.

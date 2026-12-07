@@ -463,6 +463,22 @@
             ]
           },
           {
+            "group": "Branches and snapshots",
+            "pages": [
+              "dev/endpoints/branches/list",
+              "dev/endpoints/branches/create",
+              "dev/endpoints/branches/switch",
+              "dev/endpoints/branches/merge",
+              "dev/endpoints/branches/snapshots",
+              "dev/endpoints/branches/save",
+              "dev/endpoints/branches/last",
+              "dev/endpoints/branches/reset",
+              "dev/endpoints/branches/lanes",
+              "dev/endpoints/branches/arrange",
+              "dev/endpoints/branches/disclosure"
+            ]
+          },
+          {
             "group": "Account sessions",
             "pages": [
               "dev/endpoints/auth/challenge",

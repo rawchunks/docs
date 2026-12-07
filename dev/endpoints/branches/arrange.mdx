@@ -1,0 +1,24 @@
+---
+title: "Save arrangement lanes"
+description: "Replace the lane list for a branch."
+api: "PUT https://api.rawchunks.space/api/editing/dag/{songId}/lanes"
+playground: "simple"
+---
+
+Use an editable song with owner or editor access.
+
+## Request
+
+Send `lanes` and optional `branchId`. Each lane needs `trackId` and `name`. Optional fields include `kind`, `position`, `blobHash`, `audioUrl`, `isActive`, `isMuted`, `isSolo`, `volume`, `pan` and `config`.
+
+<ParamField path="songId" type="string" required>
+Song ID.
+</ParamField>
+
+<ParamField body="branchId" type="string" />
+
+<ParamField body="lanes" type="object[]" required />
+
+## Response (200)
+
+`songId` and the persisted `lanes`.
