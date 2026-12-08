@@ -1,0 +1,16 @@
+---
+title: "Play preview audio"
+description: "Play the public excerpt for a song."
+api: "GET https://api.rawchunks.space/api/snippets/{id}/audio"
+playground: "simple"
+---
+
+## Parameters
+
+<ParamField path="id" type="string" required>
+Resource ID.
+</ParamField>
+
+## Response (200)
+
+Audio media or a redirect. Playback supports byte ranges.

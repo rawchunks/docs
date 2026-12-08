@@ -1,0 +1,16 @@
+---
+title: "Play a video preview"
+description: "Play the short video associated with a song preview."
+api: "GET https://api.rawchunks.space/api/snippets/{id}/video"
+playground: "simple"
+---
+
+## Parameters
+
+<ParamField path="id" type="string" required>
+Resource ID.
+</ParamField>
+
+## Response (200)
+
+Preview video or a redirect. An unavailable preview returns 404.

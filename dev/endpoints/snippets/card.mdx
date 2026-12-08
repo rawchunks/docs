@@ -1,0 +1,18 @@
+---
+title: "Read a track preview"
+description: "Get preview media and embed metadata for a published track."
+api: "GET https://api.rawchunks.space/api/snippets/{id}"
+playground: "simple"
+---
+
+## Parameters
+
+Use the song ID, or pass the creator query when resolving a song slug.
+
+<ParamField path="id" type="string" required>
+Resource ID.
+</ParamField>
+
+## Response (200)
+
+`title`, creator details, `cover`, `tags`, `duration`, `stems`, `snippet`, `songUrl` and `embedUrl`.
