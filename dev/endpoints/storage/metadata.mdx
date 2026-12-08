@@ -1,0 +1,18 @@
+---
+title: "Read stored object metadata"
+description: "Inspect an authorized object without transferring the audio."
+api: "GET https://api.rawchunks.space/api/storage/head/{bucket}/{*}"
+playground: "simple"
+---
+
+## Parameters
+
+Supply the object path after its bucket (`songs`, `versions` or `loras`).
+
+<ParamField path="bucket" type="string" required>
+bucket from the resource URL.
+</ParamField>
+
+## Response (200)
+
+Object metadata, or 404 if the object is unavailable.

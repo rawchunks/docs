@@ -1,0 +1,18 @@
+---
+title: "Read chunk headers"
+description: "Check a chunk’s length and content type before downloading it."
+api: "HEAD https://api.rawchunks.space/api/storage/chunks/{hash}"
+playground: "simple"
+---
+
+## Parameters
+
+Use the same song context as the download.
+
+<ParamField path="hash" type="string" required>
+64-character BLAKE3 digest.
+</ParamField>
+
+## Response (200)
+
+Object headers with an empty body.

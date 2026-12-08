@@ -528,6 +528,19 @@
               "dev/endpoints/rooms/presence",
               "dev/endpoints/rooms/events"
             ]
+          },
+          {
+            "group": "Project storage",
+            "pages": [
+              "dev/endpoints/storage/check",
+              "dev/endpoints/storage/presign",
+              "dev/endpoints/storage/commit",
+              "dev/endpoints/storage/upload",
+              "dev/endpoints/storage/put",
+              "dev/endpoints/storage/read",
+              "dev/endpoints/storage/head",
+              "dev/endpoints/storage/metadata"
+            ]
           }
         ]
       },

@@ -1,0 +1,18 @@
+---
+title: "Download a project chunk"
+description: "Retrieve the bytes for an authorized project chunk."
+api: "GET https://api.rawchunks.space/api/storage/chunks/{hash}"
+playground: "simple"
+---
+
+## Parameters
+
+Supply project context with the `songId` query parameter.
+
+<ParamField path="hash" type="string" required>
+64-character BLAKE3 digest.
+</ParamField>
+
+## Response (200)
+
+Binary object content.
