@@ -1,0 +1,16 @@
+---
+title: "Upload a project chunk"
+description: "Add audio or project data and receive its content address."
+api: "POST https://api.rawchunks.space/api/storage/chunks"
+playground: "simple"
+---
+
+Use an editable song with owner or editor access.
+
+## Request
+
+Send binary or multipart data with the song ID, or JSON with `songId`, `dataBase64`, optional `contentType` and `expectedHash`.
+
+## Response
+
+Returns stored chunk metadata or HTTP 202 with a pending sample scan.

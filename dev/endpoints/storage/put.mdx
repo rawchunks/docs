@@ -1,0 +1,20 @@
+---
+title: "Store a chunk by digest"
+description: "Store content under its BLAKE3 digest."
+api: "PUT https://api.rawchunks.space/api/storage/chunks/{hash}"
+playground: "simple"
+---
+
+Use an editable song with owner or editor access.
+
+## Request
+
+Upload the bytes for this hash and identify the song. For binary uploads use the `songId` query parameter.
+
+<ParamField path="hash" type="string" required>
+64-character BLAKE3 digest.
+</ParamField>
+
+## Response
+
+Returns the stored object or a pending scan. Mismatched bytes fail verification.
