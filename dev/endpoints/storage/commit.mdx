@@ -1,0 +1,32 @@
+---
+title: "Commit a staged chunk"
+description: "Finish a direct upload and verify its content."
+api: "POST https://api.rawchunks.space/api/storage/chunks/commit"
+playground: "simple"
+---
+
+Use an editable song with owner or editor access.
+
+## Request
+
+Send `songId`, `stagingKey` and `expectedHash` (BLAKE3). Optional `contentType` and `sha256` describe the uploaded bytes.
+
+<ParamField body="songId" type="string" required />
+
+<ParamField body="stagingKey" type="string" required>
+Up to 512 characters.
+</ParamField>
+
+<ParamField body="expectedHash" type="string" required />
+
+<ParamField body="contentType" type="string">
+Up to 256 characters.
+</ParamField>
+
+<ParamField body="sha256" type="string">
+32 to 64 characters.
+</ParamField>
+
+## Response
+
+The stored object result, or HTTP 202 with `scanId` and `scan` while audio clearance is pending.

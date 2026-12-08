@@ -1,0 +1,38 @@
+---
+title: "Prepare a chunk transfer"
+description: "Prepare an authorized upload or download for a chunk."
+api: "POST https://api.rawchunks.space/api/storage/chunks/presign"
+playground: "simple"
+---
+
+## Request
+
+Send `songId`, `hash` and `method` (`GET` or `PUT`). For uploads supply `contentLength` and `contentType`. Optional `expiresInSec` is 1–3600.
+
+<ParamField body="hash" type="string" required />
+
+<ParamField body="method" type="string" required>
+`PUT`, `GET`.
+</ParamField>
+
+<ParamField body="contentType" type="string">
+Up to 256 characters.
+</ParamField>
+
+<ParamField body="contentLength" type="integer">
+1 to 300000000.
+</ParamField>
+
+<ParamField body="expiresInSec" type="integer">
+1 to 3600.
+</ParamField>
+
+<ParamField body="songId" type="string" />
+
+<ParamField body="sha256" type="string">
+32 to 64 characters.
+</ParamField>
+
+## Response (200)
+
+Use the returned URL and headers. A deduplicated upload returns existing object information. For a new upload keep the staging key for [Commit a chunk](/dev/endpoints/storage/commit).

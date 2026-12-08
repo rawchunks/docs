@@ -1,0 +1,20 @@
+---
+title: "Check project chunks"
+description: "Find which audio chunks are already available to the project."
+api: "POST https://api.rawchunks.space/api/storage/chunks/check"
+playground: "simple"
+---
+
+## Request
+
+Send `hashes`, an array of 1–256 BLAKE3 hex digests, and the project `songId`.
+
+<ParamField body="hashes" type="string[]" required>
+1 to 256 entries.
+</ParamField>
+
+<ParamField body="songId" type="string" />
+
+## Response (200)
+
+`existing` and `missing`.
