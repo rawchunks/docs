@@ -541,6 +541,15 @@
               "dev/endpoints/storage/head",
               "dev/endpoints/storage/metadata"
             ]
+          },
+          {
+            "group": "IPFS",
+            "pages": [
+              "dev/endpoints/ipfs/file",
+              "dev/endpoints/ipfs/json",
+              "dev/endpoints/ipfs/status",
+              "dev/endpoints/ipfs/remove"
+            ]
           }
         ]
       },

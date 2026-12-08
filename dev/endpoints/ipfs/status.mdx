@@ -1,0 +1,16 @@
+---
+title: "Read a pin"
+description: "Read a pin’s status and gateway location."
+api: "GET https://api.rawchunks.space/api/ipfs/{cid}"
+playground: "simple"
+---
+
+## Parameters
+
+<ParamField path="cid" type="string" required>
+Content identifier returned by the pin operation.
+</ParamField>
+
+## Response (200)
+
+`cid`, `pinned` and, when available, `name`, `size` and `gatewayUrl`.

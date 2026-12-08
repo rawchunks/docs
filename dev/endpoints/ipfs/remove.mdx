@@ -1,0 +1,16 @@
+---
+title: "Unpin content"
+description: "Remove a pin the account is authorized to release."
+api: "DELETE https://api.rawchunks.space/api/ipfs/{cid}"
+playground: "simple"
+---
+
+## Request
+
+<ParamField path="cid" type="string" required>
+Content identifier returned by the pin operation.
+</ParamField>
+
+## Response (200)
+
+Returns `cid` and `unpinned`. An already absent pin returns `unpinned: false`.
