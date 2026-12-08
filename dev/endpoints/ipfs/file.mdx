@@ -1,0 +1,14 @@
+---
+title: "Pin a file"
+description: "Store a file and return its content address."
+api: "POST https://api.rawchunks.space/api/ipfs/file"
+playground: "simple"
+---
+
+## Request
+
+Upload a multipart file, or send JSON with `filename`, `dataBase64` and optional `contentType`, `name` and string-valued `keyvalues`.
+
+## Response (201)
+
+`cid`, `ipfsUri`, `gatewayUrl`, `size` and `timestamp`.

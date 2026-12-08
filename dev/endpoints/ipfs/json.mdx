@@ -1,0 +1,22 @@
+---
+title: "Pin JSON metadata"
+description: "Store a JSON object under a content address."
+api: "POST https://api.rawchunks.space/api/ipfs/json"
+playground: "simple"
+---
+
+## Request
+
+Send an object in `content`. Optional `name` and `keyvalues` label the pin.
+
+<ParamField body="content" type="object" required />
+
+<ParamField body="name" type="string">
+Up to 128 characters.
+</ParamField>
+
+<ParamField body="keyvalues" type="object" />
+
+## Response (201)
+
+`cid`, `ipfsUri`, `gatewayUrl`, `size` and `timestamp`.
