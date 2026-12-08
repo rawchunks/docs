@@ -550,6 +550,15 @@
               "dev/endpoints/ipfs/status",
               "dev/endpoints/ipfs/remove"
             ]
+          },
+          {
+            "group": "Originality checks",
+            "pages": [
+              "dev/endpoints/checks/start",
+              "dev/endpoints/checks/read",
+              "dev/endpoints/checks/events",
+              "dev/endpoints/checks/webhook"
+            ]
           }
         ]
       },

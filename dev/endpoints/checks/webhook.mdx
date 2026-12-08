@@ -1,0 +1,14 @@
+---
+title: "Receive recording check results"
+description: "Receive a signed originality result from the scanning provider."
+api: "POST https://api.rawchunks.space/api/checks/webhook"
+playground: "simple"
+---
+
+## Request
+
+Provider callback. Clients use the events or song check routes to retrieve results.
+
+## Response (200)
+
+`received: true` acknowledges delivery.

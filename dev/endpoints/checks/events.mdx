@@ -1,0 +1,20 @@
+---
+title: "Follow a recording check"
+description: "Watch a check until results become available."
+api: "GET https://api.rawchunks.space/api/checks/events/{id}"
+playground: "simple"
+---
+
+Use the signed-in account that owns the resource.
+
+## Parameters
+
+Use the check ID from submission.
+
+<ParamField path="id" type="string" required>
+Resource ID.
+</ParamField>
+
+## Response (200)
+
+NDJSON updates with the current check state.
