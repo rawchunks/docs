@@ -1,0 +1,16 @@
+---
+title: "Check a song recording"
+description: "Start a recording similarity check or reuse an existing result."
+api: "POST https://api.rawchunks.space/api/checks/"
+playground: "simple"
+---
+
+Requires the song owner and a funded session for a new check.
+
+## Request
+
+Send `songId`. Optional `scope` is `audio`; `sourceUrl` selects a permitted source.
+
+## Response
+
+`check` and `cached`. A completed cached check returns 200. An active or newly started check returns 202.
