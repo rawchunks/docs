@@ -1,0 +1,34 @@
+---
+title: "Edit the author profile"
+description: "Update your signed-in writer profile."
+api: "PATCH https://api.rawchunks.space/api/blog/admin/profile"
+playground: "simple"
+---
+
+## Request
+
+Optional `nickname`, `avatar`, `bio`, `banner` and `socials`.
+
+<ParamField body="nickname" type="string | null">
+Up to 50.
+</ParamField>
+
+<ParamField body="avatar" type="string | null">
+Up to 2048.
+</ParamField>
+
+<ParamField body="bio" type="string | null">
+Up to 280.
+</ParamField>
+
+<ParamField body="banner" type="string | null">
+Up to 2048.
+</ParamField>
+
+<ParamField body="socials" type="object[] | null">
+Up to 16.
+</ParamField>
+
+## Response (200)
+
+The updated profile.

@@ -573,6 +573,24 @@
               "dev/endpoints/snippets/oembed",
               "dev/endpoints/snippets/unfurl"
             ]
+          },
+          {
+            "group": "Articles",
+            "pages": [
+              "dev/endpoints/blog/list",
+              "dev/endpoints/blog/post",
+              "dev/endpoints/blog/author",
+              "dev/endpoints/blog/access",
+              "dev/endpoints/blog/drafts",
+              "dev/endpoints/blog/draft",
+              "dev/endpoints/blog/create",
+              "dev/endpoints/blog/update",
+              "dev/endpoints/blog/delete",
+              "dev/endpoints/blog/media",
+              "dev/endpoints/blog/profile",
+              "dev/endpoints/blog/members",
+              "dev/endpoints/blog/roles"
+            ]
           }
         ]
       },

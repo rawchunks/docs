@@ -1,0 +1,22 @@
+---
+title: "Update editorial roles"
+description: "Assign publishing permissions with administrator access."
+api: "PATCH https://api.rawchunks.space/api/blog/admin/roles"
+playground: "simple"
+---
+
+## Request
+
+Send `identifier` and at least one of `isWriter` and `isAdmin`.
+
+<ParamField body="identifier" type="string" required>
+Up to 120 characters.
+</ParamField>
+
+<ParamField body="isAdmin" type="boolean" />
+
+<ParamField body="isWriter" type="boolean" />
+
+## Response (200)
+
+The updated role assignment.
