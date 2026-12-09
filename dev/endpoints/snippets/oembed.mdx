@@ -1,0 +1,14 @@
+---
+title: "Read oEmbed metadata"
+description: "Resolve a Rawchunks song URL to an embeddable player."
+api: "GET https://api.rawchunks.space/api/oembed"
+playground: "simple"
+---
+
+## Parameters
+
+Required `url`; optional `format` (`json` or `xml`), `maxwidth` and `maxheight`.
+
+## Response (200)
+
+A rich oEmbed response with `html`, dimensions, author, provider and thumbnail.

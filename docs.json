@@ -559,6 +559,20 @@
               "dev/endpoints/checks/events",
               "dev/endpoints/checks/webhook"
             ]
+          },
+          {
+            "group": "Embeds and previews",
+            "pages": [
+              "dev/endpoints/snippets/card",
+              "dev/endpoints/snippets/audio",
+              "dev/endpoints/snippets/video",
+              "dev/endpoints/snippets/image",
+              "dev/endpoints/snippets/asset",
+              "dev/endpoints/snippets/embed",
+              "dev/endpoints/snippets/song",
+              "dev/endpoints/snippets/oembed",
+              "dev/endpoints/snippets/unfurl"
+            ]
           }
         ]
       },

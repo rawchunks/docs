@@ -1,0 +1,20 @@
+---
+title: "Read a song link preview"
+description: "Get the share page for a public song link."
+api: "GET https://api.rawchunks.space/unfurl/{creator}/{song}"
+playground: "simple"
+---
+
+## Parameters
+
+<ParamField path="creator" type="string" required>
+Creator handle.
+</ParamField>
+
+<ParamField path="song" type="string" required>
+Song slug.
+</ParamField>
+
+## Response (200)
+
+HTML with link-preview metadata for the song.
