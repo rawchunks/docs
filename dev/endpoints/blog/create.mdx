@@ -1,0 +1,64 @@
+---
+title: "Create an article"
+description: "Create a draft or publish an article with writer access."
+api: "POST https://api.rawchunks.space/api/blog/admin/posts"
+playground: "simple"
+---
+
+## Request
+
+Required `title` and `description`. Optional fields include `slug`, `tldr`, `body`, `cover`, `coverAlt`, `tags`, `featured`, `track`, `faqs` (q/a pairs), `canonical` and `status` (`draft` or `published`).
+
+<ParamField body="slug" type="string">
+Up to 120 characters.
+</ParamField>
+
+<ParamField body="title" type="string" required>
+Up to 180 characters.
+</ParamField>
+
+<ParamField body="description" type="string" required>
+Up to 400 characters.
+</ParamField>
+
+<ParamField body="tldr" type="string">
+Up to 800 characters.
+</ParamField>
+
+<ParamField body="body" type="string">
+Up to 300000 characters.
+</ParamField>
+
+<ParamField body="cover" type="string | null">
+Up to 2048.
+</ParamField>
+
+<ParamField body="coverAlt" type="string | null">
+Up to 240.
+</ParamField>
+
+<ParamField body="tags" type="string[]">
+Up to 8 entries.
+</ParamField>
+
+<ParamField body="featured" type="boolean" />
+
+<ParamField body="track" type="string | null">
+Up to 120.
+</ParamField>
+
+<ParamField body="faqs" type="object[]">
+Up to 16 entries.
+</ParamField>
+
+<ParamField body="canonical" type="string | null">
+Up to 512.
+</ParamField>
+
+<ParamField body="status" type="string">
+`draft`, `published`.
+</ParamField>
+
+## Response (201)
+
+The article includes its `id`, `slug`, `status`, `author`, `readingMinutes` and timestamps together with the saved content. A draft has a null `publishedAt`.

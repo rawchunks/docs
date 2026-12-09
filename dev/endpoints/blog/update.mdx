@@ -1,0 +1,18 @@
+---
+title: "Edit an article"
+description: "Update fields on an article the writer can edit."
+api: "PATCH https://api.rawchunks.space/api/blog/admin/posts/{id}"
+playground: "simple"
+---
+
+## Request
+
+Send the fields to change from [Create an article](/dev/endpoints/blog/create).
+
+<ParamField path="id" type="string" required>
+Resource ID.
+</ParamField>
+
+## Response (200)
+
+Returns the saved [article](/dev/endpoints/blog/create#response-201), including `updatedAt`.
