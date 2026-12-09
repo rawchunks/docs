@@ -1,0 +1,22 @@
+---
+title: "Read a versioned preview asset"
+description: "Use the audio, video or artwork URL supplied by the preview metadata."
+api: "GET https://api.rawchunks.space/api/snippets/{id}/{asset}"
+playground: "simple"
+---
+
+## Parameters
+
+Preserve the returned asset name. A source version mismatch returns 404.
+
+<ParamField path="id" type="string" required>
+Resource ID.
+</ParamField>
+
+<ParamField path="asset" type="string" required>
+asset from the resource URL.
+</ParamField>
+
+## Response (200)
+
+The requested media or a redirect.

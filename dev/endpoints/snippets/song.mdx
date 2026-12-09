@@ -1,0 +1,20 @@
+---
+title: "Embed a song by handle and slug"
+description: "Open an embedded player using the public song path."
+api: "GET https://api.rawchunks.space/embed/{creator}/{song}"
+playground: "simple"
+---
+
+## Parameters
+
+<ParamField path="creator" type="string" required>
+Creator handle.
+</ParamField>
+
+<ParamField path="song" type="string" required>
+Song slug.
+</ParamField>
+
+## Response (200)
+
+HTML for the embedded player.
