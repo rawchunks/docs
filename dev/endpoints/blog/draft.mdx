@@ -1,0 +1,16 @@
+---
+title: "Read an editable article"
+description: "Load an article in the editorial workspace."
+api: "GET https://api.rawchunks.space/api/blog/admin/posts/{id}"
+playground: "simple"
+---
+
+## Parameters
+
+<ParamField path="id" type="string" required>
+Resource ID.
+</ParamField>
+
+## Response (200)
+
+The article object. Writer access is required.

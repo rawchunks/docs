@@ -1,0 +1,10 @@
+---
+title: "Read editorial access"
+description: "Check whether the signed-in account can use the publishing tools."
+api: "GET https://api.rawchunks.space/api/blog/admin/me"
+playground: "simple"
+---
+
+## Response (200)
+
+`authenticated` and `authorized`; an authorized session also returns `user` and `token`.
