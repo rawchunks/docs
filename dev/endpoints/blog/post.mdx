@@ -1,0 +1,16 @@
+---
+title: "Read an article"
+description: "Read a published article by slug."
+api: "GET https://api.rawchunks.space/api/blog/posts/{slug}"
+playground: "simple"
+---
+
+## Parameters
+
+<ParamField path="slug" type="string" required>
+Published article slug.
+</ParamField>
+
+## Response (200)
+
+The article object, or 404 for an unpublished or unknown slug.

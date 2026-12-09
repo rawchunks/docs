@@ -1,0 +1,16 @@
+---
+title: "Read an author page"
+description: "Read an author profile and their published articles."
+api: "GET https://api.rawchunks.space/api/blog/authors/{handle}"
+playground: "simple"
+---
+
+## Parameters
+
+<ParamField path="handle" type="string" required>
+Author handle.
+</ParamField>
+
+## Response (200)
+
+The author profile and posts, or 404.
