@@ -9,6 +9,10 @@ All music requests go to `https://api.rawchunks.space`. The examples use Node.js
 
 For embedded-wallet social sign-in, [start the provider flow](/dev/endpoints/oauth/start) with your Thirdweb client ID. The callback returns the authentication result and verified social profile. Google code flows also have a [JSON exchange](/dev/endpoints/oauth/google); Telegram has [authorization verification](/dev/endpoints/oauth/telegram).
 
+## Sign in to a project
+
+For a wallet sign-in, [request a challenge](/dev/endpoints/auth/challenge), sign the returned message and [open a session](/dev/endpoints/auth/open). The account session identifies the creator or collaborator. Send its token as `x-session-token` when a separate bearer token funds the request. [Read the session](/dev/endpoints/auth/session) to check the signed-in account.
+
 ## Request headers
 
 | Header | Value |
