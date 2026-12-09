@@ -49,7 +49,7 @@ const editPath = `/api/editing/status/${encodeURIComponent(job.taskId)}?` +
 const result = await pollJob(() => api.get(editPath));
 ```
 
-The returned task kind matters: Separate uses `extract`, Layer uses `lego`, and Restyle uses `cover`. Candidate edits return `take` and `audioUrl`. Separation returns `stems`.
+Separate returns the task kind `extract`, Layer returns `lego` and Remix returns `remix`. Candidate edits return `take` and `audioUrl`. Separation returns `stems`.
 
 ## Generation, edit and voice streams
 
