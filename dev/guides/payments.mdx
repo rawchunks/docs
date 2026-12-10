@@ -25,7 +25,7 @@ Send these headers instead of the USDC funding headers:
 | `x-session-user-address` | Selected wallet address. |
 | `x-wallet-auth-token` | Embedded wallet's authentication token, when using an embedded-wallet client. Required for campaign claims. |
 | `x-network-id` | Selected payment network. |
-| `x-credit-source` | `card` for purchased Credits or `promo` for campaign Credits. |
+| `x-credit-source` | `promo` for Welcome Credits (Studio creation and editing only; cannot be used for streaming or licenses). |
 | `x-idempotency-key` | A stable operation key of at most 80 characters for a paid service. |
 
 Credits account and checkout routes use `x-session-user-address` to resolve the account and its linked wallets. Embedded-wallet clients also send `x-wallet-auth-token`. The campaign claim verifies that token. Checkout creation and campaign claims require idempotency keys of 8 to 128 characters.
@@ -34,7 +34,7 @@ Reuse a key for the same operation. An already admitted service can return 409; 
 
 ## Read the balance
 
-`GET /api/credits/balance` returns `availableAtomics`, `reservedAtomics`, `spentAtomics` and `suspendedAtomics` for purchased Credits, and a separate `promo` object with its allocation and available, reserved and spent amounts. It also returns packs and checkout configuration. Credits are spent directly from the balance.
+`GET /api/credits/balance` returns the `promo` object with Welcome Credits allocation, available, reserved and spent amounts, plus top-up packs and checkout configuration. Card top-ups deliver USDC directly to the user's wallet on the selected chain to fund their spending session.
 
 One Credit represents $0.01: `10000` atomic units. Divide by `1000000` for USD or `10000` for Credits. Keep integer strings for payment calculations. [Full balance response](/dev/endpoints/credits/balance).
 
@@ -42,11 +42,11 @@ One Credit represents $0.01: `10000` atomic units. Divide by `1000000` for USD o
 
 <ServicePrices />
 
-Read the available packs from [Credits offers](/dev/endpoints/credits/promo). [Credits](/app/credits) covers pack prices and the welcome campaign. Promo Credits fund creation and editing. Purchased Credits or USDC fund listening; license checkout follows its own payment flow.
+Read the available packs from [Credits offers](/dev/endpoints/credits/promo). [Credits](/app/credits) covers pack prices and the welcome campaign. Welcome Credits fund Studio creation and editing only. An active USDC session funds listening and Studio work; license checkout follows its own payment flow.
 
 ## Checkout and playback
 
-[Create a Credits order](/dev/endpoints/credits/create-order), complete provider approval, then [capture it](/dev/endpoints/credits/capture-order). Read the balance after `credited`. Keep the operation ID for [status recovery](/dev/endpoints/credits/operation).
+[Create a top-up order](/dev/endpoints/credits/create-order), complete provider approval, then [capture it](/dev/endpoints/credits/capture-order). Once status reaches `completed`, real USDC is delivered to the user's wallet and can immediately fund an active spending session. Keep the operation ID for [status recovery](/dev/endpoints/credits/operation).
 
 [License checkout](/dev/endpoints/credits/license-create) accepts the song, onchain song ID, recipient wallet, payment network and atomic price. Amounts round to cents. Onchain licensing is covered in the [license guide](/dev/guides/publish/licenses).
 
