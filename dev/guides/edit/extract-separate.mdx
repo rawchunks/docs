@@ -32,7 +32,7 @@ const job = await api.post('/api/editing/isolate', {
 });
 ```
 
-Choose a stem ID from `/api/options`, such as `vocals`, `drums`, `bass`, `other` or `instrumental`. Even though submission returns HTTP 200, the body can say `pending` or `processing`.
+Choose a stem from `/api/options`. Use `separatorMode` to select standard separation, six stems, individual drums, vocal isolation, de-reverb or de-bleed. [Isolate](/dev/endpoints/editing/isolate) lists the request values. Submission can return HTTP 200 while the job is pending.
 
 import EditPoll from '/snippets/dev/edit-poll.mdx';
 
