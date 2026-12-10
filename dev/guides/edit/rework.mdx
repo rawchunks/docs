@@ -12,16 +12,16 @@ Choose a positive interval in seconds that fits the source. This example changes
 ```javascript
 const job = await api.post('/api/editing/apply', {
   songId, userAddress, task: 'edit',
-  editingStart: 15, editingEnd: 30,
+  editStart: 15, editEnd: 30,
   prompt: 'Sparse drums and a warmer bass',
   editMode: 'balanced', editStrength: 0.5,
   modelQuality: 'sft',
 });
 ```
 
-`conservative`, `balanced` and `aggressive` describe edit intent. `editStrength` ranges from 0 to 1. You can request transition length through `editWavCrossfadeSec` and latent transition frames through `editLatentCrossfadeFrames`. Listen to the boundary; these are model controls, not guarantees of a precise audible crossfade.
+`conservative`, `balanced` and `aggressive` describe edit intent. `editStrength` ranges from 0 to 1. You can request transition length through `editCrossfadeSec` and latent transition frames through `editLatentCrossfadeFrames`. Listen to the boundary; these are model controls, not guarantees of a precise audible crossfade.
 
-For vocal changes, include `lyrics`. `/apply` also accepts seed, BPM, key and language. The shortcut `/edit` uses `start` and `end` instead of `editingStart` and `editingEnd`.
+For vocal changes, include `lyrics`. `/apply` also accepts seed, BPM, key and language. The shortcut `/edit` uses `start` and `end` instead of `editStart` and `editEnd`.
 
 import EditPoll from '/snippets/dev/edit-poll.mdx';
 
