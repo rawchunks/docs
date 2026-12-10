@@ -4,37 +4,35 @@ sidebarTitle: "PayPal ↔ x402"
 description: "Fund music and metered playback by card, then read creator earnings through the API."
 ---
 
-Rawchunks takes card payments through PayPal and makes them available as Credits. Paid requests spend that balance; x402 handles settlement for the service or creator. Your integration can offer card checkout, music tools, metered listening and creator analytics through the same API.
+Rawchunks takes card payments and delivers USDC directly to the user's wallet on their selected network to fund an active x402 spending session. All paid Studio requests and metered listening settle on-chain through x402.
 
 ## Create and confirm checkout
 
-Read [Credits offers](/dev/endpoints/credits/promo) for the packs and public PayPal client ID. Send the account headers from [payment setup](/dev/guides/payments#pay-with-credits).
+Read [Credits offers](/dev/endpoints/credits/promo) for the packs and public checkout configuration. Send the account headers from [payment setup](/dev/guides/payments#pay-with-credits).
 
 1. [Create an order](/dev/endpoints/credits/create-order) with `packId`, `network` and `walletAddress`. Use `{ kind: "balance" }` for `checkout` and a stable `x-idempotency-key`.
-2. Return its `orderId` to PayPal Card Fields. PayPal hosts the cardholder name, number, expiry and security-code fields.
+2. Return its `orderId` to the card checkout fields.
 3. After approval, [capture the order](/dev/endpoints/credits/capture-order). Send `orderId` and the saved `operationId`.
-4. Read [operation status](/dev/endpoints/credits/operation), then [the balance](/dev/endpoints/credits/balance) after `credited`.
+4. Read [operation status](/dev/endpoints/credits/operation) until `status` is `completed` with `deliveredAtomics` and `txHash`, then activate the user's spending session on the delivered USDC balance.
 
-Keep both IDs so an interrupted checkout can resume. Reuse the same idempotency key for the same purchase. Rawchunks verifies the order, account, merchant, USD amount and completed capture before adding purchased Credits.
+Keep both IDs so an interrupted checkout can resume. Reuse the same idempotency key for the same purchase. Rawchunks verifies the order, account, merchant, USD amount and completed capture before delivering USDC on-chain.
 
-## Spend Credits through x402
+## Spend through x402 sessions
 
-Send `x-credit-source: card`, the selected `x-session-user-address` and `x-network-id` on paid requests. Use the wallet authentication token when your client has one. Rawchunks reserves the operation's price from the balance and charges the completed work. Failed jobs release their unused reservation.
-
-PayPal capture and Coinflow connect the card payment to the settlement account. Rawchunks supplies an x402 v2 `batch-settlement` payment signature to Compose and sends payment preparation and settlement requests. Your client keeps using the Credits balance without asking the user to sign every service payment.
+Send `Authorization: Bearer $SESSION_TOKEN`, `x-session-user-address` and `x-network-id` on paid requests. Rawchunks prepares payment synchronously before executing work and settles on-chain through x402 (`batch-settlement` or `upto`) on both EVM and Solana. Failed requests abort their prepared intent without charging.
 
 ```mermaid
 flowchart LR
-  A["Card · PayPal"] --> B["Purchased Credits"]
-  B --> C["Music or listening request"]
-  C --> D["x402 settlement"]
-  D --> E["Music service payments"]
+  A["Card Top-Up"] --> B["USDC in User Wallet"]
+  B --> C["Active Spending Session"]
+  C --> D["x402 Settlement (EVM / Solana)"]
+  D --> E["Music Service Payments"]
   D --> F["Listening · 80% creator / 20% platform"]
   F --> G["Creator Dashboard · earnings API"]
   classDef payment fill:#121212,stroke:#00ff41,color:#ffffff;
   classDef client fill:#121212,stroke:#00ccff,color:#ffffff;
-  class A,B,D payment;
-  class C,E,F,G client;
+  class A,B,C,D payment;
+  class E,F,G client;
 ```
 
 ### Meter listening
