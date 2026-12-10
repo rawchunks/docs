@@ -20,23 +20,14 @@ const job = await api.post('/api/editing/extend', {
 
 For a 60-second source, `audioDuration: 90` requests a 90-second result. It is the total length, not 90 extra seconds. The target must exceed decoded source duration. You may supply new lyrics and a requested transition length.
 
-## Restyle source audio
+## Remix the source
 
 ```javascript
-const job = await api.post('/api/editing/apply', {
-  songId, userAddress, task: 'cover',
+const job = await api.post('/api/editing/remix', {
+  songId, userAddress, remixMode: 'style',
   prompt: 'Dusty hip-hop drums and muted piano',
-  coverStrength: 0.65, coverNoiseStrength: 0.2,
-  modelQuality: 'sft',
+  remixStrength: 0.65,
 });
 ```
 
-`coverStrength` is required and ranges from 0 to 1. `coverNoiseStrength` is optional with the same range. They control the source treatment. The `/api/editing/remix` shortcut forwards seed, BPM, key, meter and vocal language as well.
-
-Restyle changes audio. [Creating a licensed remix draft](/dev/guides/publish/licenses) is a separate library and wallet workflow.
-
-import EditPoll from '/snippets/dev/edit-poll.mdx';
-
-<EditPoll />
-
-Preview the result, then [select or merge the take](/dev/guides/edit/takes).
+Use `style` for a new treatment or `preserve` to stay closer to the source. Both require a prompt. To change the singer, use `voice` and supply the saved `voiceId`. Set `start` and `end` in seconds to target a passage. Follow the returned `remix` job, then [audition and keep a take](/dev/guides/edit/takes).
