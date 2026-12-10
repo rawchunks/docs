@@ -17,14 +17,12 @@ Reuse the [NDJSON reader](/dev/guides/jobs#generation-edit-and-voice-streams). D
 | `field` | Set the control named by `field` to `value`. |
 | `lyrics_start` | Clear the lyric buffer. |
 | `lyrics_delta` | Append `delta`. |
-| `cover_start` | Show artwork preparation. |
-| `cover` | Store `imageUrl`. |
 | `songwriter_ready` | Enable review and audio generation. |
 | `done` | Close the full preparation state. |
 | `status` | Show `step`. |
 | `error` | Show `message` and preserve the draft received so far. |
 
-Songwriter can set title, production prompt, instrumental choice, vocal language, tags, BPM, key/scale and duration. Instrumental drafts skip vocal lyric writing. Artwork can finish after `songwriter_ready`.
+Songwriter sets the title, production prompt, vocal settings, style tags, BPM, meter, key and duration. Instrumental drafts skip the lyric stream. Studio can request [cover art](/dev/endpoints/generation/cover) separately after the draft arrives.
 
 ## Generate the reviewed draft
 
@@ -32,6 +30,6 @@ Pass the reviewed fields to [music generation](/dev/guides/generate/music). Add 
 
 ## Use individual actions
 
-The [Vibe endpoints](/dev/endpoints/vibe/audio) also expose audio and image interpretation, lyric writing, cover creation, libraries and normalization. Use them when your UI needs one part of the preparation flow.
+The [Vibe endpoints](/dev/endpoints/vibe/audio) also expose audio and image interpretation, lyric writing, style selection, libraries and normalization. Use them when your UI needs one part of the preparation flow.
 
 The [App walkthrough](/app/vibe) shows the current Studio controls. [Songwriter architecture](/ai-ml/songwriter) explains models and processing.
