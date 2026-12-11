@@ -3,7 +3,7 @@ title: "Integrate music editing"
 description: "Choose an operation, bind it to a source and manage the resulting candidate."
 ---
 
-Editing starts from an existing song with audio. Load its project or [history](/dev/endpoints/editing/history), then submit a source and operation. Your session account must own the project.
+Editing starts from an existing song with audio. Load its project or [history](/dev/endpoints/editing/history), then submit a source and operation. Use an account with edit access to the project.
 
 For a minted song, first call `POST /api/songs/{id}/version` and use the returned draft ID. Audio changes to the original return 409.
 
@@ -13,19 +13,19 @@ For a minted song, first call `POST /api/songs/{id}/version` and use the returne
 | --- | --- | --- | --- |
 | Rework a section | `/api/editing/edit` | `edit` | Pending replacement take |
 | Add an instrument | `/api/editing/layer` | `lego` | Pending layer take |
-| Generate accompaniment | `/api/editing/apply` with `complete` | `complete` | Pending take |
+| Generate accompaniment | `/api/editing/accompany` | `complete` | Pending take |
 | Continue past the ending | `/api/editing/extend` | `extend` | Pending longer take |
-| Change the audio style | `/api/editing/remix` | `cover` | Pending restyled take |
+| Change the audio style | `/api/editing/remix` | `remix` | Pending restyled take |
 | Separate instruments | `/api/editing/isolate` | `extract` | Stems, initially muted |
 | Slice a source interval | `/api/editing/slice` | No job polling | Inactive section take |
 
 `POST /api/editing/apply` supports all six model task kinds and forwards seed, BPM, key and language controls. Rework, Layer, Extend and Restyle also forward seed, BPM, key, meter and vocal language.
 
-[Algorithmic Composer](/dev/guides/edit/strudel) writes Code patterns from project context. [WIP, peaks and lyric timing](/dev/guides/edit/arrangement) support the rest of the editor.
+[DSP](/dev/guides/edit/dsp) covers playback, effects, mix analysis and offline bounces. [Algorithmic Composer](/dev/guides/edit/strudel) writes Code patterns from project context. [WIP, peaks and lyric timing](/dev/guides/edit/arrangement) support the rest of the editor.
 
 ## Source and model selection
 
-Omit `stemId` to edit the master, or pass a stem from this song. Supply `srcAudioUrl` to edit a rendered mix or another explicit source. Otherwise the current take or selected track audio is used.
+Omit `stemId` to edit the master, or pass a stem from this song. To edit a rendered mix, upload it as an authorized source and pass its URL as `srcAudioUrl`. Otherwise the current take or selected track audio is used.
 
 Read `/api/options` for supported modes per task. `base` is the default editing model. Layer and Accompany require `base`; Rework, Extend and Restyle can use their listed modes. If you send both `modelQuality` and `modelVariant`, they must match.
 

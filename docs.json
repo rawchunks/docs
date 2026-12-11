@@ -160,6 +160,7 @@
             "group": "Edit",
             "pages": [
               "dev/guides/edit/overview",
+              "dev/guides/edit/dsp",
               "dev/guides/edit/rework",
               "dev/guides/edit/layer-accompany",
               "dev/guides/edit/extract-separate",
