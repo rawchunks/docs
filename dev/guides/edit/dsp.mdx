@@ -1,0 +1,33 @@
+---
+title: "Run the editor’s DSP engine"
+sidebarTitle: "DSP"
+description: "Play a project through the audio graph, audition mix changes and bounce the result."
+---
+
+The Audio Editor runs its mixer, instruments and insert chains in the browser with `@rawchunks/dsp`. A track can feed a bus, send to a return and pass through the master chain. The graph compensates for device latency so parallel paths stay in time.
+
+## Connect the audio graph
+
+Serve the package’s worklet and WebAssembly assets with your client. From a user gesture, start an audio context, register `WORKLET_URL` with `audioWorklet.addModule` and compile the binary at `WASM_URL`. Create a stereo `AudioWorkletNode` named `dsp`. Send its port an `init` message with the compiled `wasmModule` and the context’s `sampleRate`. Wait for `ready` before sending the project graph or starting playback.
+
+Build channel strips from the stock devices. Use `loadShelf()` for the available plugins and their parameter IDs, units and ranges. The codecs in `@rawchunks/dsp/params` convert device settings into engine values. Keep track routing, insert order, parameter automation and plugin state with the arrangement.
+
+## Measure and audition a change
+
+| To | Send | Use the result for |
+| --- | --- | --- |
+| Find masking and headroom problems | Master and track measurements to [analyze](/dev/endpoints/mix/analyze) | Audition the suggested changes on the affected channels. |
+| Match an existing record | Source and reference measurements to [match](/dev/endpoints/mix/match) | Compare the suggested EQ, dynamics and stereo changes at matched loudness. |
+| Prepare a master | Source measurements and a [delivery target](/dev/endpoints/mix/targets) to [master](/dev/endpoints/mix/master) | Apply the chosen chain and measure the rendered audio again. |
+
+## Bounce the arrangement
+
+Render the tracks, automation, buses and enabled inserts offline. Pass the rendered left and right PCM channels and their actual sample rate to the encoder. For a 24-bit FLAC:
+
+```javascript
+import { encodeFlac } from '@rawchunks/dsp/encode';
+
+const bytes = await encodeFlac(left, right, sampleRate, 24);
+```
+
+Use `measureLoudness` on the render for integrated loudness and true peak. [Upload the bounce](/dev/endpoints/editing/source) to use it as the source for an edit. For delivery with positioned objects, send the bed, object audio and positions to [ADM BWF](/dev/endpoints/editing/adm) or [IAMF](/dev/endpoints/editing/iamf).
