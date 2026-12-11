@@ -1,0 +1,37 @@
+---
+title: "Music models"
+sidebarTitle: "Music generation"
+description: "The checkpoints behind Fast, Master and each generative edit."
+---
+
+## Generate a song
+
+**Studio → Control → Generate** uses the title, prompt, lyrics and musical settings you reviewed. Choose **FAST** for an eight-step render with `acestep-v15-xl-turbo` or **MASTER** for a 50-step render with `acestep-v15-xl-sft`. Both return stereo audio at 48 kHz. [`POST /api/generation/generate`](/dev/endpoints/generation/generate)
+
+| Model | What it contributes to the render |
+| --- | --- |
+| `acestep-5Hz-lm-4B` | Plans the music as a sequence of codes at five positions per second. |
+| `Qwen3-Embedding-0.6B` | Encodes the text for the diffusion model. |
+| ACE-Step XL Turbo, SFT or Base | Generates audio latents from the text, lyrics, music codes and any source audio the operation uses. |
+| `scragvae` | Encodes source audio for edits and decodes the result to a waveform. |
+
+The weight catalog also includes the `acestep-5Hz-lm-1.7B` planner and `acestep-vae`. Studio uses the 4B planner and ScragVAE for FAST and MASTER.
+
+Two API actions use the music language model on its own. Format a description and lyric sheet with [`POST /api/generation/format`](/dev/endpoints/generation/format). Ask for a sample caption, lyrics and suggested settings with [`POST /api/generation/sample`](/dev/endpoints/generation/sample). For the full Studio form, use [Songwriter](/ai-ml/songwriter).
+
+## Edit the recording
+
+In **Audio Editor → AI Edits**, **Fast** selects Turbo, **Balanced** selects `acestep-v15-xl-base` and **Master** selects SFT where the action supports that quality. [`GET /api/options`](/dev/endpoints/system/options)
+
+| App action | What changes | External API |
+| --- | --- | --- |
+| **Edit**, or **Lyrics → Repaint** | Replace the selected passage. Supports Base, SFT and Turbo. | [`POST /api/editing/edit`](/dev/endpoints/editing/edit) |
+| **Extend** | Continue past the ending. Supports Base, SFT and Turbo. | [`POST /api/editing/extend`](/dev/endpoints/editing/extend) |
+| **Remix → Style / Preserve** | Reinterpret the source with the chosen degree of preservation. Supports SFT, Base and Turbo. | [`POST /api/editing/remix`](/dev/endpoints/editing/remix) |
+| **Layer** | Base writes a new instrument part against the source and any reference tracks. | [`POST /api/editing/layer`](/dev/endpoints/editing/layer) |
+| **Accompany** | Base builds an accompaniment around an existing part. | [`POST /api/editing/accompany`](/dev/endpoints/editing/accompany) |
+| **Extract** | A supported stem uses a separator. For other instrument targets, the API defaults to Base and also accepts SFT. | [`POST /api/editing/extract`](/dev/endpoints/editing/extract) |
+
+In the expanded **Keys** piano roll, **Reimagine Audio** calls the Remix route and **Arrange Stem** calls the section Edit route. For accompaniment, send the source as `srcAudioUrl` to the Accompany route above. Integrations can also dispatch any of the six edit operations by task with [`POST /api/editing/apply`](/dev/endpoints/editing/apply).
+
+For stem splits, drum hits and note transcription, see the [12 Rawchunks models](/ai-ml/cleanroom). For **Remix → Voice**, see [saved voices](/ai-ml/voices).
