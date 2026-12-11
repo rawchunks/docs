@@ -39,14 +39,11 @@ JSON returns `code`, optional `reasoning` and a `graph` summary. Enable NDJSON w
 
 Rawchunks validates the final pattern with its client parser and schedules it locally at the project BPM. Your integration supplies its own player or reuses the open-source app's parser and audio engine.
 
-<Frame caption="Current Code REPL with Composer output and local playback controls.">
-  <img src="/images/app/editor-strudel.png" alt="Code pattern with reference selector, AI Code action, Run, macros and Composer log." />
-</Frame>
+
 
 ## Inspect before generating
 
 Use [graph routing](/dev/endpoints/strudel/graph) to inspect selected libraries and theory references without model generation. [Validation](/dev/endpoints/strudel/validate) cleans code and checks supported notation. Drum, harmony, synth and archetype library routes expose the musical references.
 
-`POST /api/editing/strudel` accepts the same context fields and returns only `{ code }`. Use the primary route for streaming and graph details.
 
 The [Code walkthrough](/app/live-code) covers versions and macros. [Composer architecture](/ai-ml/composer) explains graph routing and ReAct.
