@@ -1,0 +1,54 @@
+---
+title: "The 12 Rawchunks models"
+sidebarTitle: "Rawchunks models"
+description: "What each trained model takes in, what it returns and where to use it."
+---
+
+Rawchunks trained these 12 models for separation, musical analysis, singing, speaker verification and instrument synthesis.
+
+## Separate a recording
+
+Open **Audio Editor → AI Edits → Isolate 6-Stem**. Each MSST model separates a different set of sources in the frequency domain. Choose the split or cleanup you want, then select **Isolate**. The API uses the same action for all four models. Send the indicated `separatorMode` to [`POST /api/editing/isolate`](/dev/endpoints/editing/isolate).
+
+| Model | Control and API value | What you get |
+| --- | --- | --- |
+| `msst-6stem-clean` | **6-Stem Split** · `6stem` | Vocals, drums, bass, guitar, piano and other. For an instrumental, the separator subtracts the vocal from the mix. |
+| `msst-drumkit-5piece-clean` | **5-Piece Drum Kit** · `drum_kit` | Kick, snare, toms, hi-hat and cymbals, plus the room residual. Detected hits carry timing and velocity so the Editor can build an editable Drums lane. |
+| `msst-dereverb-clean` | **De-Reverb** · `dereverb` | The dry foreground and the reverb removed from it. |
+| `msst-debleed-clean` | **De-Bleed** · `debleed` | The foreground and the spill from other sources, on separate stems. |
+
+For one instrument or kit piece, open **AI Edits → Extract** and choose the target. [`POST /api/editing/extract`](/dev/endpoints/editing/extract) · [App walkthrough](/app/extract-separate)
+
+## Find beats, keys and notes
+
+| Model | Where it runs | What you get and how to request it |
+| --- | --- | --- |
+| `beat-this-live-clean` | Opening a song in **Audio Editor** loads its score. **Video Director** uses the song grid to time the storyboard. | The beat tracker detects beats and downbeats. Their timing gives the tempo, bars and meter. Read the score with [`GET /api/editing/analysis/{songId}`](/dev/endpoints/editing/analysis). |
+| `skey-clean` | The same Editor score supplies the detected key to the arrangement. | S-KEY reads constant-Q pitch features and estimates one of 24 major or minor keys with a confidence score. Read the song key with [`GET /api/editing/analysis/{songId}`](/dev/endpoints/editing/analysis). |
+| `muscriptor-clean` | **Audio Editor → Instr → Create Keys Track → To Notes** transcribes the active audio track into the piano roll. | An instrument-conditioned Conformer predicts note onsets, offsets, pitches and velocities across 88 keys. The API also returns chords, MIDI or MusicXML. [`POST /api/editing/transcribe`](/dev/endpoints/editing/transcribe) |
+
+**To Notes** first uses `muscriptor-webgpu-int8.onnx`, the distilled browser model. The Editor can request server transcription when local inference is unavailable. Both accept an instrument hint. The choices are mix, piano, guitar, bass, strings, brass, winds, synth and vocals.
+
+For beat-grid alignment against supplied audio, request `tracker: "librosa"`. The default `onset` tracker uses onset analysis. Share previews use the beat grid to choose an excerpt. [`POST /api/editing/align/grid`](/dev/endpoints/editing/grid) · [`GET /api/snippets/{id}`](/dev/endpoints/snippets/card) · [`GET /api/snippets/{id}/audio`](/dev/endpoints/snippets/audio)
+
+## Sing with a saved voice
+
+| Model | Where it runs | What it does |
+| --- | --- | --- |
+| `hsvc-base-48k` | **Studio → Control → Details** with a saved voice, or **AI Edits → Remix → Voice**. | Sings the source performance in the chosen voice at 48 kHz. It also supplies the starting weights for training an individual voice. [`POST /api/generation/generate`](/dev/endpoints/generation/generate) · [`POST /api/editing/remix`](/dev/endpoints/editing/remix) |
+| `hsvc-ref-enc` | **Instant** delivery in the same two flows. | Encodes a short vocal reference into the converter’s timbre vector. Send `voiceId` and `voiceMode: "instant"` with the generate or remix request. |
+
+## Verify a recording
+
+In **Workspace → Library → New voice**, choose **Record** or **Upload**, then **Next: Rights**. The sample check starts at [`POST /api/voices/verify`](/dev/endpoints/voices/verify). If the app asks for a live phrase, submit it to [`POST /api/voices/verify/{id}/live`](/dev/endpoints/voices/live).
+
+| Model | What it contributes to those checks |
+| --- | --- |
+| `redimnet2-clean` | Encodes a voice into a 192-value speaker embedding. Verification screens the sample against protected voices and compares the enrolled singer with the live performance when required. |
+| `tidyvoice-nap-clean` | Projects the embeddings before comparison to reduce differences caused by language, recording conditions and speaking versus singing. |
+
+The [voice flow](/ai-ml/voices) covers reference cleanup, liveness, training, conversion and watermarking.
+
+## Play an instrument from a reference
+
+`livesynth-clean` takes a three-second timbre reference and a MIDI/MPE performance. Trained on NSynth instrument recordings, its causal rectified-flow transformer follows pitch, velocity, bend, pressure, slide and gate. A Vocos audio autoencoder decodes the result at 48 kHz. The trained checkpoint has no app control or public inference endpoint.
