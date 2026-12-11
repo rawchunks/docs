@@ -35,11 +35,11 @@ const saved = await api.post('/api/editing/commits', {
 
 `yourTracks` and `yourClips` are your editor's serializable state. Omit `timelineSnapshot` to save the API's current stems and active-take information. Read `/api/editing/history/{songId}` for newest-first commits.
 
-A snapshot records state; it does not execute undo or restore your editor. To revisit a snapshot, your UI loads its supported fields and renders the arrangement. Use take activation to persist a saved audio selection.
+Use [branches](/dev/endpoints/branches/list) to keep alternate arrangements. [Save a branch snapshot](/dev/endpoints/branches/save) before trying another mix. When you [switch branches](/dev/endpoints/branches/switch), load its head snapshot, lanes and unfinished edits.
 
 ## Keys, drums, samples, live code and effects
 
-Keys, drums, samples, Code playback and effects run in the browser. [Algorithmic Composer](/dev/guides/edit/strudel) provides server-generated Strudel patterns; your client schedules them locally.
+The [DSP engine](/dev/guides/edit/dsp) plays instruments and processes the mix in the browser. [Algorithmic Composer](/dev/guides/edit/strudel) writes Strudel patterns for local playback.
 
 Your product can build those parts with its own audio tools. Render them to a valid WAV, [upload the source](/dev/endpoints/editing/source), then pass the returned `url` as `srcAudioUrl` to an edit. Store your editor state in your own system or a timeline snapshot.
 
@@ -50,3 +50,8 @@ For a complete custom bounce, upload its WAV and PATCH the editable song's `url`
 Use the [WIP routes](/dev/endpoints/editing/wip-get) to save unfinished lanes, track edits, dirty flags and section controls. State expires after seven days without a refresh; commits and resets clear it. [Reset history](/dev/endpoints/editing/reset) returns the baseline project state.
 
 Use [waveform peaks](/dev/endpoints/editing/peaks) to draw tracks from small amplitude arrays. [Lyric extraction and alignment](/dev/endpoints/editing/lyrics) supply words and timing for vocal editing.
+
+
+## Share a live project
+
+Request a [room ticket](/dev/endpoints/rooms/ticket) for each collaborator. Start from the [room snapshot](/dev/endpoints/rooms/snapshot) and its sequence number. Read [updates since that sequence](/dev/endpoints/rooms/updates) to catch up after a disconnect. Keep presence separate from document changes so moving a cursor does not create a project revision.
