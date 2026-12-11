@@ -1,36 +1,33 @@
 ---
-title: "Voice references and LoRA"
+title: "Saved voices and verification"
 sidebarTitle: "Voices"
-description: "Use a recording directly or prepare a reusable voice for Fast and Master generation."
+description: "How a recording becomes an Instant or trained singing voice, and how to use it in a song."
 ---
 
-You can upload a vocal recording or save vocals from an owned song. Saving from a song first extracts its vocals. The saved profile keeps the sample and preparation status.
+## Save a voice
 
-## Reference conditioning
-
-Reference mode conditions generation on the recording. A saved `sample_url` makes that recording available before training finishes. You can also submit a direct `voiceReferenceUrl` instead of a saved voice ID.
-
-The resemblance control maps to `voiceCoverStrength`. It ranges from 0 to 1 in the API. [Voice integration](/dev/guides/generate/voices) covers the request fields.
-
-## Train for reuse
-
-The saved-voice flow prepares LoRA adapters for the configured Turbo and SFT checkpoints. LoRA trains a small adaptation for the selected model while keeping the underlying checkpoint reusable.
-
-Preparation uses isolated mono or stereo vocals up to four minutes. Each model has its own availability status, so the same profile can be ready for one mode while another is still processing.
-
-| State | Meaning |
+| In the app | External API |
 | --- | --- |
-| `saved` | The profile exists. |
-| `extracting` | Vocals are being recovered from a song. |
-| `queued` | Preparation is waiting for a worker. |
-| `training` | The adaptation is being trained. |
-| `ready` | The configured adaptation is available. |
-| `error` | Read the profile's error details. |
+| **Workspace → Library → New voice → From Songs** uses vocals from a song you own. | [`POST /api/voices`](/dev/endpoints/voices/save) |
+| In **Audio Editor**, select a vocal passage on the waveform, then **Voice → Save Voice**. | [`POST /api/editing/voice`](/dev/endpoints/editing/voice) |
+| For a new recording, choose **Record** or **Upload**, then **Next: Rights**. Submit the requested evidence and sign the attestation when prompted. | [`POST /api/voices/verify`](/dev/endpoints/voices/verify) · [`POST /api/voices/verify/{id}/attest`](/dev/endpoints/voices/attest) |
 
-Training uses its own worker pool. Inference applies the selected adapter under an exclusive GPU gate, then disables or restores it after the job. The hot cache reuses a loaded adapter when the same voice returns.
+Voice intake uses **Silero VAD** (`silero-vad-v6.3`) to find active voice and the two [Rawchunks speaker models](/ai-ml/cleanroom#verify-a-recording) to compare it. For a live challenge, Cartesia `ink-whisper` checks the spoken phrase and `spectra-aasist3` checks the recording for spoofed speech. [`POST /api/voices/verify/{id}/live`](/dev/endpoints/voices/live) · [`GET /api/voices/verify/{id}/events`](/dev/endpoints/voices/verification)
 
-## Use the result
+## Instant and trained singing
 
-For trained mode, check `voice.availability[modelVariant].status` before generation. Send `voiceId` and `voiceMode: "trained"`. For a recording, use `voiceMode: "reference"` with a saved ID or direct URL.
+**Studio → Control → Details** lets you choose a saved voice for a vocal song. **Audio Editor → AI Edits → Remix → Voice** changes the singer on an existing performance. It separates the vocal, converts it and mixes it back with the backing. Pitch and harmony shape the result. The Remix voice controls also set vibrato rate in hertz, vibrato depth in cents and vocal-fry correction. [Studio walkthrough](/app/voices) · [Remix walkthrough](/app/extend-restyle)
 
-The [voice walkthrough](/app/voices) shows selection and resemblance. [Voice events](/dev/endpoints/voices/events) report preparation without repeated submissions.
+| Stage | Model and action |
+| --- | --- |
+| Prepare the audio | The six-stem MSST model isolates vocals from a mix. `inworld-voice-isolator` reduces background noise when denoising the vocal. |
+| Read the performance | `contentvec` extracts phonetic features. `swiftf0` tracks pitch and which frames are voiced. These preserve the words, melody and timing for conversion. |
+| Use an Instant voice | `hsvc-ref-enc` reads the reference timbre. `hsvc-base-48k` renders the vocal from that timbre and the source performance. Use `voiceMode: "instant"` when `instant_ready` is true. |
+| Train a voice | In **Workspace → Library**, open the verified voice’s training action. Training fits a singer-specific HSVC v4.1 checkpoint at 48 kHz and builds a FAISS index of the voice features. [`POST /api/voices/{id}/train`](/dev/endpoints/voices/train) |
+| Use a trained voice | The picker shows **HD**. Conversion uses the singer’s checkpoint and retrieval index. Use `voiceMode: "trained"` when `trained_ready` is true. [`GET /api/voices/{id}`](/dev/endpoints/voices/get) · [`GET /api/voices/{id}/events`](/dev/endpoints/voices/events) |
+
+Send `voiceId` and `voiceMode` with [`POST /api/generation/generate`](/dev/endpoints/generation/generate) or [`POST /api/editing/remix`](/dev/endpoints/editing/remix) with `remixMode: "voice"`. **Edit**, **Extend**, **Remix** and vocal **Layer** can also inherit the song’s voice. [Edit](/dev/endpoints/editing/edit) · [Extend](/dev/endpoints/editing/extend) · [Layer](/dev/endpoints/editing/layer)
+
+## Recognize generated audio
+
+AudioSeal `audioseal_wm_16bits` embeds a watermark in generated audio. A render with voice conversion receives its mark after the vocal is mixed back in. When you submit an Editor source for rendering, `audioseal_detector_16bits` can recognize that mark. A voice takedown submitted with audio can use both watermark detection and speaker matching to trace the source. [`POST /api/editing/source`](/dev/endpoints/editing/source) · [`POST /api/takedown`](/dev/endpoints/voices/takedown)
