@@ -1,33 +1,25 @@
 ---
 title: "Songwriter Agent"
 sidebarTitle: "Songwriter"
-description: "How text, images and recordings fill the Studio form."
+description: "How a sentence, an image, speech or a hum fills the Studio form."
 ---
 
-Songwriter prepares a complete musical draft: title, production prompt, vocal or instrumental choice, language, style tags, BPM, key, scale, duration and tagged lyrics. Cover artwork runs alongside that work. You review the draft in **CONTROL**, then generate audio separately.
+In **Studio → Vibe**, describe the song, add an image or record a voice note. Songwriter sets the title, production prompt, vocal language, style, tempo, key, meter and duration. Vocal drafts also get tagged lyrics. Review the fields in **Control** before generating audio. [`POST /api/vibe`](/dev/endpoints/vibe/run)
 
-<Frame caption="Songwriter fills the current Studio form as fields and lyrics arrive.">
-  <img src="/images/app/studio-songwriter.png" alt="Studio Control during Songwriter preparation, with draft fields and a lyric-writing progress banner." />
+<Frame caption="Studio fills the musical settings as Songwriter prepares the lyrics.">
+  <img src="/images/app/studio-songwriter.png" alt="Studio Control with the song settings filled and the lyric-writing progress banner." />
 </Frame>
 
-## Combine the inputs
+## Read the brief
 
-Text supplies your request directly. Nemotron's vision model turns an image into a musical brief. Audio supplies transcribed words and signal features. Image and audio preparation run in parallel when you provide both.
+| Input | Model | What reaches Songwriter |
+| --- | --- | --- |
+| Text | `nvidia/Nemotron-3-Ultra-550b-a55b` | The written request and any supplied musical settings. |
+| Image | `nvidia/Nemotron-3.5-Super-VL` | A description of the scene, mood and visual details. To interpret just the image, use [`POST /api/vibe/vision`](/dev/endpoints/vibe/vision). |
+| Recording | Cartesia `ink-whisper` | Spoken words, alongside signal measurements for pitch, pulse, dynamics and texture. A wordless hum can still supply musical cues. [`POST /api/vibe/audio`](/dev/endpoints/vibe/audio) |
 
-For audio, Rawchunks prepares mono WAV and measures pitch with YIN, tonal profiles, onset autocorrelation, groove, dynamics and texture. Cartesia transcribes first; ElevenLabs provides the fallback. A lexical filter removes hum, scat and event labels from the spoken brief. A recording can still guide the music through its signal features when it contains no words.
+Image and audio preparation run together. Nebius Token Factory serves both Nemotron models. Ultra turns the combined brief into Studio fields, selects style tags and writes the lyrics in the requested language. Studio receives field updates and lyric text as they are ready. An integration can request just the lyrics or just the style selection. [`POST /api/vibe/lyrics`](/dev/endpoints/vibe/lyrics) · [`POST /api/vibe/styles`](/dev/endpoints/vibe/styles)
 
-Studio records up to 30 seconds. The [Vibe walkthrough](/app/vibe) shows how to combine inputs.
+## Generate the artwork
 
-## Read musical libraries and fill fields
-
-Nemotron-3-Ultra uses three compact libraries: styles, parameters and Lyrics Canvas tags. Tool calls read the relevant library and stream setters for the Studio fields. Planning allows two turns with a 1,024-token budget per turn and temperature 0.6.
-
-Vocal drafts then use a separate lyric stream with a 1,200-token budget and temperature 0.75. Structural and performance tags stay in English while lyrics follow the vocal language. Instrumental drafts skip vocal lyric writing.
-
-## Return the draft early
-
-Nebius Token Factory serves planning, lyrics and vision with streaming enabled and thinking disabled. Field updates reach Studio as tool calls finish; lyric deltas arrive as text. Vision uses a short 180-token output budget and temperature 0.4.
-
-Artwork starts alongside the lyric stage. `songwriter_ready` releases the musical draft before artwork finishes; `done` closes the full run after the cover result. This overlap keeps artwork off the critical path for reviewing and generating the song.
-
-Use the [Songwriter integration](/dev/guides/generate/vibe) for the event contract. [Models](/ai-ml/models) lists the exact model IDs.
+Once the musical draft is ready, Studio requests cover art separately. You can also select **Control → Details → Generate Cover with AI**. Nemotron Ultra turns the brief into a visual caption. [FLUX 3 Image Klein](/ai-ml/video#generate-an-image) renders the cover. [`POST /api/generation/cover`](/dev/endpoints/generation/cover) · [Covers and albums](/app/covers-albums)
