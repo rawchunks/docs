@@ -1,0 +1,15 @@
+---
+title: "Voice Companion"
+description: "Use spoken requests to navigate a song, stage a mix change or prepare an audio edit."
+---
+
+Choose **Audio Editor → Assistant → Talk**. Google `gemini-4-live` receives your request with the song, playhead, selection and track state. It can answer aloud and send commands back to the Editor. [`POST /api/editor/companion`](/dev/endpoints/assistant/companion)
+
+| Ask it to | What happens in the Editor |
+| --- | --- |
+| “Loop the first chorus.” | Finds the section’s time range and sets the transport. It can also play, pause, stop, seek or select a passage. |
+| “What’s playing in this section?” | Reads the available tracks, chords, timed lyrics and mix measurements. |
+| “Bring the vocal forward.” | Stages track, routing or effect changes so you can audition them. |
+| “Extend this part.” | Prepares an edit with the target, settings and estimated Credits. You review it before starting the audio job. |
+
+For an integration, send `songId` and either `prompt` or `audioBase64`. For recorded audio, include `mimeType` and `sessionDurationSec`. The response carries the reply and actions for your client to handle.
