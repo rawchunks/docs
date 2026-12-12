@@ -1,0 +1,15 @@
+---
+title: "Video Director"
+description: "Turn a song and a visual brief into concepts, timed shots and reference sheets."
+---
+
+Open **Video Director** from **Workspace → Songs**, or from a release in **Dashboard → Lists**. Google `gemini-4-hydrogen` reads the brief and the song score. It sets the look, plans each section and writes the shot directions. [App walkthrough](/app/video)
+
+| In Director | What the agent does | External API |
+| --- | --- | --- |
+| **Plan** | Pitches three treatments. Each gets an opening frame and visual references from FLUX. | `POST /api/video/concepts` |
+| **Refine → This** or **All 3** | Revises one pitch or reworks all three from your note. | `POST /api/video/concepts/single` or `POST /api/video/concepts/all` |
+| Choose a concept and select **Storyboard**. | Saves the chosen concept, then breaks it into timed shots with prompts, camera directions and references. | `POST /api/video/concepts/approve`, then `POST /api/video/storyboard` |
+| Give a follow-up direction. | Revises the whole storyboard, a section or a single shot. | `POST /api/video/storyboard` |
+
+Read the saved project and song score with `GET /api/video/wip/{songId}`. Follow ongoing work with `GET /api/video/stream/{songId}`. Next, [sketch and render the shots](/ai-ml/video) or [assemble the cut](/ai-ml/producer).
