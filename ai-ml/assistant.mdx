@@ -1,0 +1,14 @@
+---
+title: "Mix Assistant"
+description: "Stage mix and mastering changes and audition them at matched loudness."
+---
+
+Open **Audio Editor → Assistant** and describe the change you want. The Assistant uses `nvidia/Nemotron-3-Ultra-550b-a55b` on Nebius Token Factory. Give it the selected tracks, time range, active devices and meter readings. It returns a plan you can compare against the current mix. [`POST /api/editor/assistant`](/dev/endpoints/assistant/turn)
+
+## Audition the plan
+
+1. Stage the suggested changes on **B**. The plan can change track levels, EQ, effects, buses, automation, tempo, spatial placement or the master chain.
+2. Switch between **A** and **B** at matched loudness. The Editor can send a short WAV of B to `models/gemini-decision-1`. The audit checks pumping, sibilance, phase problems and clipping and returns a translation score. [`POST /api/editor/assistant/audit`](/dev/endpoints/assistant/audit)
+3. Apply the changes you want or discard the preview.
+
+**Scan** measures the current mix. **Match Ref** compares it with a reference. For spoken requests, choose [Talk](/ai-ml/companion). [Mix measurements](/dev/endpoints/mix/analyze) · [Reference matching](/dev/endpoints/mix/match) · [App walkthrough](/app/mastering#ask-the-mix-assistant)
