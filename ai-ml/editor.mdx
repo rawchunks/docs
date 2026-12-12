@@ -1,0 +1,33 @@
+---
+title: "Models in the Audio Editor"
+sidebarTitle: "Audio Editor"
+description: "The models behind recorded lyrics, neural effects and similarity checks."
+---
+
+## Work with recorded lyrics
+
+Open the **Lyrics** dock beside **AI Edits**. **Transcribe** uses ElevenLabs `scribe_v3` to recover words and their timing from the recording. **Align Text** uses ElevenLabs **Forced Alignment** to time a lyric sheet you already have. **Repaint** sends the selected passage to ACE-Step when you want to change what the singer performs. [Lyrics editor walkthrough](/app/editor/lyrics)
+
+After a vocal song is generated, lyric timing is also prepared for playback. If a lyric sheet is available, Rawchunks aligns it to the performance. If words are missing, it transcribes the audio.
+
+| Action | External API |
+| --- | --- |
+| Transcribe the recording | [`POST /api/lyrics/{id}`](/dev/endpoints/editing/lyrics) with `mode: "extract"` |
+| Align supplied lyrics | `POST /api/lyrics/{id}/align` with `lyrics` |
+| Read timed words for karaoke, or the editable sheet | [`GET /api/lyrics/{id}`](/dev/endpoints/editing/lyrics-get). Use `scope=editor` for the editable version. |
+| Repaint a vocal passage | [`POST /api/editing/edit`](/dev/endpoints/editing/edit) |
+
+For staged mix changes or spoken controls, see [Mix Assistant](/ai-ml/assistant) and [Voice Companion](/ai-ml/companion).
+
+## Add a neural effect
+
+Choose the track in **Mix**, then **+ FX → Plugins**. These WCLAP plugins run in the browser through the `@rawchunks/dsp` plugin shelf. Playback and offline rendering use the plugin on that track. In your own client, `loadShelf()` returns their plugin descriptors and WebAssembly URLs. [DSP integration](/dev/guides/edit/dsp) · [Effects walkthrough](/app/mixer-effects)
+
+| Plugin | Model | What to listen for |
+| --- | --- | --- |
+| **Amp** (`space.rawchunks.amp`) | Neural Amp Modeler WaveNet captures for **Clean**, **Crunch** and **Lead**. You can also load a compatible `.nam` capture. | The amp’s response to picking dynamics and drive. Select the cabinet separately. |
+| **Voice Clean** (`space.rawchunks.denoise`) | RNNoise (`nnnoiseless`) estimates noise suppression from each frame. | Adjust reduction in **Standard** or **Studio** mode. Select **Delta** to check what the setting takes out. |
+
+## Check a recording against released music
+
+Select **Check Similarity** on the song to search for matches with ACRCloud File Scanning Engine 3. Sample imports and voice intake use ACRCloud DeepRight for rights checks. [`POST /api/checks`](/dev/endpoints/checks/start) · [`POST /api/editing/sample`](/dev/endpoints/editing/sample) · [`POST /api/voices/verify`](/dev/endpoints/voices/verify)
