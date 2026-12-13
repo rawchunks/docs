@@ -194,12 +194,25 @@
             ]
           },
           {
-            "group": "Models & Agents",
+            "group": "Models",
             "pages": [
               "ai-ml/models",
+              "ai-ml/cleanroom",
+              "ai-ml/music",
+              "ai-ml/voices",
+              "ai-ml/editor",
+              "ai-ml/video"
+            ]
+          },
+          {
+            "group": "Agents",
+            "pages": [
               "ai-ml/songwriter",
               "ai-ml/composer",
-              "ai-ml/voices"
+              "ai-ml/assistant",
+              "ai-ml/companion",
+              "ai-ml/director",
+              "ai-ml/producer"
             ]
           },
           {

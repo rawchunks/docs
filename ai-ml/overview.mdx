@@ -1,23 +1,30 @@
 ---
 title: "AI/ML in Rawchunks"
 sidebarTitle: "Overview"
-description: "How musical ideas become audio, editable parts and reusable voices."
+description: "Find the model or agent behind an app action and the endpoint that performs it."
 ---
 
-Rawchunks turns a brief into a song you can keep editing. Songwriter prepares the Studio form from text, an image or a recording. ACE-Step generates the audio and changes selected parts. Algorithmic Composer writes playable Code patterns around your project.
+## Models
 
-For creators, this means you can start with an idea instead of a completed arrangement. Musicians and producers can supply lyrics, musical controls and reference audio, then work with takes, stems and local instruments. Developers can use the same operations through the [API](/dev/overview).
+Use the [model directory](/ai-ml/models) to find a checkpoint by name or task. Each entry points to the app control and the public API that uses it.
 
-## Follow the work
+| Work | Models |
+| --- | --- |
+| Generate a song, replace a passage, extend it, add a layer or write accompaniment | [Music generation and editing](/ai-ml/music) |
+| Split stems, recover drum hits, find the key or transcribe audio to notes | [The 12 Rawchunks models](/ai-ml/cleanroom) |
+| Save, verify, train or change a singing voice | [Voices](/ai-ml/voices) |
+| Time recorded lyrics, process a track or check a sample | [Audio Editor](/ai-ml/editor) |
+| Generate artwork, render a shot, edit a clip or upscale a video | [Image and video](/ai-ml/video) |
 
-| Part | What it does | Read more |
-| --- | --- | --- |
-| Studio and Editor | Collect your choices; play, arrange and render audio | [Stack](/ai-ml/stack) |
-| Songwriter | Prepare musical settings, tagged lyrics and cover art | [Songwriter](/ai-ml/songwriter) |
-| Algorithmic Composer | Compose or change Strudel parts using project context | [Composer](/ai-ml/composer) |
-| Audio models | Generate, rework, layer, extend and separate audio | [Models](/ai-ml/models) |
-| Voice preparation | Save a reference and train adaptations for reuse | [Voices](/ai-ml/voices) |
-| Runtime | Keep models warm, reuse work and distribute jobs | [Inference](/ai-ml/inference) and [concurrency](/ai-ml/concurrency) |
-| Media and project data | Keep audio, waveforms, drafts and history available | [Data and playback](/ai-ml/data) |
+## Agents
 
-The [App guides](/app/overview) cover the controls. This section explains the technology behind them; the [endpoint reference](/dev/endpoints/overview) defines requests and responses.
+| Where you are | What the agent does |
+| --- | --- |
+| **Studio → Vibe** | [Songwriter](/ai-ml/songwriter) fills the song form from text, an image or a recording. |
+| **Audio Editor → Instr → Pattern** | [Algorithmic Composer](/ai-ml/composer) writes or revises a playable Strudel part. |
+| **Audio Editor → Assistant** | [Mix Assistant](/ai-ml/assistant) stages changes you can audition against the original. |
+| **Assistant → Talk** | [Voice Companion](/ai-ml/companion) takes spoken directions for transport, mixing and audio edits. |
+| **Video Director → Plan / Storyboard** | [Video Director](/ai-ml/director) pitches concepts and plans shots to the song. |
+| **Video Director → Assemble** | [Video Producer](/ai-ml/producer) chooses cuts and transitions from the rendered footage. |
+
+API paths are relative to `https://api.rawchunks.space`. [Connect](/dev/guides/connect) covers request setup. [Stack](/ai-ml/stack) shows where each stage runs.
