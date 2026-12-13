@@ -1,0 +1,10 @@
+---
+title: "Video Producer"
+description: "How Assemble turns rendered shots into a cut timed to the music."
+---
+
+In **Video Director**, render the shots and choose **Assemble**. Add an assembly note if you want a particular cut or transition. The Producer uses `gemini-4-hydrogen` to read the storyboard, the song’s sections and accents, sampled clip frames and measured clip lengths. `POST /api/video/assemble`
+
+The result is an edit decision list. It specifies trims, transitions and accents on a 24 fps timeline. Rawchunks checks the timings against the available footage and assembles the preview with the song audio. Play the cut, then choose **Re-assemble** after a change or **Save** to attach the master. `POST /api/video/save`
+
+The app enables `useProducer`. An external client can send `useProducer: false` to assemble the storyboard’s cuts directly. For delivery at a higher resolution, see [video upscaling](/ai-ml/video#assemble-and-upscale).
