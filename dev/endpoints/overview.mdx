@@ -5,6 +5,7 @@ description: "Music, agents, projects, accounts and payment request contracts."
 
 Call the canonical paths under `https://api.rawchunks.space`. Use [request setup](/dev/guides/connect) for account headers and [payments](/dev/guides/payments) for funding. The [Developer guides](/dev/overview) connect these calls into workflows.
 
+
 ## System
 
 | Method | Path | Reference |
@@ -12,6 +13,7 @@ Call the canonical paths under `https://api.rawchunks.space`. Use [request setup
 | `GET` | `/` | [API status](/dev/endpoints/system/identity) |
 | `GET` | `/health` | [Health](/dev/endpoints/system/health) |
 | `GET` | `/api/options` | [Music options](/dev/endpoints/system/options) |
+| `GET` | `/.well-known/c2pa.pem` | [Read the signing certificate](/dev/endpoints/system/certificate) |
 
 ## Generation
 
@@ -23,6 +25,7 @@ Call the canonical paths under `https://api.rawchunks.space`. Use [request setup
 | `POST` | `/api/generation/format` | [Format lyrics and description](/dev/endpoints/generation/format) |
 | `POST` | `/api/generation/sample` | [Suggest music settings](/dev/endpoints/generation/sample) |
 | `POST` | `/api/generation/cover` | [Create or upload artwork](/dev/endpoints/generation/cover) |
+| `GET` | `/api/generation/audio/{identity}/{file}` | [Download generated audio](/dev/endpoints/generation/audio) |
 
 ## Editing
 
@@ -49,19 +52,40 @@ Call the canonical paths under `https://api.rawchunks.space`. Use [request setup
 | `DELETE` | `/api/editing/wip/{songId}` | [Clear unfinished edits](/dev/endpoints/editing/wip-delete) |
 | `GET` | `/api/editing/peaks` | [Read waveform peaks](/dev/endpoints/editing/peaks) |
 | `POST` | `/api/editing/reset/{songId}` | [Reset editor history](/dev/endpoints/editing/reset) |
-| `GET` | `/api/editing/lyrics/{songId}` | [Read lyric alignment](/dev/endpoints/editing/lyrics-get) |
-| `POST` | `/api/editing/lyrics/{songId}` | [Extract or align lyrics](/dev/endpoints/editing/lyrics) |
-| `POST` | `/api/editing/strudel` | [Compose through the editing route](/dev/endpoints/editing/strudel) |
+| `GET` | `/api/lyrics/{id}` | [Read lyrics and word timing](/dev/endpoints/editing/lyrics-get) |
+| `POST` | `/api/lyrics/{id}` | [Transcribe or align lyrics](/dev/endpoints/editing/lyrics) |
+| `POST` | `/api/editing/accompany` | [Generate accompaniment](/dev/endpoints/editing/accompany) |
+| `POST` | `/api/editing/cancel/{jobId}` | [Cancel an edit job](/dev/endpoints/editing/cancel) |
+| `GET` | `/api/editing/analysis/{songId}` | [Read a song score](/dev/endpoints/editing/analysis) |
+| `GET` | `/api/editing/provenance/{songId}` | [Read song provenance](/dev/endpoints/editing/provenance) |
+| `POST` | `/api/editing/transcribe` | [Transcribe audio to notes](/dev/endpoints/editing/transcribe) |
+| `POST` | `/api/editing/align/lag` | [Measure timing between layers](/dev/endpoints/editing/lag) |
+| `POST` | `/api/editing/align/grid` | [Align markers to a beat grid](/dev/endpoints/editing/grid) |
+| `POST` | `/api/editing/voice` | [Sample a voice from the timeline](/dev/endpoints/editing/voice) |
+| `POST` | `/api/editing/sample` | [Check an imported sample](/dev/endpoints/editing/sample) |
+| `GET` | `/api/editing/sample/events/{scanId}` | [Follow a sample check](/dev/endpoints/editing/sample-events) |
+| `POST` | `/api/editing/sample/{scanId}/license` | [Attach sample clearance](/dev/endpoints/editing/license) |
+| `GET` | `/api/editing/audio/{*}` | [Read an edit audio file](/dev/endpoints/editing/audio) |
+| `POST` | `/api/editing/export/adm` | [Export ADM BWF](/dev/endpoints/editing/adm) |
+| `POST` | `/api/editing/export/iamf` | [Export an IAMF mix](/dev/endpoints/editing/iamf) |
+| `POST` | `/api/lyrics/{id}/align` | [Align a corrected lyric sheet](/dev/endpoints/editing/align) |
 
 ## Voices
 
 | Method | Path | Reference |
 | --- | --- | --- |
 | `POST` | `/api/voices` | [Save a voice from a song](/dev/endpoints/voices/save) |
-| `POST` | `/api/voices/upload` | [Upload a voice recording](/dev/endpoints/voices/upload) |
+| `POST` | `/api/voices/upload` | [Direct voice upload](/dev/endpoints/voices/upload) |
 | `GET` | `/api/voices` | [List saved voices](/dev/endpoints/voices/list) |
 | `GET` | `/api/voices/{id}` | [Read a saved voice](/dev/endpoints/voices/get) |
 | `GET` | `/api/voices/{id}/events` | [Voice preparation events](/dev/endpoints/voices/events) |
+| `POST` | `/api/voices/{id}/train` | [Train a verified voice](/dev/endpoints/voices/train) |
+| `DELETE` | `/api/voices/{id}` | [Revoke a voice](/dev/endpoints/voices/delete) |
+| `POST` | `/api/voices/verify` | [Start voice verification](/dev/endpoints/voices/verify) |
+| `GET` | `/api/voices/verify/{id}/events` | [Follow voice verification](/dev/endpoints/voices/verification) |
+| `POST` | `/api/voices/verify/{id}/live` | [Submit a live voice challenge](/dev/endpoints/voices/live) |
+| `POST` | `/api/voices/verify/{id}/attest` | [Sign the voice attestation](/dev/endpoints/voices/attest) |
+| `POST` | `/api/takedown` | [Submit a voice takedown](/dev/endpoints/voices/takedown) |
 
 ## Songs and takes
 
@@ -89,6 +113,8 @@ Call the canonical paths under `https://api.rawchunks.space`. Use [request setup
 | `GET` | `/api/songs/popular` | [List popular releases](/dev/endpoints/market/popular) |
 | `GET` | `/api/market/folds` | [Read Market groups](/dev/endpoints/market/folds) |
 | `GET` | `/api/genres/covers` | [Read genre artwork](/dev/endpoints/market/genre-covers) |
+| `GET` | `/api/showcase` | [Read the public showcase](/dev/endpoints/market/showcase) |
+| `GET` | `/api/showcase/{id}/audio` | [Play a showcase excerpt](/dev/endpoints/market/audio) |
 
 ## Albums
 
@@ -101,6 +127,7 @@ Call the canonical paths under `https://api.rawchunks.space`. Use [request setup
 | `DELETE` | `/api/albums/{id}` | [Delete an album](/dev/endpoints/albums/delete) |
 | `POST` | `/api/albums/{id}/songs` | [Add a song to an album](/dev/endpoints/albums/add-song) |
 | `DELETE` | `/api/albums/{id}/songs/{songId}` | [Remove a song from its album](/dev/endpoints/albums/remove-song) |
+| `PUT` | `/api/albums/{id}/songs/order` | [Reorder album tracks](/dev/endpoints/albums/order) |
 
 ## Playlists
 
@@ -110,8 +137,8 @@ Call the canonical paths under `https://api.rawchunks.space`. Use [request setup
 | `POST` | `/api/playlists` | [Create a playlist](/dev/endpoints/playlists/create) |
 | `GET` | `/api/playlists/{id}` | [Read a playlist](/dev/endpoints/playlists/get) |
 | `PATCH` | `/api/playlists/{id}` | [Update a playlist](/dev/endpoints/playlists/update) |
-| `POST` | `/api/playlists/{id}/songs` | [Add a song](/dev/endpoints/playlists/add-song) |
-| `DELETE` | `/api/playlists/{id}/songs/{songId}` | [Remove a song](/dev/endpoints/playlists/remove-song) |
+| `POST` | `/api/playlists/{id}/songs` | [Add a song to a playlist](/dev/endpoints/playlists/add-song) |
+| `DELETE` | `/api/playlists/{id}/songs/{songId}` | [Remove a song from a playlist](/dev/endpoints/playlists/remove-song) |
 | `POST` | `/api/playlists/{id}/play` | [Record a playlist play](/dev/endpoints/playlists/play) |
 | `DELETE` | `/api/playlists/{id}` | [Delete a playlist](/dev/endpoints/playlists/delete) |
 
@@ -129,7 +156,6 @@ Call the canonical paths under `https://api.rawchunks.space`. Use [request setup
 | `GET` | `/api/vibe/parameters` | [Read Songwriter controls](/dev/endpoints/vibe/parameters-library) |
 | `POST` | `/api/vibe/parameters` | [Normalize musical controls](/dev/endpoints/vibe/parameters) |
 | `POST` | `/api/vibe/details` | [Normalize draft details](/dev/endpoints/vibe/details) |
-| `POST` | `/api/vibe/cover` | [Create Vibe cover artwork](/dev/endpoints/vibe/cover) |
 
 ## Algorithmic Composer
 
@@ -156,6 +182,21 @@ Call the canonical paths under `https://api.rawchunks.space`. Use [request setup
 | `GET` | `/api/user/guides/{address}` | [Read completed guides](/dev/endpoints/accounts/guides-get) |
 | `POST` | `/api/user/guides` | [Save completed guides](/dev/endpoints/accounts/guides) |
 
+## Creator analytics
+
+| Method | Path | Reference |
+| --- | --- | --- |
+| `GET` | `/api/earnings` | [Read creator earnings](/dev/endpoints/analytics/earnings) |
+
+## Social sign-in
+
+| Method | Path | Reference |
+| --- | --- | --- |
+| `GET` | `/api/oauth/{provider}/start` | [Start social sign-in](/dev/endpoints/oauth/start) |
+| `GET` | `/api/oauth/{provider}/callback` | [Complete social sign-in](/dev/endpoints/oauth/callback) |
+| `POST` | `/api/oauth/google/exchange` | [Exchange a Google code](/dev/endpoints/oauth/google) |
+| `POST` | `/api/oauth/telegram/verify` | [Verify Telegram sign-in](/dev/endpoints/oauth/telegram) |
+
 ## Comments, likes and follows
 
 | Method | Path | Reference |
@@ -169,22 +210,9 @@ Call the canonical paths under `https://api.rawchunks.space`. Use [request setup
 | `GET` | `/api/creators/{creatorAddress}/social` | [Read creator followers](/dev/endpoints/community/creator-social) |
 | `POST` | `/api/creators/{creatorAddress}/follow` | [Follow or unfollow a creator](/dev/endpoints/community/follow) |
 
-## Social sign-in
-
-| Method | Path | Reference |
-| --- | --- | --- |
-| `GET` | `/api/oauth/{provider}/start` | [Start social sign-in](/dev/endpoints/oauth/start) |
-| `GET` | `/api/oauth/{provider}/callback` | [Complete social sign-in](/dev/endpoints/oauth/callback) |
-| `POST` | `/api/oauth/google/exchange` | [Exchange a Google code](/dev/endpoints/oauth/google) |
-| `POST` | `/api/oauth/telegram/verify` | [Verify Telegram sign-in](/dev/endpoints/oauth/telegram) |
-
-## Creator analytics
-
-| Method | Path | Reference |
-| --- | --- | --- |
-| `GET` | `/api/earnings` | [Creator earnings, song metrics and activity](/dev/endpoints/analytics/earnings) |
-
 ## Credits and checkout
+
+Read [Credits offers](/dev/endpoints/credits/promo) for the available checkout. The PayPal order routes apply when the response includes `paypalClientId`. Use [card funding options](/dev/endpoints/onramp/config) for Link.
 
 | Method | Path | Reference |
 | --- | --- | --- |
@@ -198,12 +226,143 @@ Call the canonical paths under `https://api.rawchunks.space`. Use [request setup
 | `GET` | `/api/credits/operations/{id}` | [Read a payment operation](/dev/endpoints/credits/operation) |
 | `POST` | `/api/credits/paypal/webhook` | [Receive PayPal events](/dev/endpoints/credits/webhook) |
 
-## Route aliases
+## Mix analysis
 
-`/vibe/*`, `/strudel/*`, `/voices/*` and `/oauth/*` expose the same service contracts as their `/api` forms. Profile updates also accept `PUT` and `POST`; consent, guide and playlist writes also accept `PUT`.
+| Method | Path | Reference |
+| --- | --- | --- |
+| `GET` | `/api/mix/targets` | [Read mastering targets](/dev/endpoints/mix/targets) |
+| `POST` | `/api/mix/analyze` | [Analyze a mix](/dev/endpoints/mix/analyze) |
+| `POST` | `/api/mix/match` | [Match a reference mix](/dev/endpoints/mix/match) |
+| `POST` | `/api/mix/master` | [Calculate a mastering chain](/dev/endpoints/mix/master) |
 
-Editing supports `/api/editing/commit` for commits, `/api/editing/takes/activate` for activation, and `/api/editing/reset` with a body `songId`. Listening supports `/api/stream/{id}` and `/api/stream/{id}/checkpoint`. PayPal notifications also use `/api/payments/paypal/webhook`.
+## Branches and snapshots
 
-The top-level `/generate`, `/status/{taskId}`, `/songs`, `/songs/{id}`, `/songs/{id}/stream`, `/stream/{id}`, `/earnings`, `/sample`, `/format`, `/edit`, `/layer`, `/extend`, `/remix`, `/isolate`, `/reset`, `/voice` and account paths forward to the corresponding service contracts.
+| Method | Path | Reference |
+| --- | --- | --- |
+| `GET` | `/api/editing/dag/{songId}/branches` | [Read project branches](/dev/endpoints/branches/list) |
+| `POST` | `/api/editing/dag/{songId}/branches` | [Create a branch](/dev/endpoints/branches/create) |
+| `POST` | `/api/editing/dag/{songId}/branches/switch` | [Switch branches](/dev/endpoints/branches/switch) |
+| `POST` | `/api/editing/dag/{songId}/branches/merge` | [Merge branches](/dev/endpoints/branches/merge) |
+| `GET` | `/api/editing/dag/{songId}/snapshots` | [List branch snapshots](/dev/endpoints/branches/snapshots) |
+| `POST` | `/api/editing/dag/{songId}/snapshots` | [Save a branch snapshot](/dev/endpoints/branches/save) |
+| `POST` | `/api/editing/dag/{songId}/revert/last` | [Revert the last snapshot](/dev/endpoints/branches/last) |
+| `POST` | `/api/editing/dag/{songId}/revert/all` | [Revert to the branch baseline](/dev/endpoints/branches/reset) |
+| `GET` | `/api/editing/dag/{songId}/lanes` | [Read arrangement lanes](/dev/endpoints/branches/lanes) |
+| `PUT` | `/api/editing/dag/{songId}/lanes` | [Save arrangement lanes](/dev/endpoints/branches/arrange) |
+| `GET` | `/api/editing/dag/{songId}/disclosure` | [Download release disclosure](/dev/endpoints/branches/disclosure) |
 
-[Onchain calls](/dev/guides/publish/contract-reference) use wallet contracts and programs separately from REST.
+## Editor assistant
+
+| Method | Path | Reference |
+| --- | --- | --- |
+| `GET` | `/api/editor/prompts` | [Read suggested mix prompts](/dev/endpoints/assistant/prompts) |
+| `POST` | `/api/editor/assistant` | [Stage mix edits](/dev/endpoints/assistant/turn) |
+| `POST` | `/api/editor/assistant/audit` | [Audit a preview mix](/dev/endpoints/assistant/audit) |
+| `POST` | `/api/editor/companion` | [Send a voice companion turn](/dev/endpoints/assistant/companion) |
+
+## Account sessions
+
+| Method | Path | Reference |
+| --- | --- | --- |
+| `POST` | `/api/auth/challenge` | [Request a wallet challenge](/dev/endpoints/auth/challenge) |
+| `POST` | `/api/auth/session` | [Open an account session](/dev/endpoints/auth/open) |
+| `GET` | `/api/auth/session` | [Read the account session](/dev/endpoints/auth/session) |
+| `POST` | `/api/auth/logout` | [Close the account session](/dev/endpoints/auth/logout) |
+
+## Card funding
+
+| Method | Path | Reference |
+| --- | --- | --- |
+| `GET` | `/api/onramp/config` | [Read card funding options](/dev/endpoints/onramp/config) |
+| `GET` | `/api/onramp/quote` | [Quote a card purchase](/dev/endpoints/onramp/quote) |
+| `POST` | `/api/onramp/link/intent` | [Start Link authentication](/dev/endpoints/onramp/intent) |
+| `POST` | `/api/onramp/link/exchange` | [Connect a Link customer](/dev/endpoints/onramp/exchange) |
+| `GET` | `/api/onramp/customer` | [Read the funding customer](/dev/endpoints/onramp/customer) |
+| `DELETE` | `/api/onramp/payment-tokens/{tokenId}` | [Remove a saved payment method](/dev/endpoints/onramp/remove) |
+| `POST` | `/api/onramp/sessions` | [Create a funding session](/dev/endpoints/onramp/create) |
+| `GET` | `/api/onramp/sessions/{id}` | [Read a funding session](/dev/endpoints/onramp/session) |
+| `POST` | `/api/onramp/sessions/{id}/authorize` | [Authorize the funding deposit](/dev/endpoints/onramp/authorize) |
+| `POST` | `/api/onramp/sessions/{id}/checkout` | [Open card checkout](/dev/endpoints/onramp/checkout) |
+| `POST` | `/api/webhooks/stripe` | [Receive Stripe funding events](/dev/endpoints/onramp/webhook) |
+
+## Studio rooms
+
+| Method | Path | Reference |
+| --- | --- | --- |
+| `POST` | `/api/rooms/{songId}/ticket` | [Join a studio room](/dev/endpoints/rooms/ticket) |
+| `GET` | `/api/rooms/{songId}/members` | [Read room members](/dev/endpoints/rooms/members) |
+| `POST` | `/api/rooms/{songId}/members` | [Add a room member](/dev/endpoints/rooms/invite) |
+| `DELETE` | `/api/rooms/{songId}/members/{address}` | [Remove a room member](/dev/endpoints/rooms/remove) |
+| `POST` | `/api/rooms/{songId}/kick` | [Disconnect a room member](/dev/endpoints/rooms/kick) |
+| `POST` | `/api/rooms/{songId}/close` | [Close a studio room](/dev/endpoints/rooms/close) |
+| `POST` | `/api/rooms/{songId}/updates` | [Send a room update](/dev/endpoints/rooms/write) |
+| `GET` | `/api/rooms/{songId}/updates` | [Catch up on room updates](/dev/endpoints/rooms/updates) |
+| `GET` | `/api/rooms/{songId}/snapshot` | [Read the shared document](/dev/endpoints/rooms/snapshot) |
+| `POST` | `/api/rooms/{songId}/presence` | [Update room presence](/dev/endpoints/rooms/announce) |
+| `GET` | `/api/rooms/{songId}/presence` | [Read room presence](/dev/endpoints/rooms/presence) |
+| `GET` | `/api/rooms/{songId}/events` | [Follow room events](/dev/endpoints/rooms/events) |
+
+## Project storage
+
+| Method | Path | Reference |
+| --- | --- | --- |
+| `POST` | `/api/storage/chunks/check` | [Check project chunks](/dev/endpoints/storage/check) |
+| `POST` | `/api/storage/chunks/presign` | [Prepare a chunk transfer](/dev/endpoints/storage/presign) |
+| `POST` | `/api/storage/chunks/commit` | [Commit a staged chunk](/dev/endpoints/storage/commit) |
+| `POST` | `/api/storage/chunks` | [Upload a project chunk](/dev/endpoints/storage/upload) |
+| `PUT` | `/api/storage/chunks/{hash}` | [Store a chunk by digest](/dev/endpoints/storage/put) |
+| `GET` | `/api/storage/chunks/{hash}` | [Download a project chunk](/dev/endpoints/storage/read) |
+| `HEAD` | `/api/storage/chunks/{hash}` | [Read chunk headers](/dev/endpoints/storage/head) |
+| `GET` | `/api/storage/head/{bucket}/{*}` | [Read stored object metadata](/dev/endpoints/storage/metadata) |
+
+## IPFS
+
+| Method | Path | Reference |
+| --- | --- | --- |
+| `POST` | `/api/ipfs/file` | [Pin a file](/dev/endpoints/ipfs/file) |
+| `POST` | `/api/ipfs/json` | [Pin JSON metadata](/dev/endpoints/ipfs/json) |
+| `GET` | `/api/ipfs/{cid}` | [Read a pin](/dev/endpoints/ipfs/status) |
+| `DELETE` | `/api/ipfs/{cid}` | [Unpin content](/dev/endpoints/ipfs/remove) |
+
+## Originality checks
+
+| Method | Path | Reference |
+| --- | --- | --- |
+| `POST` | `/api/checks/` | [Check a song recording](/dev/endpoints/checks/start) |
+| `GET` | `/api/checks/{songId}` | [Read song checks](/dev/endpoints/checks/read) |
+| `GET` | `/api/checks/events/{id}` | [Follow a recording check](/dev/endpoints/checks/events) |
+| `POST` | `/api/checks/webhook` | [Receive recording check results](/dev/endpoints/checks/webhook) |
+
+## Embeds and previews
+
+| Method | Path | Reference |
+| --- | --- | --- |
+| `GET` | `/api/snippets/{id}` | [Read a track preview](/dev/endpoints/snippets/card) |
+| `GET` | `/api/snippets/{id}/audio` | [Play preview audio](/dev/endpoints/snippets/audio) |
+| `GET` | `/api/snippets/{id}/video` | [Play a video preview](/dev/endpoints/snippets/video) |
+| `GET` | `/api/snippets/{id}/card.jpg` | [Download a preview card](/dev/endpoints/snippets/image) |
+| `GET` | `/api/snippets/{id}/{asset}` | [Read a versioned preview asset](/dev/endpoints/snippets/asset) |
+| `GET` | `/embed/{id}` | [Embed a song by ID](/dev/endpoints/snippets/embed) |
+| `GET` | `/embed/{creator}/{song}` | [Embed a song by handle and slug](/dev/endpoints/snippets/song) |
+| `GET` | `/api/oembed` | [Read oEmbed metadata](/dev/endpoints/snippets/oembed) |
+| `GET` | `/unfurl/{creator}/{song}` | [Read a song link preview](/dev/endpoints/snippets/unfurl) |
+
+## Articles
+
+| Method | Path | Reference |
+| --- | --- | --- |
+| `GET` | `/api/blog/posts` | [List published articles](/dev/endpoints/blog/list) |
+| `GET` | `/api/blog/posts/{slug}` | [Read an article](/dev/endpoints/blog/post) |
+| `GET` | `/api/blog/authors/{handle}` | [Read an author page](/dev/endpoints/blog/author) |
+| `GET` | `/api/blog/admin/me` | [Read editorial access](/dev/endpoints/blog/access) |
+| `GET` | `/api/blog/admin/posts` | [List editable articles](/dev/endpoints/blog/drafts) |
+| `GET` | `/api/blog/admin/posts/{id}` | [Read an editable article](/dev/endpoints/blog/draft) |
+| `POST` | `/api/blog/admin/posts` | [Create an article](/dev/endpoints/blog/create) |
+| `PATCH` | `/api/blog/admin/posts/{id}` | [Edit an article](/dev/endpoints/blog/update) |
+| `DELETE` | `/api/blog/admin/posts/{id}` | [Delete an article](/dev/endpoints/blog/delete) |
+| `POST` | `/api/blog/admin/media` | [Upload article artwork](/dev/endpoints/blog/media) |
+| `PATCH` | `/api/blog/admin/profile` | [Edit the author profile](/dev/endpoints/blog/profile) |
+| `GET` | `/api/blog/admin/roles` | [List editorial roles](/dev/endpoints/blog/members) |
+| `PATCH` | `/api/blog/admin/roles` | [Update editorial roles](/dev/endpoints/blog/roles) |
+
+[Onchain calls](/dev/guides/publish/contract-reference) use wallet contracts and programs.
